@@ -283,10 +283,15 @@ def main() -> None:
     out_dir = args.out_dir or (args.rerun_dir / "sbs_reels")
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    clip_order = ["rapidata_0087", "p5b_wolflunge", "p5b_windowcrash", "anime_rooftop"]
+    ordered_showcase = sorted(
+        s1b["showcase"],
+        key=lambda sh: clip_order.index(sh["id"]) if sh["id"] in clip_order else 99,
+    )
     clip_mp4s: list[pathlib.Path] = []
     with tempfile.TemporaryDirectory() as tmp:
         tmp_p = pathlib.Path(tmp)
-        for sh in s1b["showcase"]:
+        for sh in ordered_showcase:
             cid = sh["id"]
             title = CLIP_TITLES.get(cid, cid)
             cp = sh["cproj_cos"]

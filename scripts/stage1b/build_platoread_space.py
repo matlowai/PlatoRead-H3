@@ -182,8 +182,14 @@ Interactive research gallery for **[`matlowai/PlatoRead-H3`](https://github.com/
         "rapidata_0087": "Blind unseen cross-generator HD clip (no ground-truth prompt). Stage 1B flipped Pilot 20-vid's anime mist into a live-action conifer silhouette with luminous vertical sky light streaks (clipped at 96 tokens; queued for untruncated rerun).",
     }
 
+    CLIP_ORDER = ["rapidata_0087", "p5b_wolflunge", "p5b_windowcrash", "anime_rooftop"]
+    ordered_showcase = sorted(
+        s1b["showcase"],
+        key=lambda sh: CLIP_ORDER.index(sh["id"]) if sh["id"] in CLIP_ORDER else 99,
+    )
+
     showcase_cards_html = []
-    for sh in s1b["showcase"]:
+    for sh in ordered_showcase:
         cid = sh["id"]
         title, subtitle = CLIP_TITLES[cid]
         c_rec = clips_by_id[cid]
@@ -316,7 +322,7 @@ Interactive research gallery for **[`matlowai/PlatoRead-H3`](https://github.com/
         sbs_btns = [
             '<button class="flt-btn active sbs-pick" data-src="media/sbs__ALL_4_CLIPS_REEL.mp4" type="button">🎬 All 4 Clips Reel (20s)</button>'
         ]
-        for sh in s1b["showcase"]:
+        for sh in ordered_showcase:
             cid = sh["id"]
             fn = f"sbs__{cid}.mp4"
             if fn in sbs_files:
@@ -432,7 +438,7 @@ Interactive research gallery for **[`matlowai/PlatoRead-H3`](https://github.com/
     <div class="kpi-row">
       <div class="kpi"><div class="k-val">32×32 px</div><div class="k-lbl">Exact 1-to-1 spatial grid identity between H3 DiT &amp; Qwen3-VL</div></div>
       <div class="kpi"><div class="k-val">2.46× R²</div><div class="k-lbl">Unseen diverse20 lift scaling N=20 → 420 (510,300 patches)</div></div>
-      <div class="kpi"><div class="k-val">21 / 21 CPU</div><div class="k-lbl">Stage 1B untruncated guardrails + Stage 1C v2 PEZ tests passing</div></div>
+      <div class="kpi"><div class="k-val">23 / 23 CPU</div><div class="k-lbl">Stage 1B untruncated guardrails + Stage 1C v2 PEZ tests passing</div></div>
       <div class="kpi"><div class="k-val">0 Pixels</div><div class="k-lbl">Zero ViT, zero source-frame decode, zero LLM prompt rewriting</div></div>
     </div>
     {status_banner}
@@ -546,7 +552,7 @@ Interactive research gallery for **[`matlowai/PlatoRead-H3`](https://github.com/
 GPU=0 SHOWCASE_ONLY=1 bash scripts/stage1b/run_stage1b_untruncated_rerun.sh
 # Rebuild &amp; republish Space once finished:
 python scripts/stage1b/build_platoread_space.py --rerun-dir /mnt/weights/ai/platos_key_h3_stage1b/rerun_untruncated --publish</pre>
-      <h3>2. Run All 21 CPU Unit Tests (Stage 1B Guardrails + Stage 1C v2 PEZ)</h3>
+      <h3>2. Run All 23 CPU Unit Tests (Stage 1B Guardrails + Stage 1C v2 PEZ)</h3>
       <pre class="code-block">CUDA_VISIBLE_DEVICES="" PYTHONPATH=/path/to/musubi-tuner/src \
   pytest -v scripts/stage1b/test_s1b_untruncated_guardrails.py scripts/stage1c/test_s1c_backprop_math.py</pre>
     </div>
