@@ -231,15 +231,15 @@ Interactive research gallery for **[`matlowai/PlatoRead-H3`](https://github.com/
           <p class="clip-verdict">{html.escape(note)}</p>
           <div class="video-trio" data-video-group="{cid}">
             <div class="vid-pane">
-              <div class="vid-label row1"><span>1. Original Input Video</span><span class="badge">{html.escape(orig_badge)}</span></div>
+              <div class="vid-label row1"><span>1. Input Video → MiniMax-H3 DiT</span><span class="badge">{html.escape(orig_badge)}</span></div>
               <video controls loop muted playsinline preload="metadata" src="media/{html.escape(sh['mp4s']['orig'])}"></video>
             </div>
             <div class="vid-pane">
-              <div class="vid-label row2"><span>2. Earlier Pilot (20-vid)</span><span class="badge">{html.escape(p20_badge)}</span></div>
+              <div class="vid-label row2"><span>2. Pilot 20-vid Prompt → TE → H3</span><span class="badge">{html.escape(p20_badge)}</span></div>
               <video controls loop muted playsinline preload="metadata" src="media/{html.escape(sh['mp4s']['pilot_20vid'])}"></video>
             </div>
             <div class="vid-pane">
-              <div class="vid-label row3"><span>3. Stage 1B (420-vid + cProjCos)</span><span class="badge badge-win">{html.escape(s1b_badge)}</span></div>
+              <div class="vid-label row3"><span>3. Stage 1B Prompt → TE → H3</span><span class="badge badge-win">{html.escape(s1b_badge)}</span></div>
               <video controls loop muted playsinline preload="metadata" src="media/{html.escape(sh['mp4s']['stage1b_420vid_reranked'])}"></video>
             </div>
           </div>
@@ -333,7 +333,7 @@ Interactive research gallery for **[`matlowai/PlatoRead-H3`](https://github.com/
           <div class="clip-head">
             <div>
               <h3>🎬 Quick Watch — Side-by-Side Input vs. PlatoRead Output <span class="mono-tag">+ 2s Pauseable Prompt Card</span></h3>
-              <p class="clip-sub">Each clip plays Input (left) vs. Zero-Pixel PlatoRead Output (right) for 3s, then holds for <strong>2 seconds on a pauseable side-by-side prompt comparison card</strong> (press <code>Space</code> to pause &amp; read).</p>
+              <p class="clip-sub">We hand the <strong>Input Video</strong> (left) to MiniMax-H3, extract the prompt via <strong>PlatoRead</strong>, then feed that prompt into MiniMax-H3's <strong>Text Encoder (TE)</strong> to render the <strong>Output Video</strong> (right). After each 3s clip, hold/press <code>Space</code> on the <strong>2-second side-by-side prompt card</strong> to compare the text.</p>
             </div>
           </div>
           <div class="filter-bar" id="sbs-bar">{''.join(sbs_btns)}</div>
@@ -427,8 +427,11 @@ Interactive research gallery for **[`matlowai/PlatoRead-H3`](https://github.com/
   <header class="hero">
     <div class="hero-top">
       <div>
-        <h1>🔮 <span>PlatoRead</span> — Zero-Pixel Video-to-Prompt Recovery</h1>
-        <p class="hero-sub">Reading native prompts directly out of <strong>MiniMax-H3's video DiT</strong> (<code>[24, T, H, W]</code> latents only — <strong>zero pixel decode</strong>, <strong>zero ViT vision tower</strong>, <strong>zero VLM chat-captioning of source frames</strong>, and <strong>zero LLM prompt rewriting</strong>).</p>
+        <h1>🔮 <span>PlatoRead</span> — Reading Native Prompts Back Out of MiniMax-H3</h1>
+        <p class="hero-sub">We hand an input video directly to <strong>MiniMax-H3's video DiT</strong> (<code>[24, T, H, W]</code> latent only — <strong>zero pixels decoded</strong>, <strong>zero ViT vision tower</strong>), use the <strong>PlatoRead</strong> bridge on H3's internal <strong>Blocks 30 + 35</strong> to recover the prompt, and then hand that plain text prompt right back to <strong>MiniMax-H3's Text Encoder (TE)</strong> to generate a brand-new video from scratch.</p>
+        <div style="margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(15,23,42,.82);border:1px solid #3b4f7a;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;color:#e0e7ff;overflow-x:auto">
+          <strong style="color:#93c5fd">1. Input Video</strong> &nbsp;→&nbsp; <strong style="color:#c4b5fd">2. MiniMax-H3 DiT (Blocks 30+35)</strong> &nbsp;→&nbsp; <strong style="color:#f0abfc">3. PlatoRead Bridge</strong> &nbsp;→&nbsp; <strong style="color:#fde68a">4. Recovered Prompt</strong> &nbsp;→&nbsp; <strong style="color:#6ee7b7">5. H3 Text Encoder (TE)</strong> &nbsp;→&nbsp; <strong style="color:#34d399">6. Re-Rendered H3 Video</strong>
+        </div>
       </div>
       <div class="hero-links">
         <a class="pill-link primary" href="https://github.com/matlowai/PlatoRead-H3" target="_blank" rel="noopener">📦 GitHub: matlowai/PlatoRead-H3</a>

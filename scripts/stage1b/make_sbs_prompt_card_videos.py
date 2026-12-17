@@ -112,11 +112,11 @@ def make_video_frame_overlay(
     # Left/Right subheaders (y=50..92)
     draw.rectangle((0, 51, VID_W - 1, HEADER_H - 1), fill=(20, 34, 60, 255))
     draw.rectangle((VID_W + 1, 51, CANVAS_W, HEADER_H - 1), fill=(15, 44, 42, 255))
-    orig_txt = f"INPUT VIDEO  (MiniMax-H3 Latent Only)" + (f"   ·   orig cProjCos {cproj_orig:+.4f}" if cproj_orig is not None else "   ·   blind HD clip")
-    s1b_tok_str = f"{gen_tokens} tok, EOS={'OK' if hit_eos else 'CAP'}" if gen_tokens is not None else "Stage 1B 420-vid"
-    out_txt = f"PLATOREAD OUTPUT  (Zero-Pixel Prompt -> H3)   ·   cProjCos {cproj_s1b:+.4f}   ·   {s1b_tok_str}"
-    draw.text((20, 61), orig_txt, font=f_col, fill=(191, 219, 254, 255))
-    draw.text((VID_W + 20, 61), out_txt, font=f_col, fill=(167, 243, 208, 255))
+    orig_txt = f"1. INPUT VIDEO -> MiniMax-H3 DiT (Latent Only)" + (f" · cProj {cproj_orig:+.4f}" if cproj_orig is not None else " · blind clip")
+    s1b_tok_str = f"{gen_tokens} tok" if gen_tokens is not None else "Stage 1B"
+    out_txt = f"2. PLATOREAD PROMPT -> TE -> H3 OUT · cProj {cproj_s1b:+.4f} · {s1b_tok_str}"
+    draw.text((18, 61), orig_txt, font=f_col, fill=(191, 219, 254, 255))
+    draw.text((VID_W + 18, 61), out_txt, font=f_col, fill=(167, 243, 208, 255))
 
     # Bottom footer bar (y=572..720)
     y0 = HEADER_H + VID_H
@@ -126,9 +126,9 @@ def make_video_frame_overlay(
     f_foot_m = load_font(FONT_MONO, 15)
     draw.text(
         (24, y0 + 24),
-        "How this works:  Video Latent [24, 22, 30, 54]  ->  H3 DiT [Blocks 30 + 35]  ->  Closed-Form Linear Map  ->  Full Native Prompt  ->  MiniMax-H3 Re-Render",
+        "Pipeline:  Input Video -> MiniMax-H3 DiT [Blocks 30+35] -> PlatoRead Map -> Recovered Prompt -> H3 Text Encoder (TE) -> New H3 Video",
         font=f_small,
-        fill=(203, 213, 225, 255),
+        fill=(219, 234, 254, 255),
     )
     draw.text(
         (24, y0 + 62),
@@ -197,8 +197,8 @@ def make_prompt_end_card(
         ),
         (
             pad_x + box_w + gap_x,
-            "2. PLATOREAD PROMPT (ZERO PIXELS)",
-            f"{len(rec_prompt.split())}w" + (f" · {gen_tokens}tok" if gen_tokens is not None else "") + f" · cProj {cproj_s1b:+.4f}",
+            "2. PLATOREAD PROMPT FROM H3 -> FED TO TE",
+            f"{len(rec_prompt.split())}w · {gen_tokens}tok · cProj {cproj_s1b:+.4f}" if gen_tokens is not None else f"{len(rec_prompt.split())}w · cProj {cproj_s1b:+.4f}",
             rec_prompt.strip(),
             (14, 38, 36),
             (52, 211, 153),
@@ -226,7 +226,7 @@ def make_prompt_end_card(
             draw.text((text_x, yy), line, font=font_body, fill=(232, 240, 252))
 
     # Footer
-    footer = "PlatoRead-H3 (MiniMax-H3 DiT [B30+B35] Zero-Pixel Inversion)   ·   huggingface.co/spaces/MATLOWAI/PlatoRead   ·   github.com/matlowai/PlatoRead-H3"
+    footer = "Pipeline: Input Video -> MiniMax-H3 DiT [B30+B35] -> PlatoRead -> Prompt -> Text Encoder (TE) -> H3 Video  ·  huggingface.co/spaces/MATLOWAI/PlatoRead"
     draw.text((24, CANVAS_H - 30), footer, font=f_meta, fill=(148, 163, 184))
     return im
 

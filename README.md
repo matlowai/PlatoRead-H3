@@ -16,7 +16,11 @@
 
 ## What Is PlatoRead?
 
-Given **only a MiniMax-H3 video latent** (`[24, T, H, W]`) — with **no pixel decode, no vision tower (ViT), no VLM chat-captioning of source frames, and no LLM prompt rewriting** — can we read the exact native prompt back out of **MiniMax-H3's own DiT (`Blocks 30–35`)** and backpropagate directly through H3's DiT into H3's `Qwen3-VL-32B` Text Encoder?
+We hand an input video directly to **MiniMax-H3's video DiT** (`[24, T, H, W]` latent only — **zero pixels decoded**, **zero ViT vision tower**, **zero VLM chat-captioning of source frames**, and **zero LLM prompt rewriting**), read out MiniMax-H3's internal **Blocks 30 + 35** via the **PlatoRead** bridge to recover the native text prompt, and then pass that plain text prompt right back into **MiniMax-H3's Text Encoder (TE)** to regenerate the video from scratch:
+
+```text
+1. Input Video ─▶ 2. MiniMax-H3 DiT (Blocks 30+35) ─▶ 3. PlatoRead Bridge ─▶ 4. Recovered Prompt ─▶ 5. H3 Text Encoder (TE) ─▶ 6. Re-Rendered H3 Video
+```
 
 **PlatoRead** documents our three-stage mechanistic progression on **MiniMax-H3** (and why each step led to the next):
 
