@@ -1,0 +1,65 @@
+{
+  "sigmas": [
+    0.55,
+    0.7,
+    0.85
+  ],
+  "seed": 1234,
+  "rows": [
+    {
+      "id": "p5b_windowcrash",
+      "style": "live_action",
+      "wrong_prompt": 0.1936515917380651,
+      "uncond": 0.18555701772371927,
+      "raw_vae_control": 0.19068589806556702,
+      "plato_procrustes_b30": 0.19076251486937204,
+      "plato_ridge_b30": 0.18838420510292053,
+      "oracle_vit_pixels": 0.18724308411280313,
+      "true_orig_prompt": 0.1849229633808136
+    },
+    {
+      "id": "p5b_wavepier",
+      "style": "live_action",
+      "wrong_prompt": 0.1534606615702311,
+      "uncond": 0.1442937304576238,
+      "raw_vae_control": 0.14949644605318704,
+      "plato_procrustes_b30": 0.14903305967648825,
+      "plato_ridge_b30": 0.1478143334388733,
+      "oracle_vit_pixels": 0.14531773328781128,
+      "true_orig_prompt": 0.1451954891284307
+    },
+    {
+      "id": "p5b_wallrunanime",
+      "style": "anime",
+      "wrong_prompt": 0.17213871578375498,
+      "uncond": 0.16127214829126993,
+      "raw_vae_control": 0.16462919612725577,
+      "plato_procrustes_b30": 0.1649367759625117,
+      "plato_ridge_b30": 0.16401136418183646,
+      "oracle_vit_pixels": 0.16378046572208405,
+      "true_orig_prompt": 0.16319406032562256
+    },
+    {
+      "id": "p5b_wolflunge",
+      "style": "anime",
+      "wrong_prompt": 0.13118494302034378,
+      "uncond": 0.12233968079090118,
+      "raw_vae_control": 0.12349389990170796,
+      "plato_procrustes_b30": 0.128945325811704,
+      "plato_ridge_b30": 0.1278537188967069,
+      "oracle_vit_pixels": 0.12048480908075969,
+      "true_orig_prompt": 0.12269123146931331
+    },
+    {
+      "id": "anime_rooftop",
+      "style": "anime",
+      "wrong_prompt": 0.17330017685890198,
+      "uncond": 0.15627284348011017,
+      "raw_vae_control": 0.16093596816062927,
+      "plato_procrustes_b30": 0.157102569937706,
+      "plato_ridge_b30": 0.15393813451131186,
+      "oracle_vit_pixels": 0.15020833412806192,
+      "true_orig_prompt": 0.1489958018064499
+    }
+  ]
+}

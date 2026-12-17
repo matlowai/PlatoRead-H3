@@ -1,0 +1,2848 @@
+{
+  "self_identity_gate": {
+    "vit_emb": {
+      "max_abs_err": 0.0,
+      "raw_cos": 1.0,
+      "c_cos": 1.0,
+      "r2": 1.0
+    },
+    "vit_ds0": {
+      "max_abs_err": 0.0,
+      "raw_cos": 1.0,
+      "c_cos": 1.0,
+      "r2": 1.0
+    },
+    "vit_ds1": {
+      "max_abs_err": 0.0,
+      "raw_cos": 1.0,
+      "c_cos": 1.0,
+      "r2": 1.0
+    },
+    "vit_ds2": {
+      "max_abs_err": 0.0,
+      "raw_cos": 1.0,
+      "c_cos": 1.0,
+      "r2": 1.0
+    }
+  },
+  "milestones": {
+    "20": {
+      "n_videos": 20,
+      "n_patches": 24300,
+      "features": {
+        "raw_vae": {
+          "vit_emb": {
+            "alpha": 25.0,
+            "val_r2": 0.00367,
+            "W_frob": 2.136,
+            "heldout_pilot5": {
+              "raw_cos": 0.54691,
+              "c_cos": 0.13601,
+              "r2": 0.01825
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.52145,
+              "c_cos": 0.14407,
+              "r2": 0.01852
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.51552,
+              "c_cos": 0.13579,
+              "r2": 0.00622
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.0996,
+            "W_frob": 21.324,
+            "heldout_pilot5": {
+              "raw_cos": 0.46897,
+              "c_cos": 0.38542,
+              "r2": 0.1268
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.37868,
+              "c_cos": 0.37534,
+              "r2": 0.08711
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.41239,
+              "c_cos": 0.3848,
+              "r2": 0.09616
+            }
+          },
+          "vit_ds1": {
+            "alpha": 25.0,
+            "val_r2": 0.01381,
+            "W_frob": 1.854,
+            "heldout_pilot5": {
+              "raw_cos": 0.42435,
+              "c_cos": 0.17953,
+              "r2": 0.02563
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.34725,
+              "c_cos": 0.13318,
+              "r2": 0.01615
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.34755,
+              "c_cos": 0.1511,
+              "r2": 0.01276
+            }
+          },
+          "vit_ds2": {
+            "alpha": 25.0,
+            "val_r2": 0.00089,
+            "W_frob": 0.833,
+            "heldout_pilot5": {
+              "raw_cos": 0.53595,
+              "c_cos": 0.14996,
+              "r2": 0.02354
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.46131,
+              "c_cos": 0.1874,
+              "r2": 0.03017
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.48292,
+              "c_cos": 0.15309,
+              "r2": 0.00933
+            }
+          }
+        },
+        "dit_b30": {
+          "vit_emb": {
+            "alpha": 8.0,
+            "val_r2": 0.07878,
+            "W_frob": 0.015,
+            "heldout_pilot5": {
+              "raw_cos": 0.59293,
+              "c_cos": 0.31796,
+              "r2": 0.09652
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.5562,
+              "c_cos": 0.31488,
+              "r2": 0.07676
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.55276,
+              "c_cos": 0.28995,
+              "r2": 0.0714
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.5,
+            "val_r2": 0.25759,
+            "W_frob": 0.03,
+            "heldout_pilot5": {
+              "raw_cos": 0.56674,
+              "c_cos": 0.53355,
+              "r2": 0.28347
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.46041,
+              "c_cos": 0.48931,
+              "r2": 0.2201
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.53594,
+              "c_cos": 0.54074,
+              "r2": 0.27575
+            }
+          },
+          "vit_ds1": {
+            "alpha": 8.0,
+            "val_r2": 0.1105,
+            "W_frob": 0.013,
+            "heldout_pilot5": {
+              "raw_cos": 0.50061,
+              "c_cos": 0.37814,
+              "r2": 0.14024
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.41338,
+              "c_cos": 0.34187,
+              "r2": 0.10699
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.41594,
+              "c_cos": 0.32835,
+              "r2": 0.09923
+            }
+          },
+          "vit_ds2": {
+            "alpha": 25.0,
+            "val_r2": 0.07712,
+            "W_frob": 0.003,
+            "heldout_pilot5": {
+              "raw_cos": 0.57903,
+              "c_cos": 0.31299,
+              "r2": 0.10588
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.50472,
+              "c_cos": 0.32382,
+              "r2": 0.1021
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.52003,
+              "c_cos": 0.2686,
+              "r2": 0.06828
+            }
+          }
+        },
+        "dit_b35": {
+          "vit_emb": {
+            "alpha": 8.0,
+            "val_r2": 0.06446,
+            "W_frob": 0.011,
+            "heldout_pilot5": {
+              "raw_cos": 0.58652,
+              "c_cos": 0.3019,
+              "r2": 0.08667
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.54836,
+              "c_cos": 0.29943,
+              "r2": 0.06242
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.5432,
+              "c_cos": 0.27398,
+              "r2": 0.05636
+            }
+          },
+          "vit_ds0": {
+            "alpha": 2.0,
+            "val_r2": 0.23949,
+            "W_frob": 0.011,
+            "heldout_pilot5": {
+              "raw_cos": 0.55893,
+              "c_cos": 0.52192,
+              "r2": 0.26391
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.4635,
+              "c_cos": 0.50078,
+              "r2": 0.2226
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.52707,
+              "c_cos": 0.53124,
+              "r2": 0.25412
+            }
+          },
+          "vit_ds1": {
+            "alpha": 8.0,
+            "val_r2": 0.09311,
+            "W_frob": 0.01,
+            "heldout_pilot5": {
+              "raw_cos": 0.49052,
+              "c_cos": 0.35883,
+              "r2": 0.12411
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.40354,
+              "c_cos": 0.33077,
+              "r2": 0.09099
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.40462,
+              "c_cos": 0.31415,
+              "r2": 0.08198
+            }
+          },
+          "vit_ds2": {
+            "alpha": 25.0,
+            "val_r2": 0.06758,
+            "W_frob": 0.002,
+            "heldout_pilot5": {
+              "raw_cos": 0.57503,
+              "c_cos": 0.30006,
+              "r2": 0.09858
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.4971,
+              "c_cos": 0.29648,
+              "r2": 0.08315
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.51547,
+              "c_cos": 0.25642,
+              "r2": 0.0584
+            }
+          }
+        },
+        "dit_b30_vel": {
+          "vit_emb": {
+            "alpha": 8.0,
+            "val_r2": 0.07438,
+            "W_frob": 0.016,
+            "heldout_pilot5": {
+              "raw_cos": 0.58865,
+              "c_cos": 0.30906,
+              "r2": 0.09079
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.55338,
+              "c_cos": 0.30942,
+              "r2": 0.07277
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.54985,
+              "c_cos": 0.28436,
+              "r2": 0.06739
+            }
+          },
+          "vit_ds0": {
+            "alpha": 2.0,
+            "val_r2": 0.24501,
+            "W_frob": 0.016,
+            "heldout_pilot5": {
+              "raw_cos": 0.55629,
+              "c_cos": 0.51864,
+              "r2": 0.26413
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.46216,
+              "c_cos": 0.49664,
+              "r2": 0.22434
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.52758,
+              "c_cos": 0.5296,
+              "r2": 0.2608
+            }
+          },
+          "vit_ds1": {
+            "alpha": 8.0,
+            "val_r2": 0.10529,
+            "W_frob": 0.014,
+            "heldout_pilot5": {
+              "raw_cos": 0.49486,
+              "c_cos": 0.3682,
+              "r2": 0.13271
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.40911,
+              "c_cos": 0.33542,
+              "r2": 0.10182
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.41233,
+              "c_cos": 0.32188,
+              "r2": 0.09439
+            }
+          },
+          "vit_ds2": {
+            "alpha": 25.0,
+            "val_r2": 0.07525,
+            "W_frob": 0.003,
+            "heldout_pilot5": {
+              "raw_cos": 0.57702,
+              "c_cos": 0.30671,
+              "r2": 0.10226
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.50289,
+              "c_cos": 0.31918,
+              "r2": 0.09942
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.51845,
+              "c_cos": 0.2639,
+              "r2": 0.06572
+            }
+          }
+        },
+        "dit_b30_b35": {
+          "vit_emb": {
+            "alpha": 25.0,
+            "val_r2": 0.07262,
+            "W_frob": 0.007,
+            "heldout_pilot5": {
+              "raw_cos": 0.58889,
+              "c_cos": 0.30477,
+              "r2": 0.08928
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.55371,
+              "c_cos": 0.3034,
+              "r2": 0.07136
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.54964,
+              "c_cos": 0.28221,
+              "r2": 0.06515
+            }
+          },
+          "vit_ds0": {
+            "alpha": 2.0,
+            "val_r2": 0.25594,
+            "W_frob": 0.013,
+            "heldout_pilot5": {
+              "raw_cos": 0.56743,
+              "c_cos": 0.534,
+              "r2": 0.28118
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.46538,
+              "c_cos": 0.50133,
+              "r2": 0.22871
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.53714,
+              "c_cos": 0.54415,
+              "r2": 0.27379
+            }
+          },
+          "vit_ds1": {
+            "alpha": 8.0,
+            "val_r2": 0.1043,
+            "W_frob": 0.011,
+            "heldout_pilot5": {
+              "raw_cos": 0.50064,
+              "c_cos": 0.37922,
+              "r2": 0.14114
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.40926,
+              "c_cos": 0.34265,
+              "r2": 0.09844
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.413,
+              "c_cos": 0.3289,
+              "r2": 0.0929
+            }
+          },
+          "vit_ds2": {
+            "alpha": 25.0,
+            "val_r2": 0.07142,
+            "W_frob": 0.002,
+            "heldout_pilot5": {
+              "raw_cos": 0.58087,
+              "c_cos": 0.31982,
+              "r2": 0.10964
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.50623,
+              "c_cos": 0.32097,
+              "r2": 0.09291
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.51715,
+              "c_cos": 0.26903,
+              "r2": 0.06186
+            }
+          }
+        }
+      }
+    },
+    "50": {
+      "n_videos": 50,
+      "n_patches": 60750,
+      "features": {
+        "raw_vae": {
+          "vit_emb": {
+            "alpha": 0.1,
+            "val_r2": 0.0362,
+            "W_frob": 23.836,
+            "heldout_pilot5": {
+              "raw_cos": 0.54858,
+              "c_cos": 0.18034,
+              "r2": 0.0269
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.52456,
+              "c_cos": 0.19394,
+              "r2": -0.00081
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.53156,
+              "c_cos": 0.1892,
+              "r2": 0.01887
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.1418,
+            "W_frob": 16.999,
+            "heldout_pilot5": {
+              "raw_cos": 0.471,
+              "c_cos": 0.3818,
+              "r2": 0.13022
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.38757,
+              "c_cos": 0.3606,
+              "r2": 0.08487
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.44719,
+              "c_cos": 0.39645,
+              "r2": 0.13567
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.1,
+            "val_r2": 0.04669,
+            "W_frob": 19.87,
+            "heldout_pilot5": {
+              "raw_cos": 0.42588,
+              "c_cos": 0.22277,
+              "r2": 0.03865
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.36519,
+              "c_cos": 0.2406,
+              "r2": 0.0121
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.37266,
+              "c_cos": 0.22514,
+              "r2": 0.02942
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.5,
+            "val_r2": 0.02916,
+            "W_frob": 3.678,
+            "heldout_pilot5": {
+              "raw_cos": 0.53979,
+              "c_cos": 0.19675,
+              "r2": 0.03075
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.47807,
+              "c_cos": 0.21607,
+              "r2": 5e-05
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.5102,
+              "c_cos": 0.20787,
+              "r2": 0.02145
+            }
+          }
+        },
+        "dit_b30": {
+          "vit_emb": {
+            "alpha": 0.5,
+            "val_r2": 0.12852,
+            "W_frob": 0.055,
+            "heldout_pilot5": {
+              "raw_cos": 0.60219,
+              "c_cos": 0.34752,
+              "r2": 0.11649
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.5662,
+              "c_cos": 0.3396,
+              "r2": 0.08109
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.58352,
+              "c_cos": 0.34975,
+              "r2": 0.11519
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.31543,
+            "W_frob": 0.054,
+            "heldout_pilot5": {
+              "raw_cos": 0.57328,
+              "c_cos": 0.53497,
+              "r2": 0.29959
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.47398,
+              "c_cos": 0.46858,
+              "r2": 0.22756
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.57091,
+              "c_cos": 0.56554,
+              "r2": 0.33049
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.5,
+            "val_r2": 0.18499,
+            "W_frob": 0.048,
+            "heldout_pilot5": {
+              "raw_cos": 0.52085,
+              "c_cos": 0.41457,
+              "r2": 0.18006
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.45866,
+              "c_cos": 0.38807,
+              "r2": 0.14469
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.47106,
+              "c_cos": 0.41239,
+              "r2": 0.17232
+            }
+          },
+          "vit_ds2": {
+            "alpha": 2.0,
+            "val_r2": 0.12828,
+            "W_frob": 0.01,
+            "heldout_pilot5": {
+              "raw_cos": 0.59425,
+              "c_cos": 0.36098,
+              "r2": 0.13735
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.53943,
+              "c_cos": 0.36801,
+              "r2": 0.11746
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.55725,
+              "c_cos": 0.33911,
+              "r2": 0.11426
+            }
+          }
+        },
+        "dit_b35": {
+          "vit_emb": {
+            "alpha": 0.5,
+            "val_r2": 0.11702,
+            "W_frob": 0.042,
+            "heldout_pilot5": {
+              "raw_cos": 0.59688,
+              "c_cos": 0.33656,
+              "r2": 0.10806
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.54607,
+              "c_cos": 0.33896,
+              "r2": 0.05379
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.57743,
+              "c_cos": 0.33286,
+              "r2": 0.10226
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.5,
+            "val_r2": 0.30114,
+            "W_frob": 0.02,
+            "heldout_pilot5": {
+              "raw_cos": 0.56893,
+              "c_cos": 0.52981,
+              "r2": 0.28749
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.48256,
+              "c_cos": 0.49973,
+              "r2": 0.24319
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.56362,
+              "c_cos": 0.55172,
+              "r2": 0.31247
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.5,
+            "val_r2": 0.16229,
+            "W_frob": 0.036,
+            "heldout_pilot5": {
+              "raw_cos": 0.5094,
+              "c_cos": 0.3989,
+              "r2": 0.1608
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.4404,
+              "c_cos": 0.37884,
+              "r2": 0.11625
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.45958,
+              "c_cos": 0.3905,
+              "r2": 0.15033
+            }
+          },
+          "vit_ds2": {
+            "alpha": 2.0,
+            "val_r2": 0.11708,
+            "W_frob": 0.007,
+            "heldout_pilot5": {
+              "raw_cos": 0.58835,
+              "c_cos": 0.34942,
+              "r2": 0.1272
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.53359,
+              "c_cos": 0.35883,
+              "r2": 0.09935
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.55181,
+              "c_cos": 0.32747,
+              "r2": 0.10267
+            }
+          }
+        },
+        "dit_b30_vel": {
+          "vit_emb": {
+            "alpha": 2.0,
+            "val_r2": 0.12053,
+            "W_frob": 0.03,
+            "heldout_pilot5": {
+              "raw_cos": 0.59778,
+              "c_cos": 0.33374,
+              "r2": 0.10864
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.572,
+              "c_cos": 0.33727,
+              "r2": 0.08763
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.58186,
+              "c_cos": 0.33976,
+              "r2": 0.11001
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.5,
+            "val_r2": 0.30557,
+            "W_frob": 0.029,
+            "heldout_pilot5": {
+              "raw_cos": 0.56866,
+              "c_cos": 0.52909,
+              "r2": 0.29074
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.48219,
+              "c_cos": 0.48569,
+              "r2": 0.24169
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.56591,
+              "c_cos": 0.55933,
+              "r2": 0.31917
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.5,
+            "val_r2": 0.1691,
+            "W_frob": 0.052,
+            "heldout_pilot5": {
+              "raw_cos": 0.51068,
+              "c_cos": 0.40019,
+              "r2": 0.16337
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.44679,
+              "c_cos": 0.37542,
+              "r2": 0.12801
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.46223,
+              "c_cos": 0.40143,
+              "r2": 0.15915
+            }
+          },
+          "vit_ds2": {
+            "alpha": 2.0,
+            "val_r2": 0.11985,
+            "W_frob": 0.01,
+            "heldout_pilot5": {
+              "raw_cos": 0.58973,
+              "c_cos": 0.3522,
+              "r2": 0.12936
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.53493,
+              "c_cos": 0.35947,
+              "r2": 0.1082
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.55352,
+              "c_cos": 0.33254,
+              "r2": 0.10796
+            }
+          }
+        },
+        "dit_b30_b35": {
+          "vit_emb": {
+            "alpha": 2.0,
+            "val_r2": 0.1293,
+            "W_frob": 0.025,
+            "heldout_pilot5": {
+              "raw_cos": 0.60305,
+              "c_cos": 0.34619,
+              "r2": 0.11729
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.56741,
+              "c_cos": 0.34827,
+              "r2": 0.08369
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.58552,
+              "c_cos": 0.34621,
+              "r2": 0.11575
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.5,
+            "val_r2": 0.32071,
+            "W_frob": 0.024,
+            "heldout_pilot5": {
+              "raw_cos": 0.5776,
+              "c_cos": 0.54097,
+              "r2": 0.30472
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.48471,
+              "c_cos": 0.49689,
+              "r2": 0.25091
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.57512,
+              "c_cos": 0.56762,
+              "r2": 0.33454
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.5,
+            "val_r2": 0.18202,
+            "W_frob": 0.043,
+            "heldout_pilot5": {
+              "raw_cos": 0.51996,
+              "c_cos": 0.41441,
+              "r2": 0.17734
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.4482,
+              "c_cos": 0.38341,
+              "r2": 0.1276
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.47035,
+              "c_cos": 0.40986,
+              "r2": 0.16905
+            }
+          },
+          "vit_ds2": {
+            "alpha": 2.0,
+            "val_r2": 0.12797,
+            "W_frob": 0.009,
+            "heldout_pilot5": {
+              "raw_cos": 0.59387,
+              "c_cos": 0.36428,
+              "r2": 0.13733
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.53412,
+              "c_cos": 0.36769,
+              "r2": 0.10342
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.55527,
+              "c_cos": 0.34035,
+              "r2": 0.11089
+            }
+          }
+        }
+      }
+    },
+    "100": {
+      "n_videos": 100,
+      "n_patches": 121500,
+      "features": {
+        "raw_vae": {
+          "vit_emb": {
+            "alpha": 0.1,
+            "val_r2": 0.04211,
+            "W_frob": 19.501,
+            "heldout_pilot5": {
+              "raw_cos": 0.55232,
+              "c_cos": 0.19311,
+              "r2": 0.03408
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.53528,
+              "c_cos": 0.20828,
+              "r2": 0.01941
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.544,
+              "c_cos": 0.21104,
+              "r2": 0.03244
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.1458,
+            "W_frob": 15.467,
+            "heldout_pilot5": {
+              "raw_cos": 0.47394,
+              "c_cos": 0.38108,
+              "r2": 0.1344
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.41145,
+              "c_cos": 0.37369,
+              "r2": 0.12185
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.45822,
+              "c_cos": 0.40267,
+              "r2": 0.14461
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.1,
+            "val_r2": 0.05455,
+            "W_frob": 16.6,
+            "heldout_pilot5": {
+              "raw_cos": 0.43143,
+              "c_cos": 0.23431,
+              "r2": 0.04827
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.39722,
+              "c_cos": 0.25708,
+              "r2": 0.04292
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.38993,
+              "c_cos": 0.24141,
+              "r2": 0.04537
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.1,
+            "val_r2": 0.04091,
+            "W_frob": 6.422,
+            "heldout_pilot5": {
+              "raw_cos": 0.54566,
+              "c_cos": 0.2219,
+              "r2": 0.04633
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.49239,
+              "c_cos": 0.22846,
+              "r2": 0.02358
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.52254,
+              "c_cos": 0.2213,
+              "r2": 0.0344
+            }
+          }
+        },
+        "dit_b30": {
+          "vit_emb": {
+            "alpha": 0.5,
+            "val_r2": 0.14452,
+            "W_frob": 0.05,
+            "heldout_pilot5": {
+              "raw_cos": 0.6086,
+              "c_cos": 0.36191,
+              "r2": 0.1289
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.57575,
+              "c_cos": 0.3644,
+              "r2": 0.0956
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.601,
+              "c_cos": 0.37386,
+              "r2": 0.13766
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.33864,
+            "W_frob": 0.049,
+            "heldout_pilot5": {
+              "raw_cos": 0.58413,
+              "c_cos": 0.54585,
+              "r2": 0.31397
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.50625,
+              "c_cos": 0.5228,
+              "r2": 0.28632
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.5928,
+              "c_cos": 0.58482,
+              "r2": 0.35552
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.5,
+            "val_r2": 0.20588,
+            "W_frob": 0.044,
+            "heldout_pilot5": {
+              "raw_cos": 0.52892,
+              "c_cos": 0.43035,
+              "r2": 0.19421
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.47964,
+              "c_cos": 0.41879,
+              "r2": 0.16695
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.49419,
+              "c_cos": 0.43764,
+              "r2": 0.2002
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.5,
+            "val_r2": 0.1465,
+            "W_frob": 0.018,
+            "heldout_pilot5": {
+              "raw_cos": 0.60341,
+              "c_cos": 0.3865,
+              "r2": 0.1588
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.5415,
+              "c_cos": 0.37481,
+              "r2": 0.11601
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.57419,
+              "c_cos": 0.36757,
+              "r2": 0.13831
+            }
+          }
+        },
+        "dit_b35": {
+          "vit_emb": {
+            "alpha": 0.5,
+            "val_r2": 0.13393,
+            "W_frob": 0.038,
+            "heldout_pilot5": {
+              "raw_cos": 0.60327,
+              "c_cos": 0.35244,
+              "r2": 0.12029
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.5648,
+              "c_cos": 0.36173,
+              "r2": 0.07858
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.59481,
+              "c_cos": 0.3606,
+              "r2": 0.1258
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.32386,
+            "W_frob": 0.037,
+            "heldout_pilot5": {
+              "raw_cos": 0.57613,
+              "c_cos": 0.53615,
+              "r2": 0.29965
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.48994,
+              "c_cos": 0.52043,
+              "r2": 0.25846
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.58425,
+              "c_cos": 0.57323,
+              "r2": 0.34067
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.5,
+            "val_r2": 0.18442,
+            "W_frob": 0.033,
+            "heldout_pilot5": {
+              "raw_cos": 0.5167,
+              "c_cos": 0.41507,
+              "r2": 0.17478
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.45994,
+              "c_cos": 0.39791,
+              "r2": 0.13646
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.48371,
+              "c_cos": 0.41949,
+              "r2": 0.18017
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.5,
+            "val_r2": 0.13608,
+            "W_frob": 0.013,
+            "heldout_pilot5": {
+              "raw_cos": 0.59761,
+              "c_cos": 0.37809,
+              "r2": 0.14851
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.5346,
+              "c_cos": 0.36622,
+              "r2": 0.09394
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.56793,
+              "c_cos": 0.35462,
+              "r2": 0.1256
+            }
+          }
+        },
+        "dit_b30_vel": {
+          "vit_emb": {
+            "alpha": 0.5,
+            "val_r2": 0.13609,
+            "W_frob": 0.054,
+            "heldout_pilot5": {
+              "raw_cos": 0.60272,
+              "c_cos": 0.35325,
+              "r2": 0.12051
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.56985,
+              "c_cos": 0.35573,
+              "r2": 0.08651
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.59587,
+              "c_cos": 0.36622,
+              "r2": 0.13033
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.32729,
+            "W_frob": 0.053,
+            "heldout_pilot5": {
+              "raw_cos": 0.57355,
+              "c_cos": 0.53294,
+              "r2": 0.29944
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.49679,
+              "c_cos": 0.51249,
+              "r2": 0.27127
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.58522,
+              "c_cos": 0.57499,
+              "r2": 0.34474
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.5,
+            "val_r2": 0.19668,
+            "W_frob": 0.047,
+            "heldout_pilot5": {
+              "raw_cos": 0.52225,
+              "c_cos": 0.42186,
+              "r2": 0.18479
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.4707,
+              "c_cos": 0.40704,
+              "r2": 0.15433
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.48842,
+              "c_cos": 0.42853,
+              "r2": 0.19208
+            }
+          },
+          "vit_ds2": {
+            "alpha": 2.0,
+            "val_r2": 0.13764,
+            "W_frob": 0.009,
+            "heldout_pilot5": {
+              "raw_cos": 0.59768,
+              "c_cos": 0.37147,
+              "r2": 0.14836
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.54524,
+              "c_cos": 0.36863,
+              "r2": 0.12243
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.57055,
+              "c_cos": 0.35379,
+              "r2": 0.13045
+            }
+          }
+        },
+        "dit_b30_b35": {
+          "vit_emb": {
+            "alpha": 0.5,
+            "val_r2": 0.14679,
+            "W_frob": 0.046,
+            "heldout_pilot5": {
+              "raw_cos": 0.60971,
+              "c_cos": 0.369,
+              "r2": 0.13216
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.56701,
+              "c_cos": 0.36541,
+              "r2": 0.08421
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.601,
+              "c_cos": 0.37642,
+              "r2": 0.13889
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.34129,
+            "W_frob": 0.044,
+            "heldout_pilot5": {
+              "raw_cos": 0.58385,
+              "c_cos": 0.54631,
+              "r2": 0.31451
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.49617,
+              "c_cos": 0.51989,
+              "r2": 0.27349
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.59382,
+              "c_cos": 0.58521,
+              "r2": 0.35959
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.5,
+            "val_r2": 0.20822,
+            "W_frob": 0.04,
+            "heldout_pilot5": {
+              "raw_cos": 0.52983,
+              "c_cos": 0.4348,
+              "r2": 0.19604
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.47019,
+              "c_cos": 0.41337,
+              "r2": 0.15457
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.497,
+              "c_cos": 0.44015,
+              "r2": 0.20351
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.5,
+            "val_r2": 0.14694,
+            "W_frob": 0.016,
+            "heldout_pilot5": {
+              "raw_cos": 0.60347,
+              "c_cos": 0.39175,
+              "r2": 0.15954
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.53402,
+              "c_cos": 0.37208,
+              "r2": 0.09783
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.57317,
+              "c_cos": 0.3692,
+              "r2": 0.13661
+            }
+          }
+        }
+      }
+    },
+    "200": {
+      "n_videos": 200,
+      "n_patches": 243000,
+      "features": {
+        "raw_vae": {
+          "vit_emb": {
+            "alpha": 0.1,
+            "val_r2": 0.04778,
+            "W_frob": 17.008,
+            "heldout_pilot5": {
+              "raw_cos": 0.5509,
+              "c_cos": 0.19189,
+              "r2": 0.03379
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.54033,
+              "c_cos": 0.21568,
+              "r2": 0.02456
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.55096,
+              "c_cos": 0.22564,
+              "r2": 0.04069
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.14931,
+            "W_frob": 14.624,
+            "heldout_pilot5": {
+              "raw_cos": 0.47247,
+              "c_cos": 0.37915,
+              "r2": 0.13358
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.42602,
+              "c_cos": 0.38066,
+              "r2": 0.12993
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.46488,
+              "c_cos": 0.40755,
+              "r2": 0.1482
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.1,
+            "val_r2": 0.06181,
+            "W_frob": 14.689,
+            "heldout_pilot5": {
+              "raw_cos": 0.42964,
+              "c_cos": 0.23696,
+              "r2": 0.05029
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.41499,
+              "c_cos": 0.27279,
+              "r2": 0.05336
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.39849,
+              "c_cos": 0.25534,
+              "r2": 0.05357
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.1,
+            "val_r2": 0.05203,
+            "W_frob": 5.461,
+            "heldout_pilot5": {
+              "raw_cos": 0.54408,
+              "c_cos": 0.21923,
+              "r2": 0.04603
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.50167,
+              "c_cos": 0.23445,
+              "r2": 0.03218
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.53125,
+              "c_cos": 0.23433,
+              "r2": 0.04531
+            }
+          }
+        },
+        "dit_b30": {
+          "vit_emb": {
+            "alpha": 0.1,
+            "val_r2": 0.15799,
+            "W_frob": 0.093,
+            "heldout_pilot5": {
+              "raw_cos": 0.60989,
+              "c_cos": 0.37268,
+              "r2": 0.134
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.57889,
+              "c_cos": 0.35443,
+              "r2": 0.09127
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.61153,
+              "c_cos": 0.3949,
+              "r2": 0.15498
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.35086,
+            "W_frob": 0.045,
+            "heldout_pilot5": {
+              "raw_cos": 0.58904,
+              "c_cos": 0.55031,
+              "r2": 0.32155
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.53565,
+              "c_cos": 0.5442,
+              "r2": 0.31407
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.60531,
+              "c_cos": 0.59679,
+              "r2": 0.37036
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.1,
+            "val_r2": 0.22751,
+            "W_frob": 0.082,
+            "heldout_pilot5": {
+              "raw_cos": 0.5337,
+              "c_cos": 0.441,
+              "r2": 0.20393
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.50145,
+              "c_cos": 0.41988,
+              "r2": 0.176
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.51383,
+              "c_cos": 0.46237,
+              "r2": 0.22741
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.5,
+            "val_r2": 0.16639,
+            "W_frob": 0.016,
+            "heldout_pilot5": {
+              "raw_cos": 0.60801,
+              "c_cos": 0.39653,
+              "r2": 0.16817
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.55551,
+              "c_cos": 0.38106,
+              "r2": 0.13384
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.58914,
+              "c_cos": 0.38862,
+              "r2": 0.15924
+            }
+          }
+        },
+        "dit_b35": {
+          "vit_emb": {
+            "alpha": 0.1,
+            "val_r2": 0.1473,
+            "W_frob": 0.071,
+            "heldout_pilot5": {
+              "raw_cos": 0.60464,
+              "c_cos": 0.36655,
+              "r2": 0.12572
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.56755,
+              "c_cos": 0.36142,
+              "r2": 0.07656
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.60617,
+              "c_cos": 0.38778,
+              "r2": 0.14526
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.33723,
+            "W_frob": 0.034,
+            "heldout_pilot5": {
+              "raw_cos": 0.58121,
+              "c_cos": 0.54111,
+              "r2": 0.30732
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.5259,
+              "c_cos": 0.5396,
+              "r2": 0.29289
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.59684,
+              "c_cos": 0.58563,
+              "r2": 0.35606
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.1,
+            "val_r2": 0.20818,
+            "W_frob": 0.063,
+            "heldout_pilot5": {
+              "raw_cos": 0.52294,
+              "c_cos": 0.42851,
+              "r2": 0.18657
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.482,
+              "c_cos": 0.41635,
+              "r2": 0.14966
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.50444,
+              "c_cos": 0.44803,
+              "r2": 0.20925
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.5,
+            "val_r2": 0.15539,
+            "W_frob": 0.012,
+            "heldout_pilot5": {
+              "raw_cos": 0.60247,
+              "c_cos": 0.38616,
+              "r2": 0.15899
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.55121,
+              "c_cos": 0.37558,
+              "r2": 0.1201
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.5838,
+              "c_cos": 0.37843,
+              "r2": 0.14767
+            }
+          }
+        },
+        "dit_b30_vel": {
+          "vit_emb": {
+            "alpha": 0.5,
+            "val_r2": 0.15137,
+            "W_frob": 0.048,
+            "heldout_pilot5": {
+              "raw_cos": 0.60772,
+              "c_cos": 0.36558,
+              "r2": 0.12964
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.58466,
+              "c_cos": 0.36313,
+              "r2": 0.1017
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.60925,
+              "c_cos": 0.38715,
+              "r2": 0.14871
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.34688,
+            "W_frob": 0.047,
+            "heldout_pilot5": {
+              "raw_cos": 0.58353,
+              "c_cos": 0.54385,
+              "r2": 0.31509
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.53022,
+              "c_cos": 0.53903,
+              "r2": 0.30826
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.60162,
+              "c_cos": 0.59177,
+              "r2": 0.36596
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.1,
+            "val_r2": 0.21692,
+            "W_frob": 0.085,
+            "heldout_pilot5": {
+              "raw_cos": 0.52617,
+              "c_cos": 0.43216,
+              "r2": 0.19258
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.49277,
+              "c_cos": 0.41122,
+              "r2": 0.16201
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.50797,
+              "c_cos": 0.45296,
+              "r2": 0.2184
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.5,
+            "val_r2": 0.1602,
+            "W_frob": 0.017,
+            "heldout_pilot5": {
+              "raw_cos": 0.60433,
+              "c_cos": 0.38991,
+              "r2": 0.16234
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.55122,
+              "c_cos": 0.37437,
+              "r2": 0.126
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.58567,
+              "c_cos": 0.38118,
+              "r2": 0.15359
+            }
+          }
+        },
+        "dit_b30_b35": {
+          "vit_emb": {
+            "alpha": 0.5,
+            "val_r2": 0.16112,
+            "W_frob": 0.041,
+            "heldout_pilot5": {
+              "raw_cos": 0.61348,
+              "c_cos": 0.37851,
+              "r2": 0.13876
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.58469,
+              "c_cos": 0.37105,
+              "r2": 0.10175
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.6148,
+              "c_cos": 0.40002,
+              "r2": 0.15817
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.35815,
+            "W_frob": 0.04,
+            "heldout_pilot5": {
+              "raw_cos": 0.59138,
+              "c_cos": 0.55442,
+              "r2": 0.32627
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.53567,
+              "c_cos": 0.54547,
+              "r2": 0.3132
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.60905,
+              "c_cos": 0.60032,
+              "r2": 0.37909
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.1,
+            "val_r2": 0.22865,
+            "W_frob": 0.075,
+            "heldout_pilot5": {
+              "raw_cos": 0.53465,
+              "c_cos": 0.44466,
+              "r2": 0.20462
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.49355,
+              "c_cos": 0.41685,
+              "r2": 0.16321
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.51658,
+              "c_cos": 0.4655,
+              "r2": 0.23071
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.5,
+            "val_r2": 0.17059,
+            "W_frob": 0.015,
+            "heldout_pilot5": {
+              "raw_cos": 0.60989,
+              "c_cos": 0.40309,
+              "r2": 0.17277
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.55115,
+              "c_cos": 0.37699,
+              "r2": 0.1239
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.59089,
+              "c_cos": 0.39431,
+              "r2": 0.16271
+            }
+          }
+        }
+      }
+    },
+    "300": {
+      "n_videos": 300,
+      "n_patches": 364500,
+      "features": {
+        "raw_vae": {
+          "vit_emb": {
+            "alpha": 0.1,
+            "val_r2": 0.04932,
+            "W_frob": 16.51,
+            "heldout_pilot5": {
+              "raw_cos": 0.5507,
+              "c_cos": 0.19492,
+              "r2": 0.03461
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.54425,
+              "c_cos": 0.22868,
+              "r2": 0.03162
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.55259,
+              "c_cos": 0.23406,
+              "r2": 0.04369
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.15115,
+            "W_frob": 14.633,
+            "heldout_pilot5": {
+              "raw_cos": 0.47267,
+              "c_cos": 0.38292,
+              "r2": 0.13457
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.42924,
+              "c_cos": 0.38822,
+              "r2": 0.13754
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.4657,
+              "c_cos": 0.41065,
+              "r2": 0.14978
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.1,
+            "val_r2": 0.06388,
+            "W_frob": 14.292,
+            "heldout_pilot5": {
+              "raw_cos": 0.42997,
+              "c_cos": 0.24231,
+              "r2": 0.05216
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.42057,
+              "c_cos": 0.29198,
+              "r2": 0.06325
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.4008,
+              "c_cos": 0.26364,
+              "r2": 0.05776
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.1,
+            "val_r2": 0.05287,
+            "W_frob": 5.217,
+            "heldout_pilot5": {
+              "raw_cos": 0.54379,
+              "c_cos": 0.22365,
+              "r2": 0.04747
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.50638,
+              "c_cos": 0.25462,
+              "r2": 0.04714
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.53279,
+              "c_cos": 0.24292,
+              "r2": 0.05071
+            }
+          }
+        },
+        "dit_b30": {
+          "vit_emb": {
+            "alpha": 0.1,
+            "val_r2": 0.16514,
+            "W_frob": 0.088,
+            "heldout_pilot5": {
+              "raw_cos": 0.61237,
+              "c_cos": 0.38042,
+              "r2": 0.13882
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.59038,
+              "c_cos": 0.37404,
+              "r2": 0.10878
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.61668,
+              "c_cos": 0.40794,
+              "r2": 0.1641
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.35544,
+            "W_frob": 0.044,
+            "heldout_pilot5": {
+              "raw_cos": 0.59047,
+              "c_cos": 0.5538,
+              "r2": 0.32449
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.54555,
+              "c_cos": 0.56034,
+              "r2": 0.3263
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.60938,
+              "c_cos": 0.6026,
+              "r2": 0.37649
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.1,
+            "val_r2": 0.23694,
+            "W_frob": 0.078,
+            "heldout_pilot5": {
+              "raw_cos": 0.53767,
+              "c_cos": 0.44945,
+              "r2": 0.21095
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.51025,
+              "c_cos": 0.44075,
+              "r2": 0.19629
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.52151,
+              "c_cos": 0.47476,
+              "r2": 0.23925
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.1,
+            "val_r2": 0.17389,
+            "W_frob": 0.031,
+            "heldout_pilot5": {
+              "raw_cos": 0.60922,
+              "c_cos": 0.4081,
+              "r2": 0.17278
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.55802,
+              "c_cos": 0.39263,
+              "r2": 0.14041
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.59454,
+              "c_cos": 0.40652,
+              "r2": 0.17353
+            }
+          }
+        },
+        "dit_b35": {
+          "vit_emb": {
+            "alpha": 0.1,
+            "val_r2": 0.15459,
+            "W_frob": 0.068,
+            "heldout_pilot5": {
+              "raw_cos": 0.60639,
+              "c_cos": 0.37385,
+              "r2": 0.13058
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.57927,
+              "c_cos": 0.3785,
+              "r2": 0.09426
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.61109,
+              "c_cos": 0.39923,
+              "r2": 0.15384
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.34127,
+            "W_frob": 0.033,
+            "heldout_pilot5": {
+              "raw_cos": 0.58267,
+              "c_cos": 0.54469,
+              "r2": 0.31061
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.53526,
+              "c_cos": 0.55334,
+              "r2": 0.30598
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.60057,
+              "c_cos": 0.59104,
+              "r2": 0.36165
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.1,
+            "val_r2": 0.21748,
+            "W_frob": 0.06,
+            "heldout_pilot5": {
+              "raw_cos": 0.52717,
+              "c_cos": 0.43658,
+              "r2": 0.19374
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.49291,
+              "c_cos": 0.43399,
+              "r2": 0.1711
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.51165,
+              "c_cos": 0.45913,
+              "r2": 0.22027
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.1,
+            "val_r2": 0.16328,
+            "W_frob": 0.024,
+            "heldout_pilot5": {
+              "raw_cos": 0.60388,
+              "c_cos": 0.40073,
+              "r2": 0.16338
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.55319,
+              "c_cos": 0.39495,
+              "r2": 0.12377
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.58826,
+              "c_cos": 0.39513,
+              "r2": 0.16033
+            }
+          }
+        },
+        "dit_b30_vel": {
+          "vit_emb": {
+            "alpha": 0.1,
+            "val_r2": 0.15831,
+            "W_frob": 0.092,
+            "heldout_pilot5": {
+              "raw_cos": 0.60738,
+              "c_cos": 0.37372,
+              "r2": 0.13177
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.58582,
+              "c_cos": 0.36816,
+              "r2": 0.10121
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.61266,
+              "c_cos": 0.40106,
+              "r2": 0.15813
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.35399,
+            "W_frob": 0.045,
+            "heldout_pilot5": {
+              "raw_cos": 0.5871,
+              "c_cos": 0.55031,
+              "r2": 0.3216
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.54258,
+              "c_cos": 0.55799,
+              "r2": 0.32409
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.60737,
+              "c_cos": 0.59969,
+              "r2": 0.37453
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.1,
+            "val_r2": 0.22984,
+            "W_frob": 0.081,
+            "heldout_pilot5": {
+              "raw_cos": 0.53232,
+              "c_cos": 0.4432,
+              "r2": 0.2034
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.50454,
+              "c_cos": 0.43586,
+              "r2": 0.18845
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.51749,
+              "c_cos": 0.46774,
+              "r2": 0.23315
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.5,
+            "val_r2": 0.16697,
+            "W_frob": 0.016,
+            "heldout_pilot5": {
+              "raw_cos": 0.60728,
+              "c_cos": 0.40089,
+              "r2": 0.16895
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.56294,
+              "c_cos": 0.39995,
+              "r2": 0.14808
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.59081,
+              "c_cos": 0.39568,
+              "r2": 0.16526
+            }
+          }
+        },
+        "dit_b30_b35": {
+          "vit_emb": {
+            "alpha": 0.1,
+            "val_r2": 0.16767,
+            "W_frob": 0.082,
+            "heldout_pilot5": {
+              "raw_cos": 0.61287,
+              "c_cos": 0.3877,
+              "r2": 0.14179
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.58516,
+              "c_cos": 0.37691,
+              "r2": 0.10047
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.61779,
+              "c_cos": 0.41288,
+              "r2": 0.16764
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.36414,
+            "W_frob": 0.038,
+            "heldout_pilot5": {
+              "raw_cos": 0.59412,
+              "c_cos": 0.5593,
+              "r2": 0.33116
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.54725,
+              "c_cos": 0.5635,
+              "r2": 0.32942
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.61406,
+              "c_cos": 0.60716,
+              "r2": 0.38665
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.1,
+            "val_r2": 0.24061,
+            "W_frob": 0.071,
+            "heldout_pilot5": {
+              "raw_cos": 0.54005,
+              "c_cos": 0.45477,
+              "r2": 0.21424
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.50479,
+              "c_cos": 0.43975,
+              "r2": 0.18882
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.52538,
+              "c_cos": 0.47847,
+              "r2": 0.24422
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.5,
+            "val_r2": 0.17785,
+            "W_frob": 0.014,
+            "heldout_pilot5": {
+              "raw_cos": 0.61263,
+              "c_cos": 0.41318,
+              "r2": 0.1782
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.56508,
+              "c_cos": 0.40564,
+              "r2": 0.15034
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.59661,
+              "c_cos": 0.40937,
+              "r2": 0.17531
+            }
+          }
+        }
+      }
+    },
+    "420": {
+      "n_videos": 420,
+      "n_patches": 510300,
+      "features": {
+        "raw_vae": {
+          "vit_emb": {
+            "alpha": 0.1,
+            "val_r2": 0.05017,
+            "W_frob": 15.976,
+            "heldout_pilot5": {
+              "raw_cos": 0.5496,
+              "c_cos": 0.18922,
+              "r2": 0.03349
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.54586,
+              "c_cos": 0.22805,
+              "r2": 0.03354
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.5535,
+              "c_cos": 0.23634,
+              "r2": 0.04476
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.15194,
+            "W_frob": 14.554,
+            "heldout_pilot5": {
+              "raw_cos": 0.47207,
+              "c_cos": 0.38121,
+              "r2": 0.13444
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.43028,
+              "c_cos": 0.39193,
+              "r2": 0.14055
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.46575,
+              "c_cos": 0.41039,
+              "r2": 0.15036
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.1,
+            "val_r2": 0.06491,
+            "W_frob": 13.821,
+            "heldout_pilot5": {
+              "raw_cos": 0.42854,
+              "c_cos": 0.23621,
+              "r2": 0.05101
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.42027,
+              "c_cos": 0.28819,
+              "r2": 0.0631
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.40186,
+              "c_cos": 0.2661,
+              "r2": 0.05905
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.1,
+            "val_r2": 0.05427,
+            "W_frob": 4.995,
+            "heldout_pilot5": {
+              "raw_cos": 0.54198,
+              "c_cos": 0.21581,
+              "r2": 0.0453
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.50954,
+              "c_cos": 0.25938,
+              "r2": 0.05017
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.53483,
+              "c_cos": 0.24772,
+              "r2": 0.05354
+            }
+          }
+        },
+        "dit_b30": {
+          "vit_emb": {
+            "alpha": 0.1,
+            "val_r2": 0.1703,
+            "W_frob": 0.084,
+            "heldout_pilot5": {
+              "raw_cos": 0.61412,
+              "c_cos": 0.38219,
+              "r2": 0.14128
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.59435,
+              "c_cos": 0.37755,
+              "r2": 0.11434
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.62148,
+              "c_cos": 0.41467,
+              "r2": 0.17034
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.3588,
+            "W_frob": 0.043,
+            "heldout_pilot5": {
+              "raw_cos": 0.59165,
+              "c_cos": 0.55577,
+              "r2": 0.32637
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.54856,
+              "c_cos": 0.56514,
+              "r2": 0.33211
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.61178,
+              "c_cos": 0.60559,
+              "r2": 0.37994
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.1,
+            "val_r2": 0.24306,
+            "W_frob": 0.075,
+            "heldout_pilot5": {
+              "raw_cos": 0.53935,
+              "c_cos": 0.4502,
+              "r2": 0.21396
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.51517,
+              "c_cos": 0.44891,
+              "r2": 0.20519
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.52723,
+              "c_cos": 0.48203,
+              "r2": 0.24687
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.1,
+            "val_r2": 0.18168,
+            "W_frob": 0.03,
+            "heldout_pilot5": {
+              "raw_cos": 0.61054,
+              "c_cos": 0.40924,
+              "r2": 0.17611
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.56362,
+              "c_cos": 0.39702,
+              "r2": 0.14882
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.60115,
+              "c_cos": 0.41704,
+              "r2": 0.1841
+            }
+          }
+        },
+        "dit_b35": {
+          "vit_emb": {
+            "alpha": 0.1,
+            "val_r2": 0.16064,
+            "W_frob": 0.065,
+            "heldout_pilot5": {
+              "raw_cos": 0.60775,
+              "c_cos": 0.37556,
+              "r2": 0.13263
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.58619,
+              "c_cos": 0.38162,
+              "r2": 0.10247
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.61602,
+              "c_cos": 0.40608,
+              "r2": 0.16049
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.34493,
+            "W_frob": 0.032,
+            "heldout_pilot5": {
+              "raw_cos": 0.58399,
+              "c_cos": 0.54707,
+              "r2": 0.31288
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.53635,
+              "c_cos": 0.55728,
+              "r2": 0.31093
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.60321,
+              "c_cos": 0.59476,
+              "r2": 0.36563
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.1,
+            "val_r2": 0.22509,
+            "W_frob": 0.058,
+            "heldout_pilot5": {
+              "raw_cos": 0.52885,
+              "c_cos": 0.4387,
+              "r2": 0.19683
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.4967,
+              "c_cos": 0.43666,
+              "r2": 0.17783
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.51779,
+              "c_cos": 0.46803,
+              "r2": 0.22917
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.1,
+            "val_r2": 0.17141,
+            "W_frob": 0.022,
+            "heldout_pilot5": {
+              "raw_cos": 0.60514,
+              "c_cos": 0.402,
+              "r2": 0.16638
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.55894,
+              "c_cos": 0.39534,
+              "r2": 0.13548
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.59533,
+              "c_cos": 0.40629,
+              "r2": 0.1716
+            }
+          }
+        },
+        "dit_b30_vel": {
+          "vit_emb": {
+            "alpha": 0.1,
+            "val_r2": 0.1653,
+            "W_frob": 0.087,
+            "heldout_pilot5": {
+              "raw_cos": 0.61042,
+              "c_cos": 0.37665,
+              "r2": 0.13613
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.59122,
+              "c_cos": 0.37231,
+              "r2": 0.10888
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.61843,
+              "c_cos": 0.40906,
+              "r2": 0.16584
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.35891,
+            "W_frob": 0.044,
+            "heldout_pilot5": {
+              "raw_cos": 0.58955,
+              "c_cos": 0.55379,
+              "r2": 0.32546
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.54655,
+              "c_cos": 0.56355,
+              "r2": 0.3316
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.61063,
+              "c_cos": 0.60401,
+              "r2": 0.37936
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.1,
+            "val_r2": 0.23786,
+            "W_frob": 0.077,
+            "heldout_pilot5": {
+              "raw_cos": 0.5353,
+              "c_cos": 0.44544,
+              "r2": 0.20856
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.51089,
+              "c_cos": 0.44498,
+              "r2": 0.19953
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.52408,
+              "c_cos": 0.47632,
+              "r2": 0.24243
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.1,
+            "val_r2": 0.17482,
+            "W_frob": 0.031,
+            "heldout_pilot5": {
+              "raw_cos": 0.60628,
+              "c_cos": 0.40225,
+              "r2": 0.16954
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.55882,
+              "c_cos": 0.38906,
+              "r2": 0.13956
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.59754,
+              "c_cos": 0.40993,
+              "r2": 0.17796
+            }
+          }
+        },
+        "dit_b30_b35": {
+          "vit_emb": {
+            "alpha": 0.1,
+            "val_r2": 0.17489,
+            "W_frob": 0.078,
+            "heldout_pilot5": {
+              "raw_cos": 0.61521,
+              "c_cos": 0.39034,
+              "r2": 0.14524
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.59196,
+              "c_cos": 0.38239,
+              "r2": 0.10944
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.62366,
+              "c_cos": 0.42119,
+              "r2": 0.17573
+            }
+          },
+          "vit_ds0": {
+            "alpha": 0.1,
+            "val_r2": 0.36878,
+            "W_frob": 0.037,
+            "heldout_pilot5": {
+              "raw_cos": 0.59593,
+              "c_cos": 0.56214,
+              "r2": 0.33417
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.55083,
+              "c_cos": 0.56899,
+              "r2": 0.33647
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.61727,
+              "c_cos": 0.61144,
+              "r2": 0.39148
+            }
+          },
+          "vit_ds1": {
+            "alpha": 0.1,
+            "val_r2": 0.24915,
+            "W_frob": 0.068,
+            "heldout_pilot5": {
+              "raw_cos": 0.54237,
+              "c_cos": 0.45723,
+              "r2": 0.21863
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.51014,
+              "c_cos": 0.44675,
+              "r2": 0.19806
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.53274,
+              "c_cos": 0.48836,
+              "r2": 0.25467
+            }
+          },
+          "vit_ds2": {
+            "alpha": 0.1,
+            "val_r2": 0.18544,
+            "W_frob": 0.028,
+            "heldout_pilot5": {
+              "raw_cos": 0.61217,
+              "c_cos": 0.41695,
+              "r2": 0.17994
+            },
+            "ood_gopro3": {
+              "raw_cos": 0.56079,
+              "c_cos": 0.39609,
+              "r2": 0.13889
+            },
+            "heldout_diverse20": {
+              "raw_cos": 0.60273,
+              "c_cos": 0.42163,
+              "r2": 0.18735
+            }
+          }
+        }
+      }
+    }
+  },
+  "quant_robustness_Nall": {
+    "dit_b30": {
+      "vit_emb": {
+        "heldout_pilot5": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.61402,
+            "c_cos": 0.382,
+            "r2": 0.14114
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.61403,
+            "c_cos": 0.38202,
+            "r2": 0.14115
+          }
+        },
+        "heldout_diverse20": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.62136,
+            "c_cos": 0.41448,
+            "r2": 0.17019
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.62136,
+            "c_cos": 0.41448,
+            "r2": 0.17019
+          }
+        }
+      },
+      "vit_ds0": {
+        "heldout_pilot5": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.5915,
+            "c_cos": 0.55561,
+            "r2": 0.32619
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.5915,
+            "c_cos": 0.5556,
+            "r2": 0.32618
+          }
+        },
+        "heldout_diverse20": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.6116,
+            "c_cos": 0.60537,
+            "r2": 0.37973
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.61159,
+            "c_cos": 0.60536,
+            "r2": 0.37971
+          }
+        }
+      },
+      "vit_ds1": {
+        "heldout_pilot5": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.53918,
+            "c_cos": 0.44993,
+            "r2": 0.21373
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.53919,
+            "c_cos": 0.44993,
+            "r2": 0.21374
+          }
+        },
+        "heldout_diverse20": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.52705,
+            "c_cos": 0.48175,
+            "r2": 0.24663
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.52705,
+            "c_cos": 0.48175,
+            "r2": 0.24662
+          }
+        }
+      },
+      "vit_ds2": {
+        "heldout_pilot5": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.6104,
+            "c_cos": 0.40899,
+            "r2": 0.17586
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.61041,
+            "c_cos": 0.409,
+            "r2": 0.17588
+          }
+        },
+        "heldout_diverse20": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.60101,
+            "c_cos": 0.41674,
+            "r2": 0.18388
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.60102,
+            "c_cos": 0.41676,
+            "r2": 0.18389
+          }
+        }
+      }
+    },
+    "dit_b30_vel": {
+      "vit_emb": {
+        "heldout_pilot5": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.61034,
+            "c_cos": 0.37655,
+            "r2": 0.13603
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.61035,
+            "c_cos": 0.37657,
+            "r2": 0.13605
+          }
+        },
+        "heldout_diverse20": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.61833,
+            "c_cos": 0.40893,
+            "r2": 0.16571
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.61834,
+            "c_cos": 0.40894,
+            "r2": 0.16573
+          }
+        }
+      },
+      "vit_ds0": {
+        "heldout_pilot5": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.58944,
+            "c_cos": 0.55366,
+            "r2": 0.32533
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.58944,
+            "c_cos": 0.55367,
+            "r2": 0.32532
+          }
+        },
+        "heldout_diverse20": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.61052,
+            "c_cos": 0.60385,
+            "r2": 0.37922
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.61051,
+            "c_cos": 0.60385,
+            "r2": 0.3792
+          }
+        }
+      },
+      "vit_ds1": {
+        "heldout_pilot5": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.53517,
+            "c_cos": 0.44524,
+            "r2": 0.20837
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.53518,
+            "c_cos": 0.44526,
+            "r2": 0.20838
+          }
+        },
+        "heldout_diverse20": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.52397,
+            "c_cos": 0.47614,
+            "r2": 0.24228
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.52397,
+            "c_cos": 0.47615,
+            "r2": 0.24228
+          }
+        }
+      },
+      "vit_ds2": {
+        "heldout_pilot5": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.60618,
+            "c_cos": 0.40208,
+            "r2": 0.16936
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.6062,
+            "c_cos": 0.4021,
+            "r2": 0.16939
+          }
+        },
+        "heldout_diverse20": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.59744,
+            "c_cos": 0.40975,
+            "r2": 0.1778
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.59746,
+            "c_cos": 0.40977,
+            "r2": 0.17782
+          }
+        }
+      }
+    },
+    "dit_b30_b35": {
+      "vit_emb": {
+        "heldout_pilot5": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.61505,
+            "c_cos": 0.39008,
+            "r2": 0.14502
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.61507,
+            "c_cos": 0.39009,
+            "r2": 0.14504
+          }
+        },
+        "heldout_diverse20": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.62345,
+            "c_cos": 0.42088,
+            "r2": 0.17545
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.62347,
+            "c_cos": 0.4209,
+            "r2": 0.17546
+          }
+        }
+      },
+      "vit_ds0": {
+        "heldout_pilot5": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.59567,
+            "c_cos": 0.56183,
+            "r2": 0.3339
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.59567,
+            "c_cos": 0.56183,
+            "r2": 0.3339
+          }
+        },
+        "heldout_diverse20": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.61703,
+            "c_cos": 0.61113,
+            "r2": 0.39119
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.61703,
+            "c_cos": 0.61113,
+            "r2": 0.39117
+          }
+        }
+      },
+      "vit_ds1": {
+        "heldout_pilot5": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.54211,
+            "c_cos": 0.45682,
+            "r2": 0.21822
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.54212,
+            "c_cos": 0.45683,
+            "r2": 0.21825
+          }
+        },
+        "heldout_diverse20": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.53248,
+            "c_cos": 0.48796,
+            "r2": 0.25428
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.53249,
+            "c_cos": 0.48797,
+            "r2": 0.25429
+          }
+        }
+      },
+      "vit_ds2": {
+        "heldout_pilot5": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.61194,
+            "c_cos": 0.41659,
+            "r2": 0.17959
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.61197,
+            "c_cos": 0.41661,
+            "r2": 0.17963
+          }
+        },
+        "heldout_diverse20": {
+          "std_W_on_2pct_noise": {
+            "raw_cos": 0.6025,
+            "c_cos": 0.42121,
+            "r2": 0.18697
+          },
+          "qreg_W_on_2pct_noise": {
+            "raw_cos": 0.60252,
+            "c_cos": 0.42124,
+            "r2": 0.187
+          }
+        }
+      }
+    }
+  },
+  "winner_feature_by_diverse20": "dit_b30_b35",
+  "n_train_used": 420
+}

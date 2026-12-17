@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.mp4
+*.mkv
+*.wav
+*.png
+*.jpg
+*.jpeg
+.DS_Store
+.venv/
+venv/

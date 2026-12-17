@@ -1,0 +1,5343 @@
+{
+  "stage": "stage1c_step2_te_backprop_to_tokens",
+  "zero_cheat_contract": "Raw L50/L63 logit lens + exact TE 49->0 backprop GCG-Lite; zero ViT/pixels/chat/LLM",
+  "config": {
+    "clips": [
+      "p5b_windowcrash",
+      "anime_rooftop"
+    ],
+    "arms": [
+      "armA_cold",
+      "armB_plato_warm"
+    ],
+    "betas": [
+      0.0,
+      0.05,
+      0.25
+    ],
+    "gcg_steps": 40,
+    "num_candidates": 16,
+    "cos_weight": 2.0,
+    "init_from_logit_lens": true,
+    "verify_dit": true
+  },
+  "runtime_s": 1809.0,
+  "clips": [
+    {
+      "id": "p5b_windowcrash",
+      "arms": {
+        "armA_cold": {
+          "raw_logit_lens": {
+            "l50_direct": {
+              "greedy_ids": [
+                151643,
+                120142,
+                101664,
+                109737,
+                109737,
+                109737,
+                147264,
+                120760,
+                115180,
+                120648,
+                109737,
+                40799,
+                117788,
+                115180,
+                116574,
+                120648,
+                118481,
+                109737,
+                109737,
+                109737,
+                112213,
+                115180,
+                113300,
+                109737,
+                116746,
+                90931,
+                119174,
+                117319,
+                114698,
+                117319,
+                115180,
+                115180,
+                116574,
+                121840,
+                117375,
+                115180,
+                115180,
+                113324,
+                118575,
+                115743,
+                118575,
+                117432,
+                109737,
+                115180,
+                120648,
+                115743,
+                116224,
+                121402,
+                117375,
+                117375,
+                117375,
+                117375,
+                117375,
+                117375,
+                111763,
+                116868,
+                115180,
+                119174,
+                121296,
+                115180,
+                115180,
+                40799,
+                115180,
+                115180
+              ],
+              "greedy_text": "\u8d36\u8206\u4fdd\u8b77\u653f\u7b56\u4fdd\u8b77\u653f\u7b56\u4fdd\u8b77\u653f\u7b56\u2f74\u65ce\u5404\u884c\u5404\u665e\u4fdd\u8b77\u653f\u7b56 SimpleName\u5bb6\u7eba\u5404\u884c\u5404\u59d4\u7ec4\u7ec7\u90e8\u665e\u65e5\u62a5\u8bb0\u8005\u4fdd\u8b77\u653f\u7b56\u4fdd\u8b77\u653f\u7b56\u4fdd\u8b77\u653f\u7b56\u4ed6\u5df2\u7ecf\u5404\u884c\u5404\u5927\u9152\u5e97\u4fdd\u8b77\u653f\u7b56\u5fc3\u88e1chwitz\u6085\u5f71\u4e1a\u8d2b\u56f0\u6751\u5f71\u4e1a\u5404\u884c\u5404\u5404\u884c\u5404\u59d4\u7ec4\u7ec7\u90e8\u5b16\u5e94\u7528\u67e5\u770b\u5404\u884c\u5404\u5404\u884c\u5404\u4e0d\u53ef\u601d\u5973\u6027\u670b\u53cb\u5f35\u8cbc\u5973\u6027\u670b\u53cb\u7b2c\u4e00\u4e66\u8bb0\u4fdd\u8b77\u653f\u7b56\u5404\u884c\u5404\u665e\u5f35\u8cbc\u767d\u6591\u9f87\u5e94\u7528\u67e5\u770b\u5e94\u7528\u67e5\u770b\u5e94\u7528\u67e5\u770b\u5e94\u7528\u67e5\u770b\u5e94\u7528\u67e5\u770b\u5e94\u7528\u67e5\u770b\u59d4\u5ba3\u4f20\u90e8\u94af\u5404\u884c\u5404\u6085\u6e98\u5404\u884c\u5404\u5404\u884c\u5404 SimpleName\u5404\u884c\u5404\u5404\u884c\u5404",
+              "mean_top1_prob": 0.15,
+              "slots_preview_first16": [
+                [
+                  {
+                    "id": 151643,
+                    "tok": "<|endoftext|>",
+                    "prob": 0.0002
+                  },
+                  {
+                    "id": 12,
+                    "tok": "-",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 25,
+                    "tok": ":",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0001
+                  }
+                ],
+                [
+                  {
+                    "id": 120142,
+                    "tok": "\u8d36",
+                    "prob": 0.0189
+                  },
+                  {
+                    "id": 104896,
+                    "tok": "\u7684\u53d8\u5316",
+                    "prob": 0.0147
+                  },
+                  {
+                    "id": 103888,
+                    "tok": "\u7949",
+                    "prob": 0.013
+                  },
+                  {
+                    "id": 121872,
+                    "tok": "\u8c73",
+                    "prob": 0.0122
+                  },
+                  {
+                    "id": 111634,
+                    "tok": "\u6279\u590d",
+                    "prob": 0.0115
+                  }
+                ],
+                [
+                  {
+                    "id": 101664,
+                    "tok": "\u8206",
+                    "prob": 0.4011
+                  },
+                  {
+                    "id": 116436,
+                    "tok": "\u4f7f\u7528\u7db2\u8def",
+                    "prob": 0.0273
+                  },
+                  {
+                    "id": 121873,
+                    "tok": "\u58d1",
+                    "prob": 0.0166
+                  },
+                  {
+                    "id": 118079,
+                    "tok": "\u76f8\u95dc\u670d\u52d9",
+                    "prob": 0.0146
+                  },
+                  {
+                    "id": 112712,
+                    "tok": "\u4e4b\u5167\u5bb9",
+                    "prob": 0.0107
+                  }
+                ],
+                [
+                  {
+                    "id": 109737,
+                    "tok": "\u4fdd\u8b77\u653f\u7b56",
+                    "prob": 0.2923
+                  },
+                  {
+                    "id": 118079,
+                    "tok": "\u76f8\u95dc\u670d\u52d9",
+                    "prob": 0.0613
+                  },
+                  {
+                    "id": 120145,
+                    "tok": "\u94a3",
+                    "prob": 0.01
+                  },
+                  {
+                    "id": 118924,
+                    "tok": "\u4fc4\u56fd",
+                    "prob": 0.0078
+                  },
+                  {
+                    "id": 114475,
+                    "tok": "\u683c\u5c07",
+                    "prob": 0.0078
+                  }
+                ],
+                [
+                  {
+                    "id": 109737,
+                    "tok": "\u4fdd\u8b77\u653f\u7b56",
+                    "prob": 0.3192
+                  },
+                  {
+                    "id": 120819,
+                    "tok": "\u5a3c",
+                    "prob": 0.0807
+                  },
+                  {
+                    "id": 118079,
+                    "tok": "\u76f8\u95dc\u670d\u52d9",
+                    "prob": 0.0591
+                  },
+                  {
+                    "id": 115180,
+                    "tok": "\u5404\u884c\u5404",
+                    "prob": 0.0231
+                  },
+                  {
+                    "id": 114717,
+                    "tok": "\u8fd9\u6837\u7684\u8bdd",
+                    "prob": 0.0231
+                  }
+                ],
+                [
+                  {
+                    "id": 109737,
+                    "tok": "\u4fdd\u8b77\u653f\u7b56",
+                    "prob": 0.1223
+                  },
+                  {
+                    "id": 120648,
+                    "tok": "\u665e",
+                    "prob": 0.051
+                  },
+                  {
+                    "id": 120819,
+                    "tok": "\u5a3c",
+                    "prob": 0.0309
+                  },
+                  {
+                    "id": 106923,
+                    "tok": "\u6539\u9769\u53d1\u5c55",
+                    "prob": 0.0256
+                  },
+                  {
+                    "id": 105105,
+                    "tok": "\u808c\u80a4",
+                    "prob": 0.0155
+                  }
+                ],
+                [
+                  {
+                    "id": 147264,
+                    "tok": "\u2f74",
+                    "prob": 0.0375
+                  },
+                  {
+                    "id": 118183,
+                    "tok": "\u8111\u5b50\u91cc",
+                    "prob": 0.0352
+                  },
+                  {
+                    "id": 40799,
+                    "tok": " SimpleName",
+                    "prob": 0.0292
+                  },
+                  {
+                    "id": 114698,
+                    "tok": "\u8d2b\u56f0\u6751",
+                    "prob": 0.0258
+                  },
+                  {
+                    "id": 109737,
+                    "tok": "\u4fdd\u8b77\u653f\u7b56",
+                    "prob": 0.0258
+                  }
+                ],
+                [
+                  {
+                    "id": 120760,
+                    "tok": "\u65ce",
+                    "prob": 0.1675
+                  },
+                  {
+                    "id": 121645,
+                    "tok": "\u9e5e",
+                    "prob": 0.0398
+                  },
+                  {
+                    "id": 40799,
+                    "tok": " SimpleName",
+                    "prob": 0.0241
+                  },
+                  {
+                    "id": 115656,
+                    "tok": "\u6b0a\u76ca",
+                    "prob": 0.0213
+                  },
+                  {
+                    "id": 120480,
+                    "tok": "\u65c4",
+                    "prob": 0.0188
+                  }
+                ],
+                [
+                  {
+                    "id": 115180,
+                    "tok": "\u5404\u884c\u5404",
+                    "prob": 0.1178
+                  },
+                  {
+                    "id": 109737,
+                    "tok": "\u4fdd\u8b77\u653f\u7b56",
+                    "prob": 0.0556
+                  },
+                  {
+                    "id": 117375,
+                    "tok": "\u5e94\u7528\u67e5\u770b",
+                    "prob": 0.0461
+                  },
+                  {
+                    "id": 147264,
+                    "tok": "\u2f74",
+                    "prob": 0.028
+                  },
+                  {
+                    "id": 121840,
+                    "tok": "\u5b16",
+                    "prob": 0.0247
+                  }
+                ],
+                [
+                  {
+                    "id": 120648,
+                    "tok": "\u665e",
+                    "prob": 0.062
+                  },
+                  {
+                    "id": 109737,
+                    "tok": "\u4fdd\u8b77\u653f\u7b56",
+                    "prob": 0.0547
+                  },
+                  {
+                    "id": 110284,
+                    "tok": "\u628a\u5979",
+                    "prob": 0.0353
+                  },
+                  {
+                    "id": 117319,
+                    "tok": "\u5f71\u4e1a",
+                    "prob": 0.0293
+                  },
+                  {
+                    "id": 116574,
+                    "tok": "\u59d4\u7ec4\u7ec7\u90e8",
+                    "prob": 0.0275
+                  }
+                ],
+                [
+                  {
+                    "id": 109737,
+                    "tok": "\u4fdd\u8b77\u653f\u7b56",
+                    "prob": 0.1189
+                  },
+                  {
+                    "id": 113300,
+                    "tok": "\u5927\u9152\u5e97",
+                    "prob": 0.1049
+                  },
+                  {
+                    "id": 121296,
+                    "tok": "\u6e98",
+                    "prob": 0.0437
+                  },
+                  {
+                    "id": 118827,
+                    "tok": "\u4eba\u793e\u5c40",
+                    "prob": 0.0151
+                  },
+                  {
+                    "id": 115938,
+                    "tok": "\u65b0\u683c\u5c40",
+                    "prob": 0.0151
+                  }
+                ],
+                [
+                  {
+                    "id": 40799,
+                    "tok": " SimpleName",
+                    "prob": 0.0691
+                  },
+                  {
+                    "id": 117788,
+                    "tok": "\u5bb6\u7eba",
+                    "prob": 0.0538
+                  },
+                  {
+                    "id": 119714,
+                    "tok": "\u948c",
+                    "prob": 0.0506
+                  },
+                  {
+                    "id": 129404,
+                    "tok": "\u05d3\u05e3",
+                    "prob": 0.0288
+                  },
+                  {
+                    "id": 120447,
+                    "tok": "\u887e",
+                    "prob": 0.0254
+                  }
+                ],
+                [
+                  {
+                    "id": 117788,
+                    "tok": "\u5bb6\u7eba",
+                    "prob": 0.0672
+                  },
+                  {
+                    "id": 109737,
+                    "tok": "\u4fdd\u8b77\u653f\u7b56",
+                    "prob": 0.0434
+                  },
+                  {
+                    "id": 120480,
+                    "tok": "\u65c4",
+                    "prob": 0.0263
+                  },
+                  {
+                    "id": 117375,
+                    "tok": "\u5e94\u7528\u67e5\u770b",
+                    "prob": 0.0263
+                  },
+                  {
+                    "id": 120669,
+                    "tok": "\u5550",
+                    "prob": 0.0181
+                  }
+                ],
+                [
+                  {
+                    "id": 115180,
+                    "tok": "\u5404\u884c\u5404",
+                    "prob": 0.0604
+                  },
+                  {
+                    "id": 113300,
+                    "tok": "\u5927\u9152\u5e97",
+                    "prob": 0.0501
+                  },
+                  {
+                    "id": 120085,
+                    "tok": "\u6b82",
+                    "prob": 0.0286
+                  },
+                  {
+                    "id": 105578,
+                    "tok": "\u6fb3\u5927",
+                    "prob": 0.0237
+                  },
+                  {
+                    "id": 114698,
+                    "tok": "\u8d2b\u56f0\u6751",
+                    "prob": 0.0196
+                  }
+                ],
+                [
+                  {
+                    "id": 116574,
+                    "tok": "\u59d4\u7ec4\u7ec7\u90e8",
+                    "prob": 0.0925
+                  },
+                  {
+                    "id": 120669,
+                    "tok": "\u5550",
+                    "prob": 0.0767
+                  },
+                  {
+                    "id": 115180,
+                    "tok": "\u5404\u884c\u5404",
+                    "prob": 0.0597
+                  },
+                  {
+                    "id": 117811,
+                    "tok": "\u4f7f\u7528\u8005\u6216",
+                    "prob": 0.0495
+                  },
+                  {
+                    "id": 121840,
+                    "tok": "\u5b16",
+                    "prob": 0.034
+                  }
+                ],
+                [
+                  {
+                    "id": 120648,
+                    "tok": "\u665e",
+                    "prob": 0.0754
+                  },
+                  {
+                    "id": 120960,
+                    "tok": "\u9507",
+                    "prob": 0.0314
+                  },
+                  {
+                    "id": 115180,
+                    "tok": "\u5404\u884c\u5404",
+                    "prob": 0.0295
+                  },
+                  {
+                    "id": 119714,
+                    "tok": "\u948c",
+                    "prob": 0.0179
+                  },
+                  {
+                    "id": 116293,
+                    "tok": "\u7701\u6559\u80b2",
+                    "prob": 0.0179
+                  }
+                ]
+              ]
+            },
+            "l63_causal": {
+              "greedy_ids": [
+                25,
+                504,
+                374,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109
+              ],
+              "greedy_text": ": from is scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene",
+              "mean_top1_prob": 0.9038,
+              "slots_preview_first16": [
+                [
+                  {
+                    "id": 25,
+                    "tok": ":",
+                    "prob": 0.8476
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0073
+                  },
+                  {
+                    "id": 536,
+                    "tok": " class",
+                    "prob": 0.0021
+                  },
+                  {
+                    "id": 1290,
+                    "tok": " right",
+                    "prob": 0.0019
+                  },
+                  {
+                    "id": 1697,
+                    "tok": " person",
+                    "prob": 0.0016
+                  }
+                ],
+                [
+                  {
+                    "id": 504,
+                    "tok": " from",
+                    "prob": 0.3667
+                  },
+                  {
+                    "id": 304,
+                    "tok": " in",
+                    "prob": 0.1349
+                  },
+                  {
+                    "id": 315,
+                    "tok": " of",
+                    "prob": 0.0987
+                  },
+                  {
+                    "id": 374,
+                    "tok": " is",
+                    "prob": 0.0637
+                  },
+                  {
+                    "id": 429,
+                    "tok": " that",
+                    "prob": 0.0301
+                  }
+                ],
+                [
+                  {
+                    "id": 374,
+                    "tok": " is",
+                    "prob": 0.0911
+                  },
+                  {
+                    "id": 315,
+                    "tok": " of",
+                    "prob": 0.0487
+                  },
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.0444
+                  },
+                  {
+                    "id": 304,
+                    "tok": " in",
+                    "prob": 0.0357
+                  },
+                  {
+                    "id": 284,
+                    "tok": " =",
+                    "prob": 0.0296
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.3418
+                  },
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.0632
+                  },
+                  {
+                    "id": 374,
+                    "tok": " is",
+                    "prob": 0.0383
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0338
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0318
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.5716
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0414
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0365
+                  },
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.0139
+                  },
+                  {
+                    "id": 374,
+                    "tok": " is",
+                    "prob": 0.0134
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.6971
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0505
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0306
+                  },
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.0106
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0093
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.7335
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0414
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0322
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0092
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0081
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.8633
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0335
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0168
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0048
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0038
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.8479
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.035
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0212
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0061
+                  },
+                  {
+                    "id": 315,
+                    "tok": " of",
+                    "prob": 0.0047
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.8592
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0355
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0215
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0054
+                  },
+                  {
+                    "id": 715,
+                    "tok": " \n",
+                    "prob": 0.0031
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.8709
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0359
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0232
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0038
+                  },
+                  {
+                    "id": 715,
+                    "tok": " \n",
+                    "prob": 0.0023
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.9003
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0349
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0155
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0039
+                  },
+                  {
+                    "id": 715,
+                    "tok": " \n",
+                    "prob": 0.0035
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.7926
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0737
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0395
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0064
+                  },
+                  {
+                    "id": 715,
+                    "tok": " \n",
+                    "prob": 0.0044
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.837
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.057
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0305
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0047
+                  },
+                  {
+                    "id": 715,
+                    "tok": " \n",
+                    "prob": 0.0032
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.8699
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0491
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0247
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0043
+                  },
+                  {
+                    "id": 715,
+                    "tok": " \n",
+                    "prob": 0.0029
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.9087
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0311
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0189
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0033
+                  },
+                  {
+                    "id": 715,
+                    "tok": " \n",
+                    "prob": 0.0029
+                  }
+                ]
+              ]
+            }
+          },
+          "gcg_pareto": {
+            "beta_0p00": {
+              "beta": 0.0,
+              "runtime_s": 15.1,
+              "accepted_swaps": 0,
+              "init": {
+                "total": 8.87169,
+                "mse": 8.43384,
+                "cos": 0.78108,
+                "nll": 0.772
+              },
+              "final": {
+                "total": 8.87169,
+                "mse": 8.43384,
+                "cos": 0.7811,
+                "nll": 0.772,
+                "perplexity": 2.16
+              },
+              "token_ids": [
+                32,
+                504,
+                374,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109
+              ],
+              "decoded_text": "A from is scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene",
+              "history": [
+                {
+                  "step": 0,
+                  "total": 8.87169,
+                  "mse": 8.43384,
+                  "cos": 0.7811,
+                  "nll": 0.772
+                },
+                {
+                  "step": 10,
+                  "total": 8.87169,
+                  "mse": 8.43384,
+                  "cos": 0.7811,
+                  "nll": 0.772,
+                  "early_stop": true
+                }
+              ],
+              "closedloop_heldout_fm_mse": 0.178642,
+              "closedloop_heldout_cproj_cos": 0.04129
+            },
+            "beta_0p05": {
+              "beta": 0.05,
+              "runtime_s": 15.0,
+              "accepted_swaps": 0,
+              "init": {
+                "total": 8.91029,
+                "mse": 8.43384,
+                "cos": 0.78108,
+                "nll": 0.772
+              },
+              "final": {
+                "total": 8.91029,
+                "mse": 8.43384,
+                "cos": 0.7811,
+                "nll": 0.772,
+                "perplexity": 2.16
+              },
+              "token_ids": [
+                32,
+                504,
+                374,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109
+              ],
+              "decoded_text": "A from is scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene",
+              "history": [
+                {
+                  "step": 0,
+                  "total": 8.91029,
+                  "mse": 8.43384,
+                  "cos": 0.7811,
+                  "nll": 0.772
+                },
+                {
+                  "step": 10,
+                  "total": 8.91029,
+                  "mse": 8.43384,
+                  "cos": 0.7811,
+                  "nll": 0.772,
+                  "early_stop": true
+                }
+              ],
+              "closedloop_heldout_fm_mse": 0.178642,
+              "closedloop_heldout_cproj_cos": 0.04129
+            },
+            "beta_0p25": {
+              "beta": 0.25,
+              "runtime_s": 15.0,
+              "accepted_swaps": 0,
+              "init": {
+                "total": 9.06469,
+                "mse": 8.43384,
+                "cos": 0.78108,
+                "nll": 0.772
+              },
+              "final": {
+                "total": 9.06469,
+                "mse": 8.43384,
+                "cos": 0.7811,
+                "nll": 0.772,
+                "perplexity": 2.16
+              },
+              "token_ids": [
+                32,
+                504,
+                374,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109
+              ],
+              "decoded_text": "A from is scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene",
+              "history": [
+                {
+                  "step": 0,
+                  "total": 9.06469,
+                  "mse": 8.43384,
+                  "cos": 0.7811,
+                  "nll": 0.772
+                },
+                {
+                  "step": 10,
+                  "total": 9.06469,
+                  "mse": 8.43384,
+                  "cos": 0.7811,
+                  "nll": 0.772,
+                  "early_stop": true
+                }
+              ],
+              "closedloop_heldout_fm_mse": 0.178642,
+              "closedloop_heldout_cproj_cos": 0.04129
+            }
+          }
+        },
+        "armB_plato_warm": {
+          "raw_logit_lens": {
+            "l50_direct": {
+              "greedy_ids": [
+                151643,
+                84616,
+                84616,
+                123591,
+                115953,
+                119863,
+                115953,
+                115953,
+                120009,
+                123243,
+                121445,
+                120009,
+                120009,
+                115953,
+                121835,
+                122078,
+                120563,
+                121636,
+                121040,
+                131105,
+                122236,
+                121093,
+                121445,
+                121445,
+                119729,
+                122168,
+                121357,
+                120563,
+                120266,
+                121531,
+                118427,
+                115953,
+                121445,
+                121445,
+                120260,
+                119589,
+                121835,
+                132501,
+                107016,
+                121445,
+                120944,
+                120944,
+                132501,
+                121357,
+                132501,
+                121161,
+                122874,
+                119668,
+                121531,
+                120009,
+                122236,
+                113421,
+                120009,
+                116795,
+                120581,
+                121795,
+                121900,
+                120591,
+                116863,
+                119804,
+                103482,
+                103875,
+                111889,
+                120009
+              ],
+              "greedy_text": "fullfile fullfile\u5b1b\u70e8\u7085\u70e8\u70e8\u73cf\u9123\u9537\u73cf\u73cf\u70e8\u6fa5\u9aa7\u57f8\u9554\u711c\u0440\u043e\u0441\u0441\u0438\u0439\u0441\u043a\u98cf\u7f17\u9537\u9537\u5942\u90a0\u7fe5\u57f8\u59ee\u5ada\u5bf9\u5176\u771f\u5b9e\u70e8\u9537\u9537\u6636\u5739\u6fa5\u0431\u043b\u0430\u0433\u043e\u603b\u516c\u53f8\u9537\u9044\u9044\u0431\u043b\u0430\u0433\u043e\u7fe5\u0431\u043b\u0430\u0433\u043e\u7893\u5803\u82cc\u5ada\u73cf\u98cf\u4e00\u4e2a\u804c\u4e1a\u73cf\u519c\u8d38\u57ed\u5fbc\u956a\u83fd\u57ce\u4e61\u5c45\u6c11\u52bc\u7a23\u5a6a\u5f53\u4e4b\u73cf",
+              "mean_top1_prob": 0.0465,
+              "slots_preview_first16": [
+                [
+                  {
+                    "id": 151643,
+                    "tok": "<|endoftext|>",
+                    "prob": 0.0002
+                  },
+                  {
+                    "id": 12,
+                    "tok": "-",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 25,
+                    "tok": ":",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0001
+                  }
+                ],
+                [
+                  {
+                    "id": 84616,
+                    "tok": " fullfile",
+                    "prob": 0.0004
+                  },
+                  {
+                    "id": 121040,
+                    "tok": "\u711c",
+                    "prob": 0.0003
+                  },
+                  {
+                    "id": 120021,
+                    "tok": "\u8d73",
+                    "prob": 0.0003
+                  },
+                  {
+                    "id": 99231,
+                    "tok": "\ufffd",
+                    "prob": 0.0002
+                  },
+                  {
+                    "id": 123591,
+                    "tok": "\u5b1b",
+                    "prob": 0.0002
+                  }
+                ],
+                [
+                  {
+                    "id": 84616,
+                    "tok": " fullfile",
+                    "prob": 0.0005
+                  },
+                  {
+                    "id": 120282,
+                    "tok": "\u6308",
+                    "prob": 0.0004
+                  },
+                  {
+                    "id": 121040,
+                    "tok": "\u711c",
+                    "prob": 0.0004
+                  },
+                  {
+                    "id": 123591,
+                    "tok": "\u5b1b",
+                    "prob": 0.0003
+                  },
+                  {
+                    "id": 120000,
+                    "tok": "\u7ec0",
+                    "prob": 0.0003
+                  }
+                ],
+                [
+                  {
+                    "id": 123591,
+                    "tok": "\u5b1b",
+                    "prob": 0.0007
+                  },
+                  {
+                    "id": 115953,
+                    "tok": "\u70e8",
+                    "prob": 0.0005
+                  },
+                  {
+                    "id": 84616,
+                    "tok": " fullfile",
+                    "prob": 0.0004
+                  },
+                  {
+                    "id": 103587,
+                    "tok": "\u4ece\u4e25",
+                    "prob": 0.0004
+                  },
+                  {
+                    "id": 120009,
+                    "tok": "\u73cf",
+                    "prob": 0.0004
+                  }
+                ],
+                [
+                  {
+                    "id": 115953,
+                    "tok": "\u70e8",
+                    "prob": 0.0008
+                  },
+                  {
+                    "id": 123591,
+                    "tok": "\u5b1b",
+                    "prob": 0.0008
+                  },
+                  {
+                    "id": 84616,
+                    "tok": " fullfile",
+                    "prob": 0.0007
+                  },
+                  {
+                    "id": 120282,
+                    "tok": "\u6308",
+                    "prob": 0.0007
+                  },
+                  {
+                    "id": 119061,
+                    "tok": "\u5f91",
+                    "prob": 0.0006
+                  }
+                ],
+                [
+                  {
+                    "id": 119863,
+                    "tok": "\u7085",
+                    "prob": 0.0025
+                  },
+                  {
+                    "id": 120009,
+                    "tok": "\u73cf",
+                    "prob": 0.0017
+                  },
+                  {
+                    "id": 121093,
+                    "tok": "\u7f17",
+                    "prob": 0.0015
+                  },
+                  {
+                    "id": 121548,
+                    "tok": "\u596d",
+                    "prob": 0.0015
+                  },
+                  {
+                    "id": 121835,
+                    "tok": "\u6fa5",
+                    "prob": 0.0014
+                  }
+                ],
+                [
+                  {
+                    "id": 115953,
+                    "tok": "\u70e8",
+                    "prob": 0.0067
+                  },
+                  {
+                    "id": 125355,
+                    "tok": "\u0e42\u0e17",
+                    "prob": 0.0015
+                  },
+                  {
+                    "id": 123591,
+                    "tok": "\u5b1b",
+                    "prob": 0.0015
+                  },
+                  {
+                    "id": 121835,
+                    "tok": "\u6fa5",
+                    "prob": 0.0014
+                  },
+                  {
+                    "id": 71371,
+                    "tok": "APPED",
+                    "prob": 0.0009
+                  }
+                ],
+                [
+                  {
+                    "id": 115953,
+                    "tok": "\u70e8",
+                    "prob": 0.0059
+                  },
+                  {
+                    "id": 120009,
+                    "tok": "\u73cf",
+                    "prob": 0.0026
+                  },
+                  {
+                    "id": 121835,
+                    "tok": "\u6fa5",
+                    "prob": 0.0022
+                  },
+                  {
+                    "id": 120264,
+                    "tok": "\u80e5",
+                    "prob": 0.0021
+                  },
+                  {
+                    "id": 120304,
+                    "tok": "\u57b8",
+                    "prob": 0.0019
+                  }
+                ],
+                [
+                  {
+                    "id": 120009,
+                    "tok": "\u73cf",
+                    "prob": 0.0291
+                  },
+                  {
+                    "id": 121040,
+                    "tok": "\u711c",
+                    "prob": 0.0038
+                  },
+                  {
+                    "id": 121294,
+                    "tok": "\u6edf",
+                    "prob": 0.0032
+                  },
+                  {
+                    "id": 122524,
+                    "tok": "\u6d38",
+                    "prob": 0.0028
+                  },
+                  {
+                    "id": 122915,
+                    "tok": "\u5a73",
+                    "prob": 0.0023
+                  }
+                ],
+                [
+                  {
+                    "id": 123243,
+                    "tok": "\u9123",
+                    "prob": 0.0075
+                  },
+                  {
+                    "id": 121835,
+                    "tok": "\u6fa5",
+                    "prob": 0.007
+                  },
+                  {
+                    "id": 120009,
+                    "tok": "\u73cf",
+                    "prob": 0.007
+                  },
+                  {
+                    "id": 122461,
+                    "tok": "\u6633",
+                    "prob": 0.0058
+                  },
+                  {
+                    "id": 120179,
+                    "tok": "\u80d9",
+                    "prob": 0.0051
+                  }
+                ],
+                [
+                  {
+                    "id": 121445,
+                    "tok": "\u9537",
+                    "prob": 0.0808
+                  },
+                  {
+                    "id": 122447,
+                    "tok": "\u5953",
+                    "prob": 0.0204
+                  },
+                  {
+                    "id": 120009,
+                    "tok": "\u73cf",
+                    "prob": 0.0169
+                  },
+                  {
+                    "id": 84616,
+                    "tok": " fullfile",
+                    "prob": 0.0132
+                  },
+                  {
+                    "id": 122621,
+                    "tok": "\u8d40",
+                    "prob": 0.0109
+                  }
+                ],
+                [
+                  {
+                    "id": 120009,
+                    "tok": "\u73cf",
+                    "prob": 0.1082
+                  },
+                  {
+                    "id": 120555,
+                    "tok": "\u7407",
+                    "prob": 0.033
+                  },
+                  {
+                    "id": 122524,
+                    "tok": "\u6d38",
+                    "prob": 0.0257
+                  },
+                  {
+                    "id": 121835,
+                    "tok": "\u6fa5",
+                    "prob": 0.0101
+                  },
+                  {
+                    "id": 120680,
+                    "tok": "\u5d1a",
+                    "prob": 0.0078
+                  }
+                ],
+                [
+                  {
+                    "id": 120009,
+                    "tok": "\u73cf",
+                    "prob": 0.0278
+                  },
+                  {
+                    "id": 115464,
+                    "tok": "\u797a",
+                    "prob": 0.014
+                  },
+                  {
+                    "id": 120783,
+                    "tok": "\u6de6",
+                    "prob": 0.0085
+                  },
+                  {
+                    "id": 123591,
+                    "tok": "\u5b1b",
+                    "prob": 0.0085
+                  },
+                  {
+                    "id": 138728,
+                    "tok": " \u043f\u043e\u0441\u043a\u043e\u043b\u044c",
+                    "prob": 0.0075
+                  }
+                ],
+                [
+                  {
+                    "id": 115953,
+                    "tok": "\u70e8",
+                    "prob": 0.0307
+                  },
+                  {
+                    "id": 121452,
+                    "tok": "\u7ba7",
+                    "prob": 0.0307
+                  },
+                  {
+                    "id": 54832,
+                    "tok": ".sul",
+                    "prob": 0.0175
+                  },
+                  {
+                    "id": 119804,
+                    "tok": "\u52bc",
+                    "prob": 0.0164
+                  },
+                  {
+                    "id": 120228,
+                    "tok": "\u6d0e",
+                    "prob": 0.0136
+                  }
+                ],
+                [
+                  {
+                    "id": 121835,
+                    "tok": "\u6fa5",
+                    "prob": 0.0627
+                  },
+                  {
+                    "id": 120555,
+                    "tok": "\u7407",
+                    "prob": 0.0123
+                  },
+                  {
+                    "id": 123591,
+                    "tok": "\u5b1b",
+                    "prob": 0.0085
+                  },
+                  {
+                    "id": 116795,
+                    "tok": "\u519c\u8d38",
+                    "prob": 0.0075
+                  },
+                  {
+                    "id": 37031,
+                    "tok": " frau",
+                    "prob": 0.0075
+                  }
+                ],
+                [
+                  {
+                    "id": 122078,
+                    "tok": "\u9aa7",
+                    "prob": 0.0286
+                  },
+                  {
+                    "id": 120563,
+                    "tok": "\u57f8",
+                    "prob": 0.0237
+                  },
+                  {
+                    "id": 121835,
+                    "tok": "\u6fa5",
+                    "prob": 0.0197
+                  },
+                  {
+                    "id": 119636,
+                    "tok": "\u90ac",
+                    "prob": 0.0105
+                  },
+                  {
+                    "id": 122236,
+                    "tok": "\u98cf",
+                    "prob": 0.0087
+                  }
+                ]
+              ]
+            },
+            "l63_causal": {
+              "greedy_ids": [
+                25,
+                220,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                13,
+                264,
+                11,
+                13,
+                11,
+                11,
+                11,
+                13,
+                11,
+                11,
+                11,
+                11,
+                264,
+                315,
+                11,
+                11,
+                438,
+                11,
+                264,
+                11,
+                11,
+                11,
+                11,
+                11,
+                264,
+                279,
+                279,
+                11,
+                11,
+                11,
+                11,
+                279,
+                11,
+                11,
+                13,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11
+              ],
+              "greedy_text": ": ,,,,,,,,,,,,,. a,.,,,.,,,, a of,, as, a,,,,, a the the,,,, the,,.,,,,,,,,,,,,,,",
+              "mean_top1_prob": 0.2421,
+              "slots_preview_first16": [
+                [
+                  {
+                    "id": 25,
+                    "tok": ":",
+                    "prob": 0.8476
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0073
+                  },
+                  {
+                    "id": 536,
+                    "tok": " class",
+                    "prob": 0.0021
+                  },
+                  {
+                    "id": 1290,
+                    "tok": " right",
+                    "prob": 0.0019
+                  },
+                  {
+                    "id": 1697,
+                    "tok": " person",
+                    "prob": 0.0016
+                  }
+                ],
+                [
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.5096
+                  },
+                  {
+                    "id": 481,
+                    "tok": " -",
+                    "prob": 0.0505
+                  },
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.0459
+                  },
+                  {
+                    "id": 25,
+                    "tok": ":",
+                    "prob": 0.0321
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.0297
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.3879
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.1044
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0865
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0674
+                  },
+                  {
+                    "id": 25,
+                    "tok": ":",
+                    "prob": 0.0633
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.3514
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.1007
+                  },
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.065
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0611
+                  },
+                  {
+                    "id": 25,
+                    "tok": ":",
+                    "prob": 0.0476
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.2743
+                  },
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.0948
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.0948
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0836
+                  },
+                  {
+                    "id": 304,
+                    "tok": " in",
+                    "prob": 0.0272
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.2532
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.0681
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0388
+                  },
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.0284
+                  },
+                  {
+                    "id": 6319,
+                    "tok": " dark",
+                    "prob": 0.0267
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.2133
+                  },
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.1294
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.0693
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0651
+                  },
+                  {
+                    "id": 304,
+                    "tok": " in",
+                    "prob": 0.0186
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.2845
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.1344
+                  },
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.041
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.0319
+                  },
+                  {
+                    "id": 24837,
+                    "tok": " brick",
+                    "prob": 0.0171
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.2479
+                  },
+                  {
+                    "id": 264,
+                    "tok": " a",
+                    "prob": 0.0857
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0857
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.0459
+                  },
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.0296
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.2662
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0864
+                  },
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.036
+                  },
+                  {
+                    "id": 3403,
+                    "tok": " above",
+                    "prob": 0.0299
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.0248
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.3206
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0918
+                  },
+                  {
+                    "id": 264,
+                    "tok": " a",
+                    "prob": 0.0434
+                  },
+                  {
+                    "id": 3403,
+                    "tok": " above",
+                    "prob": 0.0434
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.0408
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.1617
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.1183
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.0233
+                  },
+                  {
+                    "id": 264,
+                    "tok": " a",
+                    "prob": 0.0219
+                  },
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.0181
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.3072
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.1281
+                  },
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.0391
+                  },
+                  {
+                    "id": 3403,
+                    "tok": " above",
+                    "prob": 0.0345
+                  },
+                  {
+                    "id": 304,
+                    "tok": " in",
+                    "prob": 0.0237
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.1888
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0838
+                  },
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.0477
+                  },
+                  {
+                    "id": 3685,
+                    "tok": " below",
+                    "prob": 0.0477
+                  },
+                  {
+                    "id": 304,
+                    "tok": " in",
+                    "prob": 0.0272
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.2049
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.1808
+                  },
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.0802
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.0356
+                  },
+                  {
+                    "id": 304,
+                    "tok": " in",
+                    "prob": 0.0245
+                  }
+                ],
+                [
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.1758
+                  },
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.1552
+                  },
+                  {
+                    "id": 3403,
+                    "tok": " above",
+                    "prob": 0.0392
+                  },
+                  {
+                    "id": 315,
+                    "tok": " of",
+                    "prob": 0.0238
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.0224
+                  }
+                ]
+              ]
+            }
+          },
+          "gcg_pareto": {
+            "beta_0p00": {
+              "beta": 0.0,
+              "runtime_s": 14.5,
+              "accepted_swaps": 4,
+              "init": {
+                "total": 20.49281,
+                "mse": 19.44456,
+                "cos": 0.47588,
+                "nll": 8.96049
+              },
+              "final": {
+                "total": 18.16252,
+                "mse": 17.19333,
+                "cos": 0.5154,
+                "nll": 8.6144,
+                "perplexity": 5510.38
+              },
+              "token_ids": [
+                32,
+                15102,
+                5534,
+                279,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                13,
+                264,
+                11,
+                13,
+                11,
+                11,
+                11,
+                13,
+                11,
+                11,
+                11,
+                11,
+                264,
+                315,
+                11,
+                11,
+                438,
+                11,
+                264,
+                11,
+                11,
+                11,
+                11,
+                11,
+                264,
+                279,
+                279,
+                11,
+                11,
+                11,
+                11,
+                279,
+                11,
+                11,
+                13,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11
+              ],
+              "decoded_text": "A initially June the,,,,,,,,,,,. a,.,,,.,,,, a of,, as, a,,,,, a the the,,,, the,,.,,,,,,,,,,,,,,",
+              "history": [
+                {
+                  "step": 0,
+                  "total": 20.49281,
+                  "mse": 19.44456,
+                  "cos": 0.4759,
+                  "nll": 8.9605
+                },
+                {
+                  "step": 10,
+                  "total": 18.16252,
+                  "mse": 17.19333,
+                  "cos": 0.5154,
+                  "nll": 8.6144,
+                  "early_stop": true
+                }
+              ],
+              "closedloop_heldout_fm_mse": 0.178692,
+              "closedloop_heldout_cproj_cos": 0.03693
+            },
+            "beta_0p05": {
+              "beta": 0.05,
+              "runtime_s": 15.3,
+              "accepted_swaps": 5,
+              "init": {
+                "total": 20.94083,
+                "mse": 19.44456,
+                "cos": 0.47588,
+                "nll": 8.96049
+              },
+              "final": {
+                "total": 18.44284,
+                "mse": 17.06849,
+                "cos": 0.5181,
+                "nll": 8.2095,
+                "perplexity": 3675.73
+              },
+              "token_ids": [
+                32,
+                15102,
+                6058,
+                279,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                13,
+                264,
+                11,
+                13,
+                11,
+                11,
+                11,
+                13,
+                11,
+                11,
+                11,
+                11,
+                264,
+                315,
+                11,
+                11,
+                438,
+                11,
+                264,
+                11,
+                279,
+                11,
+                11,
+                11,
+                264,
+                279,
+                279,
+                11,
+                11,
+                11,
+                11,
+                279,
+                11,
+                11,
+                13,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11
+              ],
+              "decoded_text": "A initially January the,,,,,,,,,,,. a,.,,,.,,,, a of,, as, a, the,,, a the the,,,, the,,.,,,,,,,,,,,,,,",
+              "history": [
+                {
+                  "step": 0,
+                  "total": 20.94083,
+                  "mse": 19.44456,
+                  "cos": 0.4759,
+                  "nll": 8.9605
+                },
+                {
+                  "step": 10,
+                  "total": 18.44284,
+                  "mse": 17.06849,
+                  "cos": 0.5181,
+                  "nll": 8.2095,
+                  "early_stop": true
+                }
+              ],
+              "closedloop_heldout_fm_mse": 0.178851,
+              "closedloop_heldout_cproj_cos": 0.0356
+            },
+            "beta_0p25": {
+              "beta": 0.25,
+              "runtime_s": 15.2,
+              "accepted_swaps": 9,
+              "init": {
+                "total": 22.73293,
+                "mse": 19.44456,
+                "cos": 0.47588,
+                "nll": 8.96049
+              },
+              "final": {
+                "total": 20.2271,
+                "mse": 17.3096,
+                "cos": 0.5221,
+                "nll": 7.8464,
+                "perplexity": 2556.58
+              },
+              "token_ids": [
+                32,
+                14400,
+                2572,
+                11,
+                345,
+                11,
+                11,
+                11,
+                11,
+                279,
+                5416,
+                11,
+                11,
+                11,
+                11,
+                13,
+                264,
+                11,
+                13,
+                11,
+                11,
+                11,
+                13,
+                11,
+                11,
+                11,
+                11,
+                264,
+                315,
+                11,
+                11,
+                438,
+                11,
+                264,
+                11,
+                1124,
+                11,
+                11,
+                11,
+                264,
+                279,
+                279,
+                11,
+                11,
+                11,
+                11,
+                279,
+                11,
+                11,
+                13,
+                11,
+                11,
+                11,
+                11,
+                1124,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11
+              ],
+              "decoded_text": "A somewhat.,,, ,,,, thecal,,,,. a,.,,,.,,,, a of,, as, a, \\,,, a the the,,,, the,,.,,,, \\,,,,,,,,,",
+              "history": [
+                {
+                  "step": 0,
+                  "total": 22.73293,
+                  "mse": 19.44456,
+                  "cos": 0.4759,
+                  "nll": 8.9605
+                },
+                {
+                  "step": 10,
+                  "total": 20.2271,
+                  "mse": 17.3096,
+                  "cos": 0.5221,
+                  "nll": 7.8464,
+                  "early_stop": true
+                }
+              ],
+              "closedloop_heldout_fm_mse": 0.178943,
+              "closedloop_heldout_cproj_cos": 0.03199
+            }
+          }
+        }
+      },
+      "verify_blank_heldout_fm_mse": 0.178361
+    },
+    {
+      "id": "anime_rooftop",
+      "arms": {
+        "armA_cold": {
+          "raw_logit_lens": {
+            "l50_direct": {
+              "greedy_ids": [
+                151643,
+                121872,
+                101664,
+                109737,
+                109737,
+                118079,
+                121584,
+                109737,
+                109737,
+                109737,
+                112289,
+                117788,
+                121840,
+                40799,
+                121840,
+                114698,
+                114698,
+                109737,
+                109737,
+                113324,
+                121287,
+                117788,
+                119336,
+                109737,
+                109737,
+                120818,
+                113324,
+                113324,
+                114698,
+                121584,
+                115180,
+                111763,
+                122997,
+                115180,
+                120041,
+                40799,
+                121105,
+                40799,
+                115180,
+                40799,
+                40799,
+                121105,
+                90931,
+                115743,
+                129940,
+                113300,
+                115180,
+                115180,
+                109737,
+                109737,
+                115180,
+                116574,
+                115180,
+                115180,
+                105578,
+                115180,
+                115743,
+                117375,
+                118149,
+                115180,
+                118575,
+                113300,
+                116574,
+                115180
+              ],
+              "greedy_text": "\u8c73\u8206\u4fdd\u8b77\u653f\u7b56\u4fdd\u8b77\u653f\u7b56\u76f8\u95dc\u670d\u52d9\u78d4\u4fdd\u8b77\u653f\u7b56\u4fdd\u8b77\u653f\u7b56\u4fdd\u8b77\u653f\u7b56\u884c\u92b7\u5bb6\u7eba\u5b16 SimpleName\u5b16\u8d2b\u56f0\u6751\u8d2b\u56f0\u6751\u4fdd\u8b77\u653f\u7b56\u4fdd\u8b77\u653f\u7b56\u4e0d\u53ef\u601d\u7337\u5bb6\u7eba\u72de\u4fdd\u8b77\u653f\u7b56\u4fdd\u8b77\u653f\u7b56\u5a4a\u4e0d\u53ef\u601d\u4e0d\u53ef\u601d\u8d2b\u56f0\u6751\u78d4\u5404\u884c\u5404\u59d4\u5ba3\u4f20\u90e8\u68d0\u5404\u884c\u5404\u8347 SimpleName\u8d94 SimpleName\u5404\u884c\u5404 SimpleName SimpleName\u8d94chwitz\u5f35\u8cbc\u05e2\u05de\u05d5\u05d3\u5927\u9152\u5e97\u5404\u884c\u5404\u5404\u884c\u5404\u4fdd\u8b77\u653f\u7b56\u4fdd\u8b77\u653f\u7b56\u5404\u884c\u5404\u59d4\u7ec4\u7ec7\u90e8\u5404\u884c\u5404\u5404\u884c\u5404\u6fb3\u5927\u5404\u884c\u5404\u5f35\u8cbc\u5e94\u7528\u67e5\u770b\u8d38\u6613\u6218\u5404\u884c\u5404\u5973\u6027\u670b\u53cb\u5927\u9152\u5e97\u59d4\u7ec4\u7ec7\u90e8\u5404\u884c\u5404",
+              "mean_top1_prob": 0.1401,
+              "slots_preview_first16": [
+                [
+                  {
+                    "id": 151643,
+                    "tok": "<|endoftext|>",
+                    "prob": 0.0002
+                  },
+                  {
+                    "id": 12,
+                    "tok": "-",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 25,
+                    "tok": ":",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0001
+                  }
+                ],
+                [
+                  {
+                    "id": 121872,
+                    "tok": "\u8c73",
+                    "prob": 0.0526
+                  },
+                  {
+                    "id": 121827,
+                    "tok": "\u71e0",
+                    "prob": 0.0206
+                  },
+                  {
+                    "id": 101856,
+                    "tok": "\u6c83\u5c14",
+                    "prob": 0.011
+                  },
+                  {
+                    "id": 48685,
+                    "tok": " lifes",
+                    "prob": 0.0071
+                  },
+                  {
+                    "id": 111637,
+                    "tok": "\u80f8\u90e8",
+                    "prob": 0.0049
+                  }
+                ],
+                [
+                  {
+                    "id": 101664,
+                    "tok": "\u8206",
+                    "prob": 0.0803
+                  },
+                  {
+                    "id": 116436,
+                    "tok": "\u4f7f\u7528\u7db2\u8def",
+                    "prob": 0.0519
+                  },
+                  {
+                    "id": 119389,
+                    "tok": "\u9981",
+                    "prob": 0.0203
+                  },
+                  {
+                    "id": 112712,
+                    "tok": "\u4e4b\u5167\u5bb9",
+                    "prob": 0.0158
+                  },
+                  {
+                    "id": 111130,
+                    "tok": "\u75b2\u60eb",
+                    "prob": 0.0123
+                  }
+                ],
+                [
+                  {
+                    "id": 109737,
+                    "tok": "\u4fdd\u8b77\u653f\u7b56",
+                    "prob": 0.0878
+                  },
+                  {
+                    "id": 120353,
+                    "tok": "\u7823",
+                    "prob": 0.0684
+                  },
+                  {
+                    "id": 107317,
+                    "tok": "\u7684\u91cd\u5927",
+                    "prob": 0.0684
+                  },
+                  {
+                    "id": 120199,
+                    "tok": "\u5a08",
+                    "prob": 0.0684
+                  },
+                  {
+                    "id": 118079,
+                    "tok": "\u76f8\u95dc\u670d\u52d9",
+                    "prob": 0.039
+                  }
+                ],
+                [
+                  {
+                    "id": 109737,
+                    "tok": "\u4fdd\u8b77\u653f\u7b56",
+                    "prob": 0.4721
+                  },
+                  {
+                    "id": 117375,
+                    "tok": "\u5e94\u7528\u67e5\u770b",
+                    "prob": 0.0388
+                  },
+                  {
+                    "id": 116717,
+                    "tok": "\u5de5\u5546\u5c40",
+                    "prob": 0.0221
+                  },
+                  {
+                    "id": 118079,
+                    "tok": "\u76f8\u95dc\u670d\u52d9",
+                    "prob": 0.0118
+                  },
+                  {
+                    "id": 40799,
+                    "tok": " SimpleName",
+                    "prob": 0.0092
+                  }
+                ],
+                [
+                  {
+                    "id": 118079,
+                    "tok": "\u76f8\u95dc\u670d\u52d9",
+                    "prob": 0.2056
+                  },
+                  {
+                    "id": 109737,
+                    "tok": "\u4fdd\u8b77\u653f\u7b56",
+                    "prob": 0.1601
+                  },
+                  {
+                    "id": 121328,
+                    "tok": "\u5abe",
+                    "prob": 0.0315
+                  },
+                  {
+                    "id": 109196,
+                    "tok": "\u5c40\u5c40\u957f",
+                    "prob": 0.014
+                  },
+                  {
+                    "id": 122107,
+                    "tok": "\u6525",
+                    "prob": 0.0123
+                  }
+                ],
+                [
+                  {
+                    "id": 121584,
+                    "tok": "\u78d4",
+                    "prob": 0.158
+                  },
+                  {
+                    "id": 118079,
+                    "tok": "\u76f8\u95dc\u670d\u52d9",
+                    "prob": 0.0958
+                  },
+                  {
+                    "id": 121105,
+                    "tok": "\u8d94",
+                    "prob": 0.0659
+                  },
+                  {
+                    "id": 120771,
+                    "tok": "\u7110",
+                    "prob": 0.0659
+                  },
+                  {
+                    "id": 109737,
+                    "tok": "\u4fdd\u8b77\u653f\u7b56",
+                    "prob": 0.0659
+                  }
+                ],
+                [
+                  {
+                    "id": 109737,
+                    "tok": "\u4fdd\u8b77\u653f\u7b56",
+                    "prob": 0.0401
+                  },
+                  {
+                    "id": 40799,
+                    "tok": " SimpleName",
+                    "prob": 0.0332
+                  },
+                  {
+                    "id": 117375,
+                    "tok": "\u5e94\u7528\u67e5\u770b",
+                    "prob": 0.0312
+                  },
+                  {
+                    "id": 116574,
+                    "tok": "\u59d4\u7ec4\u7ec7\u90e8",
+                    "prob": 0.0243
+                  },
+                  {
+                    "id": 111763,
+                    "tok": "\u59d4\u5ba3\u4f20\u90e8",
+                    "prob": 0.0215
+                  }
+                ],
+                [
+                  {
+                    "id": 109737,
+                    "tok": "\u4fdd\u8b77\u653f\u7b56",
+                    "prob": 0.4418
+                  },
+                  {
+                    "id": 117375,
+                    "tok": "\u5e94\u7528\u67e5\u770b",
+                    "prob": 0.0636
+                  },
+                  {
+                    "id": 40799,
+                    "tok": " SimpleName",
+                    "prob": 0.032
+                  },
+                  {
+                    "id": 118079,
+                    "tok": "\u76f8\u95dc\u670d\u52d9",
+                    "prob": 0.0301
+                  },
+                  {
+                    "id": 117319,
+                    "tok": "\u5f71\u4e1a",
+                    "prob": 0.0111
+                  }
+                ],
+                [
+                  {
+                    "id": 109737,
+                    "tok": "\u4fdd\u8b77\u653f\u7b56",
+                    "prob": 0.1709
+                  },
+                  {
+                    "id": 40799,
+                    "tok": " SimpleName",
+                    "prob": 0.049
+                  },
+                  {
+                    "id": 121002,
+                    "tok": "\u815a",
+                    "prob": 0.0381
+                  },
+                  {
+                    "id": 120648,
+                    "tok": "\u665e",
+                    "prob": 0.0297
+                  },
+                  {
+                    "id": 112289,
+                    "tok": "\u884c\u92b7",
+                    "prob": 0.0217
+                  }
+                ],
+                [
+                  {
+                    "id": 112289,
+                    "tok": "\u884c\u92b7",
+                    "prob": 0.0344
+                  },
+                  {
+                    "id": 115319,
+                    "tok": "\u4e8e\u662f\u6211",
+                    "prob": 0.0209
+                  },
+                  {
+                    "id": 121840,
+                    "tok": "\u5b16",
+                    "prob": 0.0184
+                  },
+                  {
+                    "id": 90931,
+                    "tok": "chwitz",
+                    "prob": 0.0162
+                  },
+                  {
+                    "id": 114472,
+                    "tok": "\u5973\u88c5",
+                    "prob": 0.0143
+                  }
+                ],
+                [
+                  {
+                    "id": 117788,
+                    "tok": "\u5bb6\u7eba",
+                    "prob": 0.1088
+                  },
+                  {
+                    "id": 120285,
+                    "tok": "\u987c",
+                    "prob": 0.096
+                  },
+                  {
+                    "id": 117375,
+                    "tok": "\u5e94\u7528\u67e5\u770b",
+                    "prob": 0.0748
+                  },
+                  {
+                    "id": 116224,
+                    "tok": "\u767d\u6591",
+                    "prob": 0.0332
+                  },
+                  {
+                    "id": 116428,
+                    "tok": "\u4fdd\u9a7e",
+                    "prob": 0.0157
+                  }
+                ],
+                [
+                  {
+                    "id": 121840,
+                    "tok": "\u5b16",
+                    "prob": 0.1045
+                  },
+                  {
+                    "id": 115180,
+                    "tok": "\u5404\u884c\u5404",
+                    "prob": 0.0764
+                  },
+                  {
+                    "id": 90931,
+                    "tok": "chwitz",
+                    "prob": 0.0219
+                  },
+                  {
+                    "id": 117432,
+                    "tok": "\u7b2c\u4e00\u4e66\u8bb0",
+                    "prob": 0.0182
+                  },
+                  {
+                    "id": 117375,
+                    "tok": "\u5e94\u7528\u67e5\u770b",
+                    "prob": 0.0182
+                  }
+                ],
+                [
+                  {
+                    "id": 40799,
+                    "tok": " SimpleName",
+                    "prob": 0.0535
+                  },
+                  {
+                    "id": 117811,
+                    "tok": "\u4f7f\u7528\u8005\u6216",
+                    "prob": 0.0417
+                  },
+                  {
+                    "id": 115180,
+                    "tok": "\u5404\u884c\u5404",
+                    "prob": 0.0324
+                  },
+                  {
+                    "id": 120753,
+                    "tok": "\u9e3e",
+                    "prob": 0.0174
+                  },
+                  {
+                    "id": 121594,
+                    "tok": "\u562d",
+                    "prob": 0.0163
+                  }
+                ],
+                [
+                  {
+                    "id": 121840,
+                    "tok": "\u5b16",
+                    "prob": 0.1204
+                  },
+                  {
+                    "id": 114698,
+                    "tok": "\u8d2b\u56f0\u6751",
+                    "prob": 0.0998
+                  },
+                  {
+                    "id": 115180,
+                    "tok": "\u5404\u884c\u5404",
+                    "prob": 0.0605
+                  },
+                  {
+                    "id": 121931,
+                    "tok": "\u71ee",
+                    "prob": 0.0209
+                  },
+                  {
+                    "id": 109737,
+                    "tok": "\u4fdd\u8b77\u653f\u7b56",
+                    "prob": 0.0185
+                  }
+                ],
+                [
+                  {
+                    "id": 114698,
+                    "tok": "\u8d2b\u56f0\u6751",
+                    "prob": 0.082
+                  },
+                  {
+                    "id": 109737,
+                    "tok": "\u4fdd\u8b77\u653f\u7b56",
+                    "prob": 0.0638
+                  },
+                  {
+                    "id": 115180,
+                    "tok": "\u5404\u884c\u5404",
+                    "prob": 0.0439
+                  },
+                  {
+                    "id": 121840,
+                    "tok": "\u5b16",
+                    "prob": 0.0364
+                  },
+                  {
+                    "id": 105578,
+                    "tok": "\u6fb3\u5927",
+                    "prob": 0.0221
+                  }
+                ]
+              ]
+            },
+            "l63_causal": {
+              "greedy_ids": [
+                25,
+                504,
+                374,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109
+              ],
+              "greedy_text": ": from is scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene",
+              "mean_top1_prob": 0.9147,
+              "slots_preview_first16": [
+                [
+                  {
+                    "id": 25,
+                    "tok": ":",
+                    "prob": 0.8476
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0073
+                  },
+                  {
+                    "id": 536,
+                    "tok": " class",
+                    "prob": 0.0021
+                  },
+                  {
+                    "id": 1290,
+                    "tok": " right",
+                    "prob": 0.0019
+                  },
+                  {
+                    "id": 1697,
+                    "tok": " person",
+                    "prob": 0.0016
+                  }
+                ],
+                [
+                  {
+                    "id": 504,
+                    "tok": " from",
+                    "prob": 0.4812
+                  },
+                  {
+                    "id": 304,
+                    "tok": " in",
+                    "prob": 0.1074
+                  },
+                  {
+                    "id": 315,
+                    "tok": " of",
+                    "prob": 0.0651
+                  },
+                  {
+                    "id": 374,
+                    "tok": " is",
+                    "prob": 0.0507
+                  },
+                  {
+                    "id": 429,
+                    "tok": " that",
+                    "prob": 0.0225
+                  }
+                ],
+                [
+                  {
+                    "id": 374,
+                    "tok": " is",
+                    "prob": 0.095
+                  },
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.0478
+                  },
+                  {
+                    "id": 315,
+                    "tok": " of",
+                    "prob": 0.0449
+                  },
+                  {
+                    "id": 304,
+                    "tok": " in",
+                    "prob": 0.036
+                  },
+                  {
+                    "id": 16,
+                    "tok": "1",
+                    "prob": 0.0264
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.3236
+                  },
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.0562
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0411
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0387
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0387
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.7708
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0219
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0181
+                  },
+                  {
+                    "id": 504,
+                    "tok": " from",
+                    "prob": 0.0125
+                  },
+                  {
+                    "id": 315,
+                    "tok": " of",
+                    "prob": 0.0103
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.6122
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0503
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0472
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0223
+                  },
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.0223
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.8228
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.034
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.03
+                  },
+                  {
+                    "id": 504,
+                    "tok": " from",
+                    "prob": 0.0081
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0067
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.8625
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0379
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0203
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0048
+                  },
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.004
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.8895
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0345
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0209
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0039
+                  },
+                  {
+                    "id": 504,
+                    "tok": " from",
+                    "prob": 0.0027
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.9173
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0244
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0148
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0031
+                  },
+                  {
+                    "id": 715,
+                    "tok": " \n",
+                    "prob": 0.002
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.8796
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0386
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0266
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0043
+                  },
+                  {
+                    "id": 715,
+                    "tok": " \n",
+                    "prob": 0.0025
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.9014
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0396
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0187
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0042
+                  },
+                  {
+                    "id": 715,
+                    "tok": " \n",
+                    "prob": 0.0033
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.8875
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0442
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0209
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0041
+                  },
+                  {
+                    "id": 715,
+                    "tok": " \n",
+                    "prob": 0.0032
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.873
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0493
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0219
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.004
+                  },
+                  {
+                    "id": 715,
+                    "tok": " \n",
+                    "prob": 0.0026
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.8807
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0438
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0235
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0052
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0025
+                  }
+                ],
+                [
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.8974
+                  },
+                  {
+                    "id": 198,
+                    "tok": "\n",
+                    "prob": 0.0394
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0211
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0042
+                  },
+                  {
+                    "id": 715,
+                    "tok": " \n",
+                    "prob": 0.0025
+                  }
+                ]
+              ]
+            }
+          },
+          "gcg_pareto": {
+            "beta_0p00": {
+              "beta": 0.0,
+              "runtime_s": 14.4,
+              "accepted_swaps": 0,
+              "init": {
+                "total": 9.00497,
+                "mse": 8.5637,
+                "cos": 0.77937,
+                "nll": 0.772
+              },
+              "final": {
+                "total": 9.00497,
+                "mse": 8.5637,
+                "cos": 0.7794,
+                "nll": 0.772,
+                "perplexity": 2.16
+              },
+              "token_ids": [
+                32,
+                504,
+                374,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109
+              ],
+              "decoded_text": "A from is scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene",
+              "history": [
+                {
+                  "step": 0,
+                  "total": 9.00497,
+                  "mse": 8.5637,
+                  "cos": 0.7794,
+                  "nll": 0.772
+                },
+                {
+                  "step": 10,
+                  "total": 9.00497,
+                  "mse": 8.5637,
+                  "cos": 0.7794,
+                  "nll": 0.772,
+                  "early_stop": true
+                }
+              ],
+              "closedloop_heldout_fm_mse": 0.144236,
+              "closedloop_heldout_cproj_cos": 0.04804
+            },
+            "beta_0p05": {
+              "beta": 0.05,
+              "runtime_s": 15.2,
+              "accepted_swaps": 0,
+              "init": {
+                "total": 9.04357,
+                "mse": 8.5637,
+                "cos": 0.77937,
+                "nll": 0.772
+              },
+              "final": {
+                "total": 9.04357,
+                "mse": 8.5637,
+                "cos": 0.7794,
+                "nll": 0.772,
+                "perplexity": 2.16
+              },
+              "token_ids": [
+                32,
+                504,
+                374,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109
+              ],
+              "decoded_text": "A from is scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene",
+              "history": [
+                {
+                  "step": 0,
+                  "total": 9.04357,
+                  "mse": 8.5637,
+                  "cos": 0.7794,
+                  "nll": 0.772
+                },
+                {
+                  "step": 10,
+                  "total": 9.04357,
+                  "mse": 8.5637,
+                  "cos": 0.7794,
+                  "nll": 0.772,
+                  "early_stop": true
+                }
+              ],
+              "closedloop_heldout_fm_mse": 0.144236,
+              "closedloop_heldout_cproj_cos": 0.04804
+            },
+            "beta_0p25": {
+              "beta": 0.25,
+              "runtime_s": 15.0,
+              "accepted_swaps": 0,
+              "init": {
+                "total": 9.19797,
+                "mse": 8.5637,
+                "cos": 0.77937,
+                "nll": 0.772
+              },
+              "final": {
+                "total": 9.19797,
+                "mse": 8.5637,
+                "cos": 0.7794,
+                "nll": 0.772,
+                "perplexity": 2.16
+              },
+              "token_ids": [
+                32,
+                504,
+                374,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109,
+                6109
+              ],
+              "decoded_text": "A from is scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene scene",
+              "history": [
+                {
+                  "step": 0,
+                  "total": 9.19797,
+                  "mse": 8.5637,
+                  "cos": 0.7794,
+                  "nll": 0.772
+                },
+                {
+                  "step": 10,
+                  "total": 9.19797,
+                  "mse": 8.5637,
+                  "cos": 0.7794,
+                  "nll": 0.772,
+                  "early_stop": true
+                }
+              ],
+              "closedloop_heldout_fm_mse": 0.144236,
+              "closedloop_heldout_cproj_cos": 0.04804
+            }
+          }
+        },
+        "armB_plato_warm": {
+          "raw_logit_lens": {
+            "l50_direct": {
+              "greedy_ids": [
+                151643,
+                67831,
+                121445,
+                121445,
+                122915,
+                147159,
+                121779,
+                122073,
+                22979,
+                22979,
+                138728,
+                48961,
+                22979,
+                121445,
+                22979,
+                122104,
+                121127,
+                116614,
+                33550,
+                22979,
+                120145,
+                120404,
+                120719,
+                144616,
+                144616,
+                120009,
+                121041,
+                121041,
+                123154,
+                115202,
+                121040,
+                120404,
+                120404,
+                120404,
+                121121,
+                103500,
+                132501,
+                121445,
+                106707,
+                108812,
+                121445,
+                132501,
+                120009,
+                120306,
+                99231,
+                119636,
+                120963,
+                121445,
+                117365,
+                118499,
+                120353,
+                103875,
+                103713,
+                120009,
+                113681,
+                119872,
+                120009,
+                119713,
+                121465,
+                103567,
+                117623,
+                116099,
+                116614,
+                118499
+              ],
+              "greedy_text": "\u8bba\u9537\u9537\u5a73\u2f8f\u955d\u9cdc taxp taxp \u043f\u043e\u0441\u043a\u043e\u043b\u044czzle taxp\u9537 taxp\u9b1f\u84bd\u96f7\u65afBOSE taxp\u94a3\u94c9\u7b25\u2012\u2012\u73cf\u7131\u7131\u6939\u533b\u79d1\u711c\u94c9\u94c9\u94c9\u6221\u996a\u0431\u043b\u0430\u0433\u043e\u9537\u742a\u65f6\u4ee3\u4e2d\u56fd\u9537\u0431\u043b\u0430\u0433\u043e\u73cf\u76cd\ufffd\u90ac\u9511\u9537\u534f\u4f1a\u4f1a\u957f\u7814\u53d1\u6295\u5165\u7823\u5a6a\u74a8\u73cf\u5df4\u57fa\u549b\u73cf\u948b\u50ee\u9a6d\u6301\u7eed\u63a8\u8fdb\u516c\u529e\u96f7\u65af\u7814\u53d1\u6295\u5165",
+              "mean_top1_prob": 0.0354,
+              "slots_preview_first16": [
+                [
+                  {
+                    "id": 151643,
+                    "tok": "<|endoftext|>",
+                    "prob": 0.0002
+                  },
+                  {
+                    "id": 12,
+                    "tok": "-",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 25,
+                    "tok": ":",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0001
+                  }
+                ],
+                [
+                  {
+                    "id": 67831,
+                    "tok": "\u8bba",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 122915,
+                    "tok": "\u5a73",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 84616,
+                    "tok": " fullfile",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 121445,
+                    "tok": "\u9537",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 121889,
+                    "tok": "\u5db7",
+                    "prob": 0.0001
+                  }
+                ],
+                [
+                  {
+                    "id": 121445,
+                    "tok": "\u9537",
+                    "prob": 0.0002
+                  },
+                  {
+                    "id": 67831,
+                    "tok": "\u8bba",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 121889,
+                    "tok": "\u5db7",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 116865,
+                    "tok": "\u76f4\u8f96",
+                    "prob": 0.0001
+                  },
+                  {
+                    "id": 122915,
+                    "tok": "\u5a73",
+                    "prob": 0.0001
+                  }
+                ],
+                [
+                  {
+                    "id": 121445,
+                    "tok": "\u9537",
+                    "prob": 0.0003
+                  },
+                  {
+                    "id": 121889,
+                    "tok": "\u5db7",
+                    "prob": 0.0002
+                  },
+                  {
+                    "id": 116865,
+                    "tok": "\u76f4\u8f96",
+                    "prob": 0.0002
+                  },
+                  {
+                    "id": 67831,
+                    "tok": "\u8bba",
+                    "prob": 0.0002
+                  },
+                  {
+                    "id": 119623,
+                    "tok": "\u4f27",
+                    "prob": 0.0001
+                  }
+                ],
+                [
+                  {
+                    "id": 122915,
+                    "tok": "\u5a73",
+                    "prob": 0.0002
+                  },
+                  {
+                    "id": 84616,
+                    "tok": " fullfile",
+                    "prob": 0.0002
+                  },
+                  {
+                    "id": 120009,
+                    "tok": "\u73cf",
+                    "prob": 0.0002
+                  },
+                  {
+                    "id": 119168,
+                    "tok": "\u94b4",
+                    "prob": 0.0002
+                  },
+                  {
+                    "id": 147159,
+                    "tok": "\u2f8f",
+                    "prob": 0.0001
+                  }
+                ],
+                [
+                  {
+                    "id": 147159,
+                    "tok": "\u2f8f",
+                    "prob": 0.0004
+                  },
+                  {
+                    "id": 84616,
+                    "tok": " fullfile",
+                    "prob": 0.0002
+                  },
+                  {
+                    "id": 120705,
+                    "tok": "\u94f1",
+                    "prob": 0.0002
+                  },
+                  {
+                    "id": 119727,
+                    "tok": "\u574c",
+                    "prob": 0.0002
+                  },
+                  {
+                    "id": 125202,
+                    "tok": "\u1ea1ch",
+                    "prob": 0.0002
+                  }
+                ],
+                [
+                  {
+                    "id": 121779,
+                    "tok": "\u955d",
+                    "prob": 0.0021
+                  },
+                  {
+                    "id": 103587,
+                    "tok": "\u4ece\u4e25",
+                    "prob": 0.0006
+                  },
+                  {
+                    "id": 121550,
+                    "tok": "\u9aeb",
+                    "prob": 0.0004
+                  },
+                  {
+                    "id": 120009,
+                    "tok": "\u73cf",
+                    "prob": 0.0004
+                  },
+                  {
+                    "id": 121161,
+                    "tok": "\u7893",
+                    "prob": 0.0004
+                  }
+                ],
+                [
+                  {
+                    "id": 122073,
+                    "tok": "\u9cdc",
+                    "prob": 0.0017
+                  },
+                  {
+                    "id": 121931,
+                    "tok": "\u71ee",
+                    "prob": 0.0009
+                  },
+                  {
+                    "id": 120117,
+                    "tok": "\u754b",
+                    "prob": 0.0009
+                  },
+                  {
+                    "id": 121883,
+                    "tok": "\u7583",
+                    "prob": 0.0009
+                  },
+                  {
+                    "id": 120009,
+                    "tok": "\u73cf",
+                    "prob": 0.0008
+                  }
+                ],
+                [
+                  {
+                    "id": 22979,
+                    "tok": " taxp",
+                    "prob": 0.0026
+                  },
+                  {
+                    "id": 125000,
+                    "tok": "\ufffd",
+                    "prob": 0.0022
+                  },
+                  {
+                    "id": 121168,
+                    "tok": "\u8f8f",
+                    "prob": 0.0013
+                  },
+                  {
+                    "id": 149364,
+                    "tok": "\u2f3c",
+                    "prob": 0.0012
+                  },
+                  {
+                    "id": 121540,
+                    "tok": "\u7f28",
+                    "prob": 0.001
+                  }
+                ],
+                [
+                  {
+                    "id": 22979,
+                    "tok": " taxp",
+                    "prob": 0.0057
+                  },
+                  {
+                    "id": 121331,
+                    "tok": "\u5ad2",
+                    "prob": 0.0034
+                  },
+                  {
+                    "id": 120837,
+                    "tok": "\u7efe",
+                    "prob": 0.0034
+                  },
+                  {
+                    "id": 119686,
+                    "tok": "\u5fd2",
+                    "prob": 0.003
+                  },
+                  {
+                    "id": 120635,
+                    "tok": "\u96e9",
+                    "prob": 0.0025
+                  }
+                ],
+                [
+                  {
+                    "id": 138728,
+                    "tok": " \u043f\u043e\u0441\u043a\u043e\u043b\u044c",
+                    "prob": 0.0331
+                  },
+                  {
+                    "id": 121635,
+                    "tok": "\u9553",
+                    "prob": 0.013
+                  },
+                  {
+                    "id": 120226,
+                    "tok": "\u6d19",
+                    "prob": 0.0101
+                  },
+                  {
+                    "id": 123074,
+                    "tok": "\u5ecb",
+                    "prob": 0.0095
+                  },
+                  {
+                    "id": 120783,
+                    "tok": "\u6de6",
+                    "prob": 0.0084
+                  }
+                ],
+                [
+                  {
+                    "id": 48961,
+                    "tok": "zzle",
+                    "prob": 0.0131
+                  },
+                  {
+                    "id": 125000,
+                    "tok": "\ufffd",
+                    "prob": 0.0131
+                  },
+                  {
+                    "id": 103587,
+                    "tok": "\u4ece\u4e25",
+                    "prob": 0.0096
+                  },
+                  {
+                    "id": 22979,
+                    "tok": " taxp",
+                    "prob": 0.0096
+                  },
+                  {
+                    "id": 56113,
+                    "tok": "=\\\"$",
+                    "prob": 0.0066
+                  }
+                ],
+                [
+                  {
+                    "id": 22979,
+                    "tok": " taxp",
+                    "prob": 0.0185
+                  },
+                  {
+                    "id": 146702,
+                    "tok": "\u04d1",
+                    "prob": 0.0105
+                  },
+                  {
+                    "id": 138728,
+                    "tok": " \u043f\u043e\u0441\u043a\u043e\u043b\u044c",
+                    "prob": 0.0093
+                  },
+                  {
+                    "id": 13376,
+                    "tok": " volunte",
+                    "prob": 0.0093
+                  },
+                  {
+                    "id": 84616,
+                    "tok": " fullfile",
+                    "prob": 0.005
+                  }
+                ],
+                [
+                  {
+                    "id": 121445,
+                    "tok": "\u9537",
+                    "prob": 0.0166
+                  },
+                  {
+                    "id": 123591,
+                    "tok": "\u5b1b",
+                    "prob": 0.0084
+                  },
+                  {
+                    "id": 102886,
+                    "tok": "\u5564",
+                    "prob": 0.0078
+                  },
+                  {
+                    "id": 119918,
+                    "tok": "\u90c4",
+                    "prob": 0.0074
+                  },
+                  {
+                    "id": 22979,
+                    "tok": " taxp",
+                    "prob": 0.0069
+                  }
+                ],
+                [
+                  {
+                    "id": 22979,
+                    "tok": " taxp",
+                    "prob": 0.0212
+                  },
+                  {
+                    "id": 115202,
+                    "tok": "\u533b\u79d1",
+                    "prob": 0.0113
+                  },
+                  {
+                    "id": 46396,
+                    "tok": "\\xa",
+                    "prob": 0.01
+                  },
+                  {
+                    "id": 120009,
+                    "tok": "\u73cf",
+                    "prob": 0.0069
+                  },
+                  {
+                    "id": 120117,
+                    "tok": "\u754b",
+                    "prob": 0.0065
+                  }
+                ],
+                [
+                  {
+                    "id": 122104,
+                    "tok": "\u9b1f",
+                    "prob": 0.0252
+                  },
+                  {
+                    "id": 143808,
+                    "tok": "\u043f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b",
+                    "prob": 0.0082
+                  },
+                  {
+                    "id": 123591,
+                    "tok": "\u5b1b",
+                    "prob": 0.0077
+                  },
+                  {
+                    "id": 121835,
+                    "tok": "\u6fa5",
+                    "prob": 0.0077
+                  },
+                  {
+                    "id": 131105,
+                    "tok": "\u0440\u043e\u0441\u0441\u0438\u0439\u0441\u043a",
+                    "prob": 0.0068
+                  }
+                ]
+              ]
+            },
+            "l63_causal": {
+              "greedy_ids": [
+                25,
+                133878,
+                133878,
+                220,
+                220,
+                220,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                448,
+                11,
+                11,
+                20214,
+                11,
+                448,
+                11,
+                20214,
+                11,
+                11,
+                11,
+                448,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                271,
+                271
+              ],
+              "greedy_text": ":\u0623\u0633\u0628\u0623\u0633\u0628   ,,,,,,,,, with,, sword, with, sword,,, with,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+              "mean_top1_prob": 0.2347,
+              "slots_preview_first16": [
+                [
+                  {
+                    "id": 25,
+                    "tok": ":",
+                    "prob": 0.8476
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0073
+                  },
+                  {
+                    "id": 536,
+                    "tok": " class",
+                    "prob": 0.0021
+                  },
+                  {
+                    "id": 1290,
+                    "tok": " right",
+                    "prob": 0.0019
+                  },
+                  {
+                    "id": 1697,
+                    "tok": " person",
+                    "prob": 0.0016
+                  }
+                ],
+                [
+                  {
+                    "id": 133878,
+                    "tok": "\u0623\u0633\u0628",
+                    "prob": 0.0032
+                  },
+                  {
+                    "id": 141120,
+                    "tok": "\u0645\u0635\u0644",
+                    "prob": 0.002
+                  },
+                  {
+                    "id": 135220,
+                    "tok": "\u0625\u0635",
+                    "prob": 0.0019
+                  },
+                  {
+                    "id": 142257,
+                    "tok": "\u062a\u062e\u0637\u064a\u0637",
+                    "prob": 0.0017
+                  },
+                  {
+                    "id": 141243,
+                    "tok": "\u0623\u063a\u0644\u0628",
+                    "prob": 0.0017
+                  }
+                ],
+                [
+                  {
+                    "id": 133878,
+                    "tok": "\u0623\u0633\u0628",
+                    "prob": 0.0047
+                  },
+                  {
+                    "id": 141243,
+                    "tok": "\u0623\u063a\u0644\u0628",
+                    "prob": 0.0029
+                  },
+                  {
+                    "id": 128150,
+                    "tok": "\u0623\u0633\u0644",
+                    "prob": 0.0029
+                  },
+                  {
+                    "id": 141120,
+                    "tok": "\u0645\u0635\u0644",
+                    "prob": 0.0027
+                  },
+                  {
+                    "id": 135220,
+                    "tok": "\u0625\u0635",
+                    "prob": 0.0027
+                  }
+                ],
+                [
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0059
+                  },
+                  {
+                    "id": 142257,
+                    "tok": "\u062a\u062e\u0637\u064a\u0637",
+                    "prob": 0.0038
+                  },
+                  {
+                    "id": 133878,
+                    "tok": "\u0623\u0633\u0628",
+                    "prob": 0.0038
+                  },
+                  {
+                    "id": 128150,
+                    "tok": "\u0623\u0633\u0644",
+                    "prob": 0.0033
+                  },
+                  {
+                    "id": 141243,
+                    "tok": "\u0623\u063a\u0644\u0628",
+                    "prob": 0.0032
+                  }
+                ],
+                [
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0352
+                  },
+                  {
+                    "id": 25,
+                    "tok": ":",
+                    "prob": 0.0098
+                  },
+                  {
+                    "id": 362,
+                    "tok": " A",
+                    "prob": 0.0038
+                  },
+                  {
+                    "id": 1887,
+                    "tok": " main",
+                    "prob": 0.0037
+                  },
+                  {
+                    "id": 142257,
+                    "tok": "\u062a\u062e\u0637\u064a\u0637",
+                    "prob": 0.0028
+                  }
+                ],
+                [
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.3701
+                  },
+                  {
+                    "id": 481,
+                    "tok": " -",
+                    "prob": 0.1028
+                  },
+                  {
+                    "id": 12,
+                    "tok": "-",
+                    "prob": 0.0449
+                  },
+                  {
+                    "id": 17,
+                    "tok": "2",
+                    "prob": 0.0301
+                  },
+                  {
+                    "id": 271,
+                    "tok": "\n\n",
+                    "prob": 0.0294
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.2112
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.1281
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.0518
+                  },
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.0345
+                  },
+                  {
+                    "id": 25,
+                    "tok": ":",
+                    "prob": 0.0334
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.5528
+                  },
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.0514
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.0514
+                  },
+                  {
+                    "id": 6109,
+                    "tok": " scene",
+                    "prob": 0.0454
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0293
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.3949
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.0686
+                  },
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.0443
+                  },
+                  {
+                    "id": 220,
+                    "tok": " ",
+                    "prob": 0.0391
+                  },
+                  {
+                    "id": 304,
+                    "tok": " in",
+                    "prob": 0.0269
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.3861
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0491
+                  },
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.0359
+                  },
+                  {
+                    "id": 323,
+                    "tok": " and",
+                    "prob": 0.028
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.028
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.1938
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0629
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.0591
+                  },
+                  {
+                    "id": 22809,
+                    "tok": " anime",
+                    "prob": 0.0406
+                  },
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.0358
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.3138
+                  },
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.1308
+                  },
+                  {
+                    "id": 304,
+                    "tok": " in",
+                    "prob": 0.0481
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0481
+                  },
+                  {
+                    "id": 323,
+                    "tok": " and",
+                    "prob": 0.0375
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.3417
+                  },
+                  {
+                    "id": 20214,
+                    "tok": " sword",
+                    "prob": 0.0492
+                  },
+                  {
+                    "id": 323,
+                    "tok": " and",
+                    "prob": 0.0434
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0248
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.0193
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.2683
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0562
+                  },
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.0283
+                  },
+                  {
+                    "id": 320,
+                    "tok": " (",
+                    "prob": 0.0266
+                  },
+                  {
+                    "id": 304,
+                    "tok": " in",
+                    "prob": 0.0194
+                  }
+                ],
+                [
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.383
+                  },
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.091
+                  },
+                  {
+                    "id": 323,
+                    "tok": " and",
+                    "prob": 0.0708
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0552
+                  },
+                  {
+                    "id": 304,
+                    "tok": " in",
+                    "prob": 0.043
+                  }
+                ],
+                [
+                  {
+                    "id": 448,
+                    "tok": " with",
+                    "prob": 0.0834
+                  },
+                  {
+                    "id": 11,
+                    "tok": ",",
+                    "prob": 0.0573
+                  },
+                  {
+                    "id": 304,
+                    "tok": " in",
+                    "prob": 0.0446
+                  },
+                  {
+                    "id": 20214,
+                    "tok": " sword",
+                    "prob": 0.0348
+                  },
+                  {
+                    "id": 13,
+                    "tok": ".",
+                    "prob": 0.0239
+                  }
+                ]
+              ]
+            }
+          },
+          "gcg_pareto": {
+            "beta_0p00": {
+              "beta": 0.0,
+              "runtime_s": 14.4,
+              "accepted_swaps": 6,
+              "init": {
+                "total": 25.55124,
+                "mse": 24.55802,
+                "cos": 0.50339,
+                "nll": 7.98918
+              },
+              "final": {
+                "total": 24.36002,
+                "mse": 23.41814,
+                "cos": 0.5291,
+                "nll": 7.5009,
+                "perplexity": 1809.75
+              },
+              "token_ids": [
+                32,
+                1917,
+                133878,
+                220,
+                256,
+                220,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                448,
+                11,
+                11,
+                20214,
+                11,
+                448,
+                11,
+                20214,
+                11,
+                11,
+                11,
+                448,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                1124,
+                11,
+                11,
+                11,
+                11,
+                11,
+                1124,
+                11,
+                11,
+                220,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                271,
+                271
+              ],
+              "decoded_text": "A action\u0623\u0633\u0628    ,,,,,,,,, with,, sword, with, sword,,, with,,,,,,,,,,,,,,,,,, \\,,,,, \\,, ,,,,,,,",
+              "history": [
+                {
+                  "step": 0,
+                  "total": 25.55124,
+                  "mse": 24.55802,
+                  "cos": 0.5034,
+                  "nll": 7.9892
+                },
+                {
+                  "step": 10,
+                  "total": 24.36002,
+                  "mse": 23.41814,
+                  "cos": 0.5291,
+                  "nll": 7.5009,
+                  "early_stop": true
+                }
+              ],
+              "closedloop_heldout_fm_mse": 0.144478,
+              "closedloop_heldout_cproj_cos": 0.06515
+            },
+            "beta_0p05": {
+              "beta": 0.05,
+              "runtime_s": 15.1,
+              "accepted_swaps": 6,
+              "init": {
+                "total": 25.9507,
+                "mse": 24.55802,
+                "cos": 0.50339,
+                "nll": 7.98918
+              },
+              "final": {
+                "total": 24.73507,
+                "mse": 23.41814,
+                "cos": 0.5291,
+                "nll": 7.5009,
+                "perplexity": 1809.75
+              },
+              "token_ids": [
+                32,
+                1917,
+                133878,
+                220,
+                256,
+                220,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                448,
+                11,
+                11,
+                20214,
+                11,
+                448,
+                11,
+                20214,
+                11,
+                11,
+                11,
+                448,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                1124,
+                11,
+                11,
+                11,
+                11,
+                11,
+                1124,
+                11,
+                11,
+                220,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                271,
+                271
+              ],
+              "decoded_text": "A action\u0623\u0633\u0628    ,,,,,,,,, with,, sword, with, sword,,, with,,,,,,,,,,,,,,,,,, \\,,,,, \\,, ,,,,,,,",
+              "history": [
+                {
+                  "step": 0,
+                  "total": 25.9507,
+                  "mse": 24.55802,
+                  "cos": 0.5034,
+                  "nll": 7.9892
+                },
+                {
+                  "step": 10,
+                  "total": 24.73507,
+                  "mse": 23.41814,
+                  "cos": 0.5291,
+                  "nll": 7.5009,
+                  "early_stop": true
+                }
+              ],
+              "closedloop_heldout_fm_mse": 0.144478,
+              "closedloop_heldout_cproj_cos": 0.06515
+            },
+            "beta_0p25": {
+              "beta": 0.25,
+              "runtime_s": 15.2,
+              "accepted_swaps": 5,
+              "init": {
+                "total": 27.54853,
+                "mse": 24.55802,
+                "cos": 0.50339,
+                "nll": 7.98918
+              },
+              "final": {
+                "total": 26.14137,
+                "mse": 23.4451,
+                "cos": 0.5215,
+                "nll": 6.9575,
+                "perplexity": 1050.99
+              },
+              "token_ids": [
+                32,
+                1917,
+                23364,
+                220,
+                256,
+                220,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                448,
+                11,
+                11,
+                20214,
+                11,
+                448,
+                11,
+                20214,
+                11,
+                11,
+                11,
+                448,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                1124,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                11,
+                271,
+                271
+              ],
+              "decoded_text": "A action \u0645    ,,,,,,,,, with,, sword, with, sword,,, with,,,,,,,,,,,,,,,,,, \\,,,,,,,,,,,,,,,,",
+              "history": [
+                {
+                  "step": 0,
+                  "total": 27.54853,
+                  "mse": 24.55802,
+                  "cos": 0.5034,
+                  "nll": 7.9892
+                },
+                {
+                  "step": 10,
+                  "total": 26.14137,
+                  "mse": 23.4451,
+                  "cos": 0.5215,
+                  "nll": 6.9575,
+                  "early_stop": true
+                }
+              ],
+              "closedloop_heldout_fm_mse": 0.144584,
+              "closedloop_heldout_cproj_cos": 0.06385
+            }
+          }
+        }
+      },
+      "verify_blank_heldout_fm_mse": 0.143629
+    }
+  ]
+}

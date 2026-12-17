@@ -1,0 +1,913 @@
+{
+  "winner_feature": "dit_b30_b35",
+  "runtime_s": 7292.9,
+  "summary_by_split": {
+    "all": {
+      "n": 16,
+      "mean_cproj_cos": {
+        "raw_vae_Nall": 0.11758,
+        "b30_N20": 0.11825,
+        "b30_Nall": 0.10761,
+        "win_k0": 0.1064,
+        "stage1b_cproj_reranked": 0.11807,
+        "oracle_vit_pixels": 0.11118
+      },
+      "mean_fm_mse": {
+        "raw_vae_Nall": 0.156481,
+        "b30_N20": 0.15687,
+        "b30_Nall": 0.156348,
+        "win_k0": 0.156459,
+        "stage1b_cproj_reranked": 0.155449,
+        "oracle_vit_pixels": 0.157899
+      },
+      "wins_N420_over_N20_cproj": 7,
+      "wins_rerank_over_N20_cproj": 7,
+      "wins_rerank_over_vae_cproj": 6
+    },
+    "heldout_pilot5": {
+      "n": 5,
+      "mean_cproj_cos": {
+        "raw_vae_Nall": 0.11405,
+        "b30_N20": 0.12259,
+        "b30_Nall": 0.13982,
+        "win_k0": 0.14395,
+        "stage1b_cproj_reranked": 0.14976,
+        "oracle_vit_pixels": 0.15228,
+        "true_orig_prompt": 0.17261
+      },
+      "mean_fm_mse": {
+        "raw_vae_Nall": 0.158484,
+        "b30_N20": 0.156816,
+        "b30_Nall": 0.154749,
+        "win_k0": 0.154362,
+        "stage1b_cproj_reranked": 0.153634,
+        "oracle_vit_pixels": 0.153226,
+        "true_orig_prompt": 0.152846
+      },
+      "wins_N420_over_N20_cproj": 5,
+      "wins_rerank_over_N20_cproj": 5,
+      "wins_rerank_over_vae_cproj": 4
+    },
+    "ood_gopro3": {
+      "n": 3,
+      "mean_cproj_cos": {
+        "raw_vae_Nall": 0.11452,
+        "b30_N20": 0.11723,
+        "b30_Nall": 0.07691,
+        "win_k0": 0.08261,
+        "stage1b_cproj_reranked": 0.09122,
+        "oracle_vit_pixels": 0.09442,
+        "true_orig_prompt": 0.0924
+      },
+      "mean_fm_mse": {
+        "raw_vae_Nall": 0.18773,
+        "b30_N20": 0.190453,
+        "b30_Nall": 0.190255,
+        "win_k0": 0.189844,
+        "stage1b_cproj_reranked": 0.189349,
+        "oracle_vit_pixels": 0.191593,
+        "true_orig_prompt": 0.188104
+      },
+      "wins_N420_over_N20_cproj": 0,
+      "wins_rerank_over_N20_cproj": 0,
+      "wins_rerank_over_vae_cproj": 1
+    },
+    "heldout_diverse20": {
+      "n": 8,
+      "mean_cproj_cos": {
+        "raw_vae_Nall": 0.12094,
+        "b30_N20": 0.11591,
+        "b30_Nall": 0.09898,
+        "win_k0": 0.09186,
+        "stage1b_cproj_reranked": 0.10834,
+        "oracle_vit_pixels": 0.09178
+      },
+      "mean_fm_mse": {
+        "raw_vae_Nall": 0.143511,
+        "b30_N20": 0.144312,
+        "b30_Nall": 0.144631,
+        "win_k0": 0.145251,
+        "stage1b_cproj_reranked": 0.143872,
+        "oracle_vit_pixels": 0.148184
+      },
+      "wins_N420_over_N20_cproj": 2,
+      "wins_rerank_over_N20_cproj": 2,
+      "wins_rerank_over_vae_cproj": 1
+    }
+  },
+  "clips": [
+    {
+      "id": "p5b_windowcrash",
+      "split": "heldout_pilot5",
+      "domain": "h3_pilot_live_action",
+      "true_prompt": "[Shot 1] Live-action, cinematic, a wide shot frames a rain-wet rooftop at night from chest height: a rusted steel service wall stands at the left edge of the frame, the open roof deck runs right to a low parapet, and beyond it, across a narrow street gap, rises the glass face of a taller office tower with rows of windows lit warm yellow, the rain-blurred city behind under a cold blue haze. A lean female parkour athlete, black hair in a short tail, in a fitted black tactical jacket over a grey shirt, dark cargo trousers and black boots, sprints in from the right across the deck toward the wall in three hard strides, water kicking up from her boots. She plants her right boot flat against the steel and drives into it: the panel buckles inward with a spreading web of cracks, rust flakes and rainwater burst outward, and she explodes off the wall in a low, flat, superhuman leap screen-right, arms swept back, torso upright and square to the camera the whole way, clearing the parapet and crossing the street gap a metre above the drop. As she launches, the camera trucks right with large amplitude at fast speed to stay level with her, keeping her centred, so the parapet, the streetlamps below and the near rooftops streak leftward past the frame while the tower's lit windows swell toward her. She hits the third-floor window feet first: the pane bursts inward in a sheet of glittering fragments, she tumbles through in a tight ball across a grey carpeted office floor, scattering paper from a desk, and slides to a stop against the far desk in a low crouch, in full view, as the camera arrives at the broken window and holds there for the last of the shot. Every frame is crisp and sharp as if shot at a very high shutter speed, every limb, fragment and droplet held in clean detail through the whole burst, deep depth of field front to back.\n\noverall_soundscape: Steady rain on concrete and a low city hum; three fast wet footfalls; a hard, loud metallic bang as the steel panel buckles and grit ticking onto the deck; a sharp exhaled grunt at the push-off and a rush of wind past the camera during the flight; a loud, bright crash of a large pane shattering, fragments raining onto carpet, papers fluttering, a heavy tumbling thud and a skid ending against wood; her hard breathing after.\n\nnon_diegetic_music: N/A",
+      "generated": {
+        "oracle_vit_pixels": "[Shot 1] Live-action, cinematic. A dynamic low-angle tracking shot follows a figure in dark tactical gear leaping across a rain-slicked alley between towering buildings at night. The setting is an urban environment with wet pavement reflecting neon and streetlights, one side featuring a rusted metal wall, the other a modern glass facade with illuminated windows. The subject, mid-air with arms outstretched, executes a precise parkour-style jump, their silhouette blurred by motion against the glowing city backdrop",
+        "raw_vae_Nall": "[Shot 1] Live-action, cinematic. A wide-angle, slow-dolly camera movement glides horizontally across a futuristic cityscape at dusk, capturing towering skyscrapers with glowing vertical light strips and reflective glass facades. The setting is a dense metropolis with a hazy, atmospheric glow from ambient neon and streetlights, casting long shadows and soft highlights. No visible subjects are present; the focus is on the architectural rhythm and motion of the urban environment, with subtle vibrations in the buildings suggesting",
+        "b30_N20": "[Shot 1] 2D anime, cinematic framing with slow dolly-in camera movement. A lone figure in dark, flowing traditional attire with white accents stands poised on a weathered wooden bridge at dusk, silhouetted against glowing lanterns lining the structure. The setting is a serene, misty Japanese-style corridor with aged pillars and paper lanterns casting warm, diffused light. The character slowly turns, revealing a calm, focused expression, as subtle ripples spread across the wet pl",
+        "b30_Nall": "[Shot 1] Live-action, cinematic. A low-angle tracking shot follows a silhouetted figure in dark tactical gear sprinting through a rain-slicked, neon-lit urban alley at night. The environment features towering glass-and-steel buildings with glowing windows, reflecting in the wet pavement under a heavy downpour. The subject, wearing a black jacket and pants with subtle reflective accents, moves with urgency, arms outstretched for balance, as the camera glides smoothly behind them,",
+        "win_k0": "[Shot 1] Live-action, cinematic. A low-angle tracking shot follows a figure in dark tactical gear sprinting along a rain-slicked rooftop corridor at night, flanked by towering glass-walled buildings glowing with interior lights. The camera glides smoothly behind the subject, emphasizing speed and urgency as rain streaks diagonally across the frame under a deep blue, storm-lit sky. The figure\u2019s movements are fluid and precise, leaping over obstacles and ducking under overhangs,",
+        "win_k1": "[Shot 1] Live-action, cinematic. A low-angle tracking shot follows a figure in dark tactical gear sprinting along a rain-slicked rooftop corridor at night, flanked by towering glass-and-steel buildings glowing with warm interior lights. The camera glides smoothly behind the subject, emphasizing speed and urgency as rain streaks diagonally across the frame under a deep blue, storm-lit sky. The figure\u2019s movements are agile and precise, leaping over obstacles and gripping railings, their",
+        "win_k2": "[Shot 1] Live-action, cinematic. A low-angle tracking shot follows a man in a dark suit and tie as he sprints along a rain-slicked urban alleyway at night, his silhouette blurred by motion and streaking rain. The alley is flanked by weathered concrete walls on one side and a modern glass-and-steel building with glowing windows on the other, creating a stark contrast between decay and modernity. Cold blue and orange streetlights reflect on the wet pavement, casting",
+        "win_k3": "[Shot 1] Live-action, cinematic. A wide-angle tracking shot follows a lone figure in a dark, rain-slicked urban alley at night, flanked by towering, illuminated buildings with glowing windows. The subject, clad in a dark trench coat and black pants, sprints forward with urgent momentum, arms outstretched for balance, as rain streaks diagonally across the frame under cool blue and neon lighting. The camera glides smoothly behind, capturing the reflective wet pavement and the blurred"
+      },
+      "best_k_by_cproj": "win_k1",
+      "stage1b_reranked_prompt": "[Shot 1] Live-action, cinematic. A low-angle tracking shot follows a figure in dark tactical gear sprinting along a rain-slicked rooftop corridor at night, flanked by towering glass-and-steel buildings glowing with warm interior lights. The camera glides smoothly behind the subject, emphasizing speed and urgency as rain streaks diagonally across the frame under a deep blue, storm-lit sky. The figure\u2019s movements are agile and precise, leaping over obstacles and gripping railings, their",
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.14028,
+        "raw_vae_Nall": 0.13773,
+        "b30_N20": 0.12309,
+        "b30_Nall": 0.14187,
+        "win_k0": 0.14796,
+        "win_k1": 0.15371,
+        "win_k2": 0.12983,
+        "win_k3": 0.13805,
+        "true_orig_prompt": 0.1884,
+        "stage1b_cproj_reranked": 0.15371
+      },
+      "fm_mse": {
+        "blank_uncond": 0.185538,
+        "oracle_vit_pixels": 0.186806,
+        "raw_vae_Nall": 0.187845,
+        "b30_N20": 0.191349,
+        "b30_Nall": 0.18651,
+        "win_k0": 0.186913,
+        "win_k1": 0.185443,
+        "win_k2": 0.18958,
+        "win_k3": 0.187165,
+        "true_orig_prompt": 0.185163,
+        "stage1b_cproj_reranked": 0.185443
+      }
+    },
+    {
+      "id": "p5b_wavepier",
+      "split": "heldout_pilot5",
+      "domain": "h3_pilot_live_action",
+      "true_prompt": "[Shot 1] Live-action, cinematic, a wide shot at head height frames a wooden fishing pier in a storm at midday, the camera on the pier looking out along the planks toward the sea, wet grey timber, iron bollards, a bent lamp post at the far end, a heaving slate-grey sea and a low bruised sky. A single enormous wave rears up beyond the end of the pier, taller than the lamp post, and slams down onto the boards with tremendous force: the crest explodes into a wall of white spray that races toward the camera down the length of the pier, planks buckle and two of them tear loose and cartwheel across the deck, the lamp post is bent flat, and the surge sweeps up to the camera's feet and drains back through the gaps in the boards, leaving foam and a torn plank resting against the near bollard in full view. The camera holds a Static Shot at head height for the whole clip; the pier, the bollards and the horizon stay fixed while only the wave, the spray, the loose planks and the lamp post move. Every frame is crisp and sharp as if shot at a very high shutter speed, every limb, fragment and droplet held in clean detail through the whole burst, deep depth of field front to back.\n\noverall_soundscape: Howling wind and driving rain; the deep rising rumble of the wave; a thunderous boom as it hits the boards, timber cracking and screaming, planks clattering across the deck; a roaring rush of water racing toward the camera and hissing as it drains through the gaps; wind and dripping after.\n\nnon_diegetic_music: N/A",
+      "generated": {
+        "oracle_vit_pixels": "[Shot 1] Live-action, cinematic. A low-angle, forward-facing static shot from the end of a weathered wooden pier extending into a stormy sea. The sky is overcast with heavy gray clouds, casting diffused, somber lighting\u2014suggesting late afternoon or early evening. Massive waves crash violently against the pier\u2019s edge, sending plumes of white spray high into the air, while a lone curved lamppost stands resiliently at the pier\u2019s far end. The wooden pl",
+        "raw_vae_Nall": "[Shot 1]   Live-action, cinematic. Wide-angle static shot capturing a vast, desolate landscape under a hazy, overcast sky. The setting is a barren, post-apocalyptic wasteland with cracked earth and jagged, dark rock formations stretching into the horizon. A lone, silhouetted figure in tattered, dark clothing stands motionless at the center, head bowed, as a faint, ethereal glow pulses from the ground beneath them, slowly spreading outward in concentric",
+        "b30_N20": "[Shot 1] Live-action, cinematic. A wide, static shot captures a weathered wooden pier extending into a turbulent sea under a moody, overcast sky at dusk. The horizon is shrouded in mist, with waves crashing violently against the pier\u2019s edges, sending plumes of white spray into the air. The lighting is dim and diffused, casting long shadows and a cool, gray-blue tone across the scene, emphasizing the isolation and raw power of nature. No visible subjects are",
+        "b30_Nall": "[Shot 1] Live-action, cinematic. A low-angle, forward-facing camera tracks steadily along a weathered wooden pier extending into a turbulent ocean. The setting is a stormy coastal scene under an overcast sky, with gray clouds diffusing the light, suggesting late afternoon or early evening. Massive waves crash violently against the pier\u2019s railings, sending plumes of white spray high into the air, drenching the wooden planks and obscuring parts of the frame in mist. The pier",
+        "win_k0": "[Shot 1] Live-action, cinematic. A low-angle, forward-tracking shot along a weathered wooden pier extending into a turbulent ocean. The scene is set during overcast late afternoon, with diffused natural light and a moody, gray sky. Powerful waves crash violently against the pier\u2019s railings, sending plumes of white spray high into the air, while the camera moves steadily forward, immersing the viewer in the raw force of the sea.",
+        "win_k1": "[Shot 1] Live-action, cinematic. A low-angle, steady camera shot captures a weathered wooden pier extending into a turbulent ocean under an overcast sky. Massive waves crash violently against the pier\u2019s railings, sending plumes of white spray high into the air, partially obscuring the view. The scene is lit with diffused, gray daylight, emphasizing the raw power of the stormy sea and the resilience of the dark, wet planks and posts. No people are visible; the",
+        "win_k2": "[Shot 1] Live-action, cinematic. A low-angle, steady shot captures a weathered wooden pier extending into a turbulent ocean under an overcast sky. Powerful waves crash violently against the pier\u2019s railing, sending plumes of white spray into the air, drenching the foreground. The dark, wet planks of the pier glisten under diffused natural light, suggesting late afternoon or early evening. No people are visible\u2014only the relentless motion of the sea and the sturdy, unyield",
+        "win_k3": "[Shot 1] Live-action, cinematic. A wide-angle, low-angle shot captures a weathered wooden pier extending into a turbulent ocean under an overcast sky, with waves crashing violently against its sides. The camera remains static, emphasizing the raw power of the sea as massive, frothy waves surge forward, splashing high over the pier\u2019s railings and momentarily engulfing the frame in white spray. The scene is lit with diffused, natural daylight, suggesting late afternoon or early evening, with"
+      },
+      "best_k_by_cproj": "win_k3",
+      "stage1b_reranked_prompt": "[Shot 1] Live-action, cinematic. A wide-angle, low-angle shot captures a weathered wooden pier extending into a turbulent ocean under an overcast sky, with waves crashing violently against its sides. The camera remains static, emphasizing the raw power of the sea as massive, frothy waves surge forward, splashing high over the pier\u2019s railings and momentarily engulfing the frame in white spray. The scene is lit with diffused, natural daylight, suggesting late afternoon or early evening, with",
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.10202,
+        "raw_vae_Nall": 0.11253,
+        "b30_N20": 0.10074,
+        "b30_Nall": 0.10088,
+        "win_k0": 0.10419,
+        "win_k1": 0.09344,
+        "win_k2": 0.09979,
+        "win_k3": 0.10856,
+        "true_orig_prompt": 0.10874,
+        "stage1b_cproj_reranked": 0.10856
+      },
+      "fm_mse": {
+        "blank_uncond": 0.144167,
+        "oracle_vit_pixels": 0.145137,
+        "raw_vae_Nall": 0.149183,
+        "b30_N20": 0.145259,
+        "b30_Nall": 0.145652,
+        "win_k0": 0.144977,
+        "win_k1": 0.145065,
+        "win_k2": 0.145229,
+        "win_k3": 0.144951,
+        "true_orig_prompt": 0.145358,
+        "stage1b_cproj_reranked": 0.144951
+      }
+    },
+    {
+      "id": "p5b_wallrunanime",
+      "split": "heldout_pilot5",
+      "domain": "h3_pilot_anime",
+      "true_prompt": "[Shot 1] 2D anime, cel-shaded, cinematic, a wide shot at chest height frames the flat roof of a night-time city building, a concrete water-tank housing at the left edge, the open roof running right to a parapet, and across a street gap the lit glass wall of a taller tower, the city glittering behind under a violet sky. A lean young man with silver hair, a black high-collared coat, grey trousers and boots sprints in from the right across the roof in three hard strides, plants his boot on the tank housing and drives off it in a low, flat, superhuman leap screen-right, coat streaming, torso upright and square to the camera the whole way, clearing the parapet and crossing the gap a metre above the drop as the camera trucks right with large amplitude at fast speed to stay level with him, so the parapet and the rooftops below streak leftward past the frame while the tower's windows swell toward him. He hits a lit window feet first: the pane bursts inward in a sheet of glittering fragments, he tumbles once across a polished office floor and slides to a stop against a desk in a low crouch, in full view, as the camera arrives at the broken window and holds there for the last of the shot. Every frame is crisp and sharp as if shot at a very high shutter speed, every limb, fragment and droplet held in clean detail through the whole burst, deep depth of field front to back.\n\noverall_soundscape: City wind and distant traffic; three fast footfalls on concrete; a hard plant and a sharp exhale; a rush of wind past the camera during the flight; a loud, bright crash of a large pane shattering and fragments raining onto a hard floor; a heavy tumbling thud and a skid ending against wood; his hard breathing after.\n\nnon_diegetic_music: N/A",
+      "generated": {
+        "oracle_vit_pixels": "[Shot 1] 2D anime, cinematic wide-angle tracking shot following a silver-haired male character in a dark coat and light pants as he sprints across a rooftop at dusk. The city skyline glows with purple and orange hues below, framed by modern glass buildings with illuminated windows. He leaps from the rooftop edge, arms outstretched, toward a skyscraper, his coat flaring in the wind.    [Shot 2] 2D anime, dynamic low-angle shot through shattered",
+        "raw_vae_Nall": "[Shot 1]   2D anime, cel-shaded style. Wide-angle static shot capturing a vast, desolate urban landscape under a hazy, twilight sky. The setting is a ruined metropolis with towering, fragmented skyscrapers and crumbling infrastructure, bathed in a dim, amber glow from scattered fires and flickering neon remnants. No visible subjects or movement\u2014only the slow, subtle drift of smoke and dust across the frame, emphasizing stillness and abandonment.",
+        "b30_N20": "[Shot 1] 2D anime, cinematic wide-angle tracking shot following a lone ninja from behind as they sprint across a traditional Japanese rooftop alleyway at dusk. The setting features weathered wooden buildings with glowing paper lanterns casting warm, golden light against the deepening twilight sky. The ninja, clad in dark gray and black attire with a high collar and flowing sleeves, moves with swift, silent precision, their dark hair whipping in the wind. The camera glides smoothly behind them, emphasizing their",
+        "b30_Nall": "[Shot 1] 2D anime, cinematic wide-angle tracking shot following a lone figure from behind as they sprint across a rain-slicked rooftop in a sprawling futuristic city. The setting is a neon-drenched metropolis at twilight, with towering glass buildings reflecting the glowing skyline and distant city lights shimmering under a dusky purple sky. The subject is a young woman with short, windswept silver hair, wearing a dark, form-fitting coat and tactical pants, her silhouette blurred by",
+        "win_k0": "[Shot 1] 2D anime, cinematic wide-angle tracking shot following a lone female ninja in mid-leap across a rain-slicked rooftop in a futuristic cityscape at dusk. She wears a dark, form-fitting black gi with a flowing cape, her silver hair whipping in the wind as she propels forward with precise, agile movements. The camera glides smoothly behind her, revealing towering glass-and-steel buildings with glowing windows and a distant skyline ablaze with neon lights. As",
+        "win_k1": "[Shot 1] 2D anime, cinematic wide-angle tracking shot following a lone female ninja from behind as she sprints across a rain-slicked rooftop in a futuristic metropolis. The setting is a sprawling urban skyline at twilight, with glowing neon lights reflecting off wet surfaces and towering glass buildings. She wears a dark, form-fitting ninja outfit with a flowing black cloak, her silver hair whipping in the wind as she moves with agile precision. The camera glides smoothly behind her, then",
+        "win_k2": "[Shot 1] 2D anime, cinematic wide-angle tracking shot following a lone figure in mid-leap across a rain-slicked city rooftop at dusk. The character, a slender young woman with short silver hair, wears a dark, form-fitting coat and black pants, her silhouette sharply defined against the glowing, hazy skyline of a futuristic metropolis. The camera glides smoothly behind her as she sprints forward, arms outstretched for balance, her coat flaring dramatically in",
+        "win_k3": "[Shot 1] 2D anime, cinematic wide-angle tracking shot following a lone female ninja in mid-leap across a rain-slicked rooftop in a futuristic cityscape. The camera glides smoothly behind her, maintaining a low angle to emphasize her dynamic motion and the towering glass-and-steel buildings flanking the scene. Dusk casts a deep purple hue over the skyline, with distant neon lights glowing faintly through the haze. She wears a dark, form-fitting ninja gi with a"
+      },
+      "best_k_by_cproj": "win_k2",
+      "stage1b_reranked_prompt": "[Shot 1] 2D anime, cinematic wide-angle tracking shot following a lone figure in mid-leap across a rain-slicked city rooftop at dusk. The character, a slender young woman with short silver hair, wears a dark, form-fitting coat and black pants, her silhouette sharply defined against the glowing, hazy skyline of a futuristic metropolis. The camera glides smoothly behind her as she sprints forward, arms outstretched for balance, her coat flaring dramatically in",
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.14447,
+        "raw_vae_Nall": 0.11265,
+        "b30_N20": 0.11127,
+        "b30_Nall": 0.12606,
+        "win_k0": 0.12872,
+        "win_k1": 0.12633,
+        "win_k2": 0.13391,
+        "win_k3": 0.12637,
+        "true_orig_prompt": 0.16712,
+        "stage1b_cproj_reranked": 0.13391
+      },
+      "fm_mse": {
+        "blank_uncond": 0.161238,
+        "oracle_vit_pixels": 0.163517,
+        "raw_vae_Nall": 0.165332,
+        "b30_N20": 0.166304,
+        "b30_Nall": 0.165764,
+        "win_k0": 0.164361,
+        "win_k1": 0.163817,
+        "win_k2": 0.163846,
+        "win_k3": 0.16358,
+        "true_orig_prompt": 0.163134,
+        "stage1b_cproj_reranked": 0.163846
+      }
+    },
+    {
+      "id": "p5b_wolflunge",
+      "split": "heldout_pilot5",
+      "domain": "h3_pilot_anime",
+      "true_prompt": "[Shot 1] 2D anime, cel-shaded, cinematic, a low wide shot at ground level frames a snowy forest clearing at blue-hour dusk, dark pines behind, a fallen log across the middle of the frame, snow glowing pale blue. A huge grey wolf with amber eyes bursts from the pines at the far right and crosses the clearing at a superhuman sprint, snow exploding from its paws, and launches into a flat, straight, screen-left lunge over the log, body level and pointed forward the whole way, and slams down into a deep drift on the near side of the log with a huge burst of powder that fills the lower frame, sliding on its chest to a stop just inside the left edge of the frame, in full view, head up and snarling, snow sliding off its back. The camera holds a Static Shot at ground level for the whole clip; the pines, the log and the clearing stay fixed while only the wolf and the snow move. Every frame is crisp and sharp as if shot at a very high shutter speed, every limb, fragment and droplet held in clean detail through the whole burst, deep depth of field front to back.\n\noverall_soundscape: Deep winter silence with a faint wind in the pines; fast paws punching through crust; a low snarl building; a whoosh at the launch; a heavy, loud landing thump and a roar of powder; a long sliding hiss to a stop; a snarl and hard breathing; snow sifting down.\n\nnon_diegetic_music: N/A",
+      "generated": {
+        "oracle_vit_pixels": "[Shot 1] 2D anime, wide static shot with subtle snowfall animation. A deep winter forest at night, illuminated by a cool blue moonlight casting long shadows through snow-laden pine trees. Two wolves, one dark gray with piercing yellow eyes and the other lighter gray with a white muzzle, emerge from the snowy underbrush, moving low and stealthy through deep powder. They advance with focused intensity, snarling slightly as they break through the snow, their breath visible in the",
+        "raw_vae_Nall": "[Shot 1]   Cinematic live-action, wide-angle static shot with subtle depth-of-field focus. A vast, futuristic cityscape stretches into the horizon under a hazy, twilight sky, with towering dark spires and glowing white horizontal bands cutting across the frame like suspended bridges or energy conduits. The scene is bathed in cool, diffused blue and silver light, evoking a serene yet mysterious atmosphere. No visible characters or movement\u2014only the still, imposing architecture dominates the frame",
+        "b30_N20": "[Shot 1] 2D anime, cinematic wide shot with slow tracking camera movement from right to left. A snowy, desolate urban alleyway at dusk, lined with tall, dark, weathered wooden pillars and snow-covered ground, under a dim, overcast sky. A lone figure in a long, dark gray coat with a high collar and hood, partially obscured by falling snow, walks briskly from right to left, their silhouette blurred by motion and wind. Snowflakes swirl around",
+        "b30_Nall": "[Shot 1] 2D anime, wide-angle static shot with subtle horizontal panning. A snowy forest at twilight, tall dark trees silhouetted against a deep blue sky, snow-covered ground with uneven drifts and scattered bare branches. A large, dark-furred wolf-like creature with a thick, bushy tail and sharp, alert ears moves swiftly from right to left across the frame, kicking up snow with each powerful stride, its shadow stretching long across the icy terrain.",
+        "win_k0": "[Shot 1] 2D anime, wide-angle static shot with subtle horizontal panning. A snowy forest at twilight, tall dark trees silhouetted against a dusky blue sky, snow-covered ground with patches of exposed earth and sparse, leafless shrubs. A large, dark-furred wolf-like creature with pointed ears and a thick tail emerges from the right, moving swiftly across the frame in a low, crouched sprint, kicking up snow with each powerful stride. The scene",
+        "win_k1": "[Shot 1] 2D anime, wide-angle static shot with subtle horizontal pan. A snowy forest at twilight, tall dark pine trees silhouetted against a dusky blue sky, snow-covered ground with uneven drifts and exposed roots. A large, dark-furred wolf-like creature with pointed ears and a thick tail runs swiftly from right to left across the frame, kicking up snow in its wake, its body low to the ground in a powerful, fluid stride. The scene is lit",
+        "win_k2": "[Shot 1] 2D anime, wide-angle static shot with subtle horizontal pan. A snow-covered forest at twilight, tall dark trees silhouetted against a dusky blue sky, snowdrifts blanketing the ground. A large, gray-furred wolf with sharp eyes and a sleek, muscular build emerges from the right, bounding across the snow with powerful strides, kicking up plumes of powder with each leap. The scene is lit by soft ambient moonlight, casting long shadows",
+        "win_k3": "[Shot 1] 2D anime, wide-angle static shot with subtle horizontal pan. A snowy forest at twilight, with tall, dark pine trees silhouetted against a dusky blue sky, snow-covered ground stretching into the distance. A lone, gray-furred wolf with pointed ears and piercing eyes runs swiftly from right to left across the frame, kicking up puffs of snow with each stride, its tail held low and body low to the ground in a determined sprint. The scene is"
+      },
+      "best_k_by_cproj": "win_k2",
+      "stage1b_reranked_prompt": "[Shot 1] 2D anime, wide-angle static shot with subtle horizontal pan. A snow-covered forest at twilight, tall dark trees silhouetted against a dusky blue sky, snowdrifts blanketing the ground. A large, gray-furred wolf with sharp eyes and a sleek, muscular build emerges from the right, bounding across the snow with powerful strides, kicking up plumes of powder with each leap. The scene is lit by soft ambient moonlight, casting long shadows",
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.14878,
+        "raw_vae_Nall": 0.07788,
+        "b30_N20": 0.09511,
+        "b30_Nall": 0.13866,
+        "win_k0": 0.14309,
+        "win_k1": 0.13825,
+        "win_k2": 0.1494,
+        "win_k3": 0.14219,
+        "true_orig_prompt": 0.14617,
+        "stage1b_cproj_reranked": 0.1494
+      },
+      "fm_mse": {
+        "blank_uncond": 0.122153,
+        "oracle_vit_pixels": 0.120344,
+        "raw_vae_Nall": 0.128285,
+        "b30_N20": 0.124733,
+        "b30_Nall": 0.12205,
+        "win_k0": 0.121393,
+        "win_k1": 0.121976,
+        "win_k2": 0.121346,
+        "win_k3": 0.121524,
+        "true_orig_prompt": 0.122258,
+        "stage1b_cproj_reranked": 0.121346
+      }
+    },
+    {
+      "id": "anime_rooftop",
+      "split": "heldout_pilot5",
+      "domain": "h3_pilot_anime",
+      "true_prompt": "[Shot 1] 2D anime, cel-shaded, dynamic action, two girls duel with swords on a tiled rooftop at sunset. One has twin silver pigtails, cat-ear headphones and an oversized yellow hoodie, swinging a slim katana; the other has a long red braid, a black gothic dress with lace and ribbons, and fights with a rapier. They trade lightning-fast strikes, blades clashing in bursts of sparks, the hoodie girl spins and leaps over a slash, the braid whips through the air, cherry blossom petals swirl around them and loose tiles skitter away.\n\noverall_soundscape: Ringing steel clashes, fast footsteps, cloth snapping, wind, sparks crackling.\n\nnon_diegetic_music: N/A",
+      "generated": {
+        "oracle_vit_pixels": "[Shot 1] 2D anime, cinematic wide shot with dynamic camera panning to follow action. Set on a traditional tiled rooftop at golden hour, with cherry blossoms blooming in the background and a city skyline silhouetted against a warm sunset sky. Two female characters duel fiercely: one with long silver hair in a yellow hooded dress and yellow boots, wielding a katana; the other with long red braided hair in a black and white gothic dress with thigh-high stockings",
+        "raw_vae_Nall": "[Shot 1]   2D anime, cel-shaded style. Wide-angle static shot capturing a vast, desolate desert landscape under a hazy, golden-orange sky at sunset. The horizon is lined with jagged, dark rock formations silhouetted against the glowing atmosphere. A lone figure in tattered, dark-gray combat gear with glowing orange accents stands motionless in the foreground, facing away from the camera, their silhouette framed by the vast emptiness. The wind gently ripples the",
+        "b30_N20": "[Shot 1] 2D anime, cinematic wide shot with slow, steady camera pan across a traditional Japanese rooftop at golden hour. The setting is a serene, snow-dusted village with cherry blossom trees glowing in the warm sunset light. Two identical female characters in flowing white and dark blue kimonos with red accents stand back-to-back, their long black hair and sleeves billowing in a gentle breeze. They perform a synchronized, graceful martial arts stance, arms raised and legs poised, as if",
+        "b30_Nall": "[Shot 1] 2D anime, cinematic wide shot with slow, sweeping camera movement from left to right, capturing two female warriors in dynamic combat stances atop a traditional tiled rooftop. The setting is a serene, cherry-blossom-filled cityscape at golden hour, with warm sunlight casting long shadows and glowing particles floating in the air. The warrior on the left wears a yellow and white outfit with flowing silver hair, while the one on the right dons a black and red ensemble with vibrant",
+        "win_k0": "[Shot 1] 2D anime, cinematic wide shot with slow, steady camera pan across a traditional Japanese rooftop at golden hour. The setting is a serene, cherry-blossom-lined rooftop overlooking a distant cityscape under a warm, glowing sunset sky. Two female warriors face each other in dynamic combat stances\u2014one with long silver hair in a yellow and white outfit, the other with flowing red hair in a black and white ensemble\u2014both wielding glowing katanas that emit radiant energy trails.",
+        "win_k1": "[Shot 1] 2D anime, cinematic wide shot with slow, steady camera pan across a traditional Japanese rooftop at golden hour. The setting is a serene, cherry-blossom-lined rooftop overlooking a distant cityscape under a warm, glowing sunset sky. Two female warriors face each other in dynamic combat stances \u2014 one with long silver hair in a yellow and white outfit wielding a glowing katana, the other with flowing red hair in a black and white kimono-like attire brandishing twin blades",
+        "win_k2": "[Shot 1] 2D anime, cinematic wide-angle shot with slow, sweeping camera pan across a traditional tiled rooftop. The setting is a serene, cherry-blossom-filled Japanese-style town at golden hour, with soft sunlight casting long shadows and glowing particles drifting in the air. Two female warriors face off: one with long silver hair in a flowing yellow and white outfit, the other with fiery red hair in a black and white kimono-like attire, both wielding dual katanas. They",
+        "win_k3": "[Shot 1]   2D anime, cinematic framing with slow, steady camera pan from left to right, capturing a wide rooftop scene at golden hour. The setting is a traditional East Asian rooftop adorned with scattered cherry blossom petals, framed by blooming sakura trees under a warm, sun-drenched sky. Two female warriors face each other in poised combat stances\u2014left warrior in a vibrant yellow and white outfit with long silver hair, right warrior in a dark red and black ensemble with flowing crimson"
+      },
+      "best_k_by_cproj": "win_k2",
+      "stage1b_reranked_prompt": "[Shot 1] 2D anime, cinematic wide-angle shot with slow, sweeping camera pan across a traditional tiled rooftop. The setting is a serene, cherry-blossom-filled Japanese-style town at golden hour, with soft sunlight casting long shadows and glowing particles drifting in the air. Two female warriors face off: one with long silver hair in a flowing yellow and white outfit, the other with fiery red hair in a black and white kimono-like attire, both wielding dual katanas. They",
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.22585,
+        "raw_vae_Nall": 0.12944,
+        "b30_N20": 0.18276,
+        "b30_Nall": 0.19161,
+        "win_k0": 0.19577,
+        "win_k1": 0.19712,
+        "win_k2": 0.20322,
+        "win_k3": 0.1778,
+        "true_orig_prompt": 0.25261,
+        "stage1b_cproj_reranked": 0.20322
+      },
+      "fm_mse": {
+        "blank_uncond": 0.156513,
+        "oracle_vit_pixels": 0.150326,
+        "raw_vae_Nall": 0.161775,
+        "b30_N20": 0.156433,
+        "b30_Nall": 0.153769,
+        "win_k0": 0.154166,
+        "win_k1": 0.154166,
+        "win_k2": 0.152585,
+        "win_k3": 0.155268,
+        "true_orig_prompt": 0.148316,
+        "stage1b_cproj_reranked": 0.152585
+      }
+    },
+    {
+      "id": "E033",
+      "split": "ood_gopro3",
+      "domain": "h3_pilot_live_action",
+      "true_prompt": "A person performs acrobatic flips on a tiled walkway near a road.",
+      "generated": {
+        "oracle_vit_pixels": "[Shot 1] Live-action, cinematic. Wide-angle tracking shot following a breakdancer performing a dynamic handstand spin on a tiled pedestrian overpass above a busy highway. The setting is an urban cityscape with a prominent white radar tower in the background, under an overcast sky suggesting late afternoon or early evening. The dancer, wearing a red graphic t-shirt, black pants, and red sneakers, executes a fluid one-handed handstand rotation, legs extended in a split, showcasing agility and control",
+        "raw_vae_Nall": "[Shot 1]   2D anime, cel-shaded style. Wide-angle static shot capturing a vast, futuristic cityscape under a hazy, pale sky at dawn. Towering, angular skyscrapers with glowing white and silver facades stretch into the horizon, their surfaces adorned with intricate geometric patterns and floating platforms. The scene is bathed in soft, diffused light, casting long, subtle shadows across the reflective ground, evoking a serene yet otherworldly atmosphere. No visible characters",
+        "b30_N20": "[Shot 1] 2D anime, cinematic wide-angle shot with slow tracking camera movement following a lone figure from behind. The setting is a vast, empty traditional Japanese courtyard with tiled floors and wooden eaves, lined with tall, minimalist lantern towers under a soft golden-hued sky at dawn. The subject is a slender, dark-haired figure in a flowing black and red kimono, moving with swift, graceful strides\u2014arms outstretched, hair and sleeves billowing as they run forward with",
+        "b30_Nall": "[Shot 1] Live-action, cinematic. Wide-angle static shot capturing a vast, geometrically patterned rooftop under a soft, overcast sky at early morning or late afternoon. A lone figure in a dark, form-fitting outfit with a red sash or accent performs a dynamic, mid-air leap or dance move, arms outstretched and body arched, as if defying gravity. The background features a distant cityscape with a prominent white tower and modern structures, framed by the angular",
+        "win_k0": "[Shot 1] Live-action, cinematic. Wide-angle tracking shot following a dancer from behind as they move dynamically across a vast, tiled urban plaza under a modern overpass. The setting is a spacious, geometrically patterned public space with a distant city skyline and a prominent white tower, bathed in soft, diffused morning light. The dancer, wearing a black long-sleeve top, red patterned skirt, and dark boots, performs a fluid, expressive dance with arms raised and body",
+        "win_k1": "[Shot 1] Live-action, cinematic. Wide-angle tracking shot following a dancer from behind as they move across a vast, empty tiled plaza beneath a modern overpass. The setting is an urban waterfront promenade at golden hour, with soft, warm light casting long shadows and illuminating distant city buildings and a distinctive white tower. The dancer, wearing a black long-sleeve top, red patterned skirt, and dark boots, performs a fluid, expressive dance with arms raised and body arched",
+        "win_k2": "[Shot 1] Live-action, cinematic. Wide-angle tracking shot following a dancer from behind, moving forward along a vast, tiled waterfront promenade under a modern overpass. The setting is an urban riverside at golden hour, with soft, warm light casting long shadows and illuminating the city skyline in the distance. The dancer, wearing a black long-sleeve top, red patterned skirt, and dark boots, performs a fluid, expressive dance with arms raised and body swaying, their",
+        "win_k3": "[Shot 1] Live-action, cinematic. Wide-angle tracking shot following a dynamic figure from behind as they stride forward across a vast, tiled urban plaza under a modern overpass. The setting is a spacious, slightly desolate city square with geometric pavement, flanked by railings and distant buildings under a soft, diffused sky suggesting early morning or late afternoon. The subject wears a black long-sleeved top, red patterned shorts, and dark shoes, arms raised and swaying with motion"
+      },
+      "best_k_by_cproj": "win_k3",
+      "stage1b_reranked_prompt": "[Shot 1] Live-action, cinematic. Wide-angle tracking shot following a dynamic figure from behind as they stride forward across a vast, tiled urban plaza under a modern overpass. The setting is a spacious, slightly desolate city square with geometric pavement, flanked by railings and distant buildings under a soft, diffused sky suggesting early morning or late afternoon. The subject wears a black long-sleeved top, red patterned shorts, and dark shoes, arms raised and swaying with motion",
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.11642,
+        "raw_vae_Nall": 0.13607,
+        "b30_N20": 0.13273,
+        "b30_Nall": 0.09553,
+        "win_k0": 0.12291,
+        "win_k1": 0.11469,
+        "win_k2": 0.11757,
+        "win_k3": 0.12868,
+        "true_orig_prompt": 0.11736,
+        "stage1b_cproj_reranked": 0.12868
+      },
+      "fm_mse": {
+        "blank_uncond": 0.112803,
+        "oracle_vit_pixels": 0.119187,
+        "raw_vae_Nall": 0.115507,
+        "b30_N20": 0.119948,
+        "b30_Nall": 0.117207,
+        "win_k0": 0.116935,
+        "win_k1": 0.118973,
+        "win_k2": 0.118702,
+        "win_k3": 0.117176,
+        "true_orig_prompt": 0.114426,
+        "stage1b_cproj_reranked": 0.117176
+      }
+    },
+    {
+      "id": "S2_N01",
+      "split": "ood_gopro3",
+      "domain": "h3_pilot_live_action",
+      "true_prompt": "Foamy ocean waves roll and break in bright sunlight.",
+      "generated": {
+        "oracle_vit_pixels": "[Shot 1] Live-action, cinematic. Aerial drone shot gliding low over churning ocean waves, capturing the dynamic interplay of deep blue water and frothy white foam as waves break and recede. The camera moves smoothly forward, following the rhythmic surge of the tide along a sunlit shoreline. Golden hour lighting casts warm reflections on wet sand, contrasting with the cool, turbulent sea, while distant silhouettes of beachgoers appear tiny against the vast, powerful motion of the",
+        "raw_vae_Nall": "[Shot 1] Live-action, cinematic. A wide, sweeping aerial shot glides over a vast, undulating desert landscape under the golden glow of late afternoon sun. The terrain is textured with rippling sand dunes and scattered rocky outcrops, bathed in warm, high-contrast light that casts long, dramatic shadows. No visible subjects or movement\u2014only the natural, slow undulation of the wind-swept sands, creating a serene and desolate atmosphere.",
+        "b30_N20": "[Shot 1]   Live-action, cinematic. Wide-angle, low-angle tracking shot moving forward through a vast, desolate desert landscape at golden hour, with warm sunlight casting long shadows across rippling sand dunes. The scene is dominated by a massive, translucent wave of sand and dust surging forward like a living tide, its surface shimmering with motion blur and fine particulate detail, illuminated by the setting sun. No visible subjects or characters\u2014only the dynamic, almost supernatural movement of the",
+        "b30_Nall": "[Shot 1] Live-action, cinematic. A dynamic, wide-angle aerial shot captures turbulent ocean waves crashing and churning with frothy white foam, the water\u2019s surface rippling and swirling in chaotic motion. The setting is an open sea under bright daylight, with sunlight glinting off the wet, textured surface of the water, creating a shimmering, high-contrast interplay of light and shadow. No visible subjects or objects\u2014only the raw, powerful movement of the sea as waves surge",
+        "win_k0": "[Shot 1] Live-action, cinematic. A wide-angle, slightly low-angle shot captures turbulent ocean waves crashing and churning with thick white foam, the water dark green and reflective under golden late-afternoon sunlight. The camera remains steady, emphasizing the relentless motion of the surf as waves surge forward and break with force, creating swirling patterns of froth and spray. No visible subjects; the focus is entirely on the dynamic, natural power of the sea.",
+        "win_k1": "[Shot 1] Live-action, cinematic. A wide-angle, slightly low-angle shot captures turbulent ocean waves crashing and churning with thick white foam, the water dark and textured with sunlight glinting off the surface. The camera remains steady, emphasizing the relentless motion of the waves as they surge forward and break, creating a dynamic interplay of light and shadow. The setting is an open sea during late afternoon, with golden-hour sunlight casting warm reflections on the water\u2019s surface. No visible subjects or",
+        "win_k2": "[Shot 1] Live-action, cinematic. A dynamic, wide-angle shot captures turbulent ocean waves crashing and churning with frothy white foam, viewed from a slightly elevated perspective. The camera remains steady, emphasizing the relentless motion of the water as waves surge forward and break with force. Sunlight glints off the wet surface, suggesting late afternoon or golden hour lighting, casting warm highlights on the cresting waves and deep shadows in the troughs. No visible subjects or objects\u2014only the raw,",
+        "win_k3": "[Shot 1] Live-action, cinematic. A wide-angle, dynamic tracking shot follows the powerful surge of ocean waves breaking along a rocky shoreline. The setting is a rugged coastal environment at golden hour, with warm sunlight glinting off the churning water and casting long shadows across dark, wet rocks. White foam explodes in turbulent patterns as the waves crash and recede, creating a mesmerizing, rhythmic motion of natural force. The scene is devoid of human presence, emphasizing the raw, unt"
+      },
+      "best_k_by_cproj": "win_k2",
+      "stage1b_reranked_prompt": "[Shot 1] Live-action, cinematic. A dynamic, wide-angle shot captures turbulent ocean waves crashing and churning with frothy white foam, viewed from a slightly elevated perspective. The camera remains steady, emphasizing the relentless motion of the water as waves surge forward and break with force. Sunlight glints off the wet surface, suggesting late afternoon or golden hour lighting, casting warm highlights on the cresting waves and deep shadows in the troughs. No visible subjects or objects\u2014only the raw,",
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.08123,
+        "raw_vae_Nall": 0.15379,
+        "b30_N20": 0.119,
+        "b30_Nall": 0.08379,
+        "win_k0": 0.07792,
+        "win_k1": 0.07917,
+        "win_k2": 0.08749,
+        "win_k3": 0.07366,
+        "true_orig_prompt": 0.09069,
+        "stage1b_cproj_reranked": 0.08749
+      },
+      "fm_mse": {
+        "blank_uncond": 0.253861,
+        "oracle_vit_pixels": 0.257618,
+        "raw_vae_Nall": 0.254215,
+        "b30_N20": 0.256596,
+        "b30_Nall": 0.257593,
+        "win_k0": 0.257403,
+        "win_k1": 0.257052,
+        "win_k2": 0.256336,
+        "win_k3": 0.256761,
+        "true_orig_prompt": 0.255034,
+        "stage1b_cproj_reranked": 0.256336
+      }
+    },
+    {
+      "id": "S2_N06",
+      "split": "ood_gopro3",
+      "domain": "h3_pilot_live_action",
+      "true_prompt": "A small brown dog runs across a grassy yard carrying a toy, its ears flapping.",
+      "generated": {
+        "oracle_vit_pixels": "[Shot 1] Live-action, cinematic. Wide-angle tracking shot following two brown dachshunds running across a sunlit grassy field in midday. The dogs, each wearing a blue collar, joyfully sprint side-by-side, each carrying a striped black-and-white chew toy in their mouths. Their bodies bounce with energetic motion, tails wagging, as the camera smoothly glides behind them, capturing the playful chase across the vibrant green lawn.",
+        "raw_vae_Nall": "[Shot 1] Live-action, cinematic. A wide, static shot captures a vast, sun-drenched grassland under a clear golden sky, with tall, swaying grasses rippling gently in a steady breeze. The lighting is warm and natural, suggesting late afternoon. No visible subjects are present\u2014only the undulating sea of golden-green grass, creating a serene and expansive atmosphere. The camera remains still, emphasizing the quiet beauty and rhythmic motion of the wind through the field.",
+        "b30_N20": "[Shot 1] 2D anime, cinematic framing with slow, sweeping camera movement from left to right. A lone figure in a flowing dark cloak and white mask glides through a vast, sun-drenched field of tall golden grass, their silhouette sharply defined against the hazy horizon. The setting is a serene, windswept meadow under a soft, warm afternoon sky, with light filtering through the grass in gentle, shimmering waves. The character moves with silent, purposeful grace,",
+        "b30_Nall": "[Shot 1] Live-action, cinematic. Wide-angle static shot capturing a sunlit, overgrown grassy field under soft natural daylight, likely late morning. A medium-sized, light-brown dog with a short coat and floppy ears runs energetically from right to left across the frame, tail wagging, mouth slightly open in motion, navigating through tall, swaying grass. The dog\u2019s movement is fluid and playful, kicking up blades of grass as it bounds forward with purpose.",
+        "win_k0": "[Shot 1] Live-action, cinematic. Wide-angle static shot capturing a vast, sunlit meadow of tall, swaying green grass under a bright, clear sky. A medium-sized, light-brown dog with a short coat and floppy ears runs energetically from right to left across the frame, tail wagging, mouth slightly open in motion, appearing joyful and free. The natural daylight casts soft shadows, enhancing the lush texture of the field and the dog\u2019s dynamic movement through the grass",
+        "win_k1": "[Shot 1] Live-action, cinematic. Wide-angle static shot capturing a vast, sunlit meadow of tall, swaying green grass under bright daylight. A slender, light-brown dog with a short coat and pointed ears runs energetically from right to left across the frame, its tail held high and body low to the ground, moving with playful urgency through the field. The natural lighting casts soft shadows, emphasizing the dog\u2019s motion and the gentle undulation of the grass.",
+        "win_k2": "[Shot 1] Live-action, cinematic. Wide-angle shot with a slow, steady tracking movement following a medium-sized, light-brown dog with floppy ears and a black collar as it trots energetically through a sun-dappled meadow of tall, swaying green grass. The setting is a serene, open field under soft, natural daylight, suggesting late morning or early afternoon. The dog moves with playful curiosity, its tail wagging and head slightly lowered, navigating the uneven terrain with",
+        "win_k3": "[Shot 1] Live-action, cinematic. Wide-angle shot with slight handheld movement, tracking a medium-sized brown dog running energetically through a sunlit, overgrown grassy field. The setting is a natural, open meadow under bright daylight, with soft natural lighting enhancing the vibrant greens and golden hues of the tall grass. The dog, with a sleek coat and alert ears, bounds forward with playful enthusiasm, its tail wagging as it moves diagonally across the frame from right to left"
+      },
+      "best_k_by_cproj": "win_k3",
+      "stage1b_reranked_prompt": "[Shot 1] Live-action, cinematic. Wide-angle shot with slight handheld movement, tracking a medium-sized brown dog running energetically through a sunlit, overgrown grassy field. The setting is a natural, open meadow under bright daylight, with soft natural lighting enhancing the vibrant greens and golden hues of the tall grass. The dog, with a sleek coat and alert ears, bounds forward with playful enthusiasm, its tail wagging as it moves diagonally across the frame from right to left",
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.0856,
+        "raw_vae_Nall": 0.0537,
+        "b30_N20": 0.09995,
+        "b30_Nall": 0.05142,
+        "win_k0": 0.04701,
+        "win_k1": 0.03931,
+        "win_k2": 0.05223,
+        "win_k3": 0.05748,
+        "true_orig_prompt": 0.06915,
+        "stage1b_cproj_reranked": 0.05748
+      },
+      "fm_mse": {
+        "blank_uncond": 0.189717,
+        "oracle_vit_pixels": 0.197973,
+        "raw_vae_Nall": 0.193468,
+        "b30_N20": 0.194814,
+        "b30_Nall": 0.195964,
+        "win_k0": 0.195194,
+        "win_k1": 0.195685,
+        "win_k2": 0.19519,
+        "win_k3": 0.194535,
+        "true_orig_prompt": 0.194853,
+        "stage1b_cproj_reranked": 0.194535
+      }
+    },
+    {
+      "id": "rapidata_0087",
+      "split": "heldout_diverse20",
+      "domain": "gen_hd_24fps",
+      "true_prompt": "",
+      "generated": {
+        "oracle_vit_pixels": "[Shot 1] Live-action, cinematic. Wide-angle static shot capturing a dramatic thunderstorm over a dense, dark green coniferous forest at dusk. The sky is heavy with storm clouds, illuminated intermittently by multiple jagged lightning strikes that fork downward from the clouds, casting sharp, blinding white light across the treetops. The forest remains mostly in silhouette, with the lightning briefly revealing the texture of the pine trees as the bolts crackle and fade, creating a dynamic, high-",
+        "raw_vae_Nall": "[Shot 1]   Live-action, cinematic. A wide, slow-dolly shot glides horizontally across a vast, mist-shrouded mountain range at dawn. The peaks are jagged and snow-capped, their silhouettes emerging from a thick, ethereal fog that blankets the valleys below. The sky transitions from deep indigo to soft lavender and pale gold near the horizon, casting a serene, otherworldly glow over the landscape. No visible subjects\u2014only the majestic, still motion",
+        "b30_N20": "[Shot 1] 2D anime, cinematic framing with slow, steady camera push-in. A dense, misty forest at twilight, with tall, dark pine trees lining a narrow path, their silhouettes stark against a hazy, lavender-gray sky. Two faint, vertical beams of ethereal white light pierce the fog from above, casting soft glows on the moss-covered ground. No visible characters\u2014only the quiet, mysterious stillness of the woods, as if something unseen is",
+        "b30_Nall": "[Shot 1] Live-action, cinematic. A wide, static shot captures a dense forest silhouette against a moody, overcast sky at twilight. The lighting is dim and atmospheric, with soft, diffused light breaking through thick clouds, casting faint, ethereal glimmers that streak vertically across the frame. Dark evergreen trees stand motionless in the foreground, their sharp outlines contrasting with the swirling, gray-blue clouds above, evoking a sense of quiet stillness and natural grandeur.",
+        "win_k0": "[Shot 1] Live-action, cinematic. A wide, static shot captures a dense forest silhouette against a dramatic, overcast sky at twilight. The trees stand dark and still, their jagged tops cutting into a moody, gray-blue atmosphere pierced by faint, glowing vertical light streaks resembling ethereal lightning or energy trails. The lighting is low and diffused, with a cool, otherworldly tone, suggesting an eerie or supernatural moment in a remote, untouched wilderness.",
+        "win_k1": "[Shot 1] Live-action, cinematic. Wide-angle static shot capturing a dense forest silhouette against a dramatic, overcast sky. The scene is bathed in soft, diffused twilight light with a faint blue-gray hue, suggesting early dawn or dusk. A striking, luminous white lightning bolt streaks vertically through the clouds, illuminating the treetops in sharp contrast. The trees remain motionless, their dark, jagged silhouettes standing starkly against the stormy sky as the",
+        "win_k2": "[Shot 1] Live-action, cinematic. A wide, static shot captures a dense forest silhouette against a dramatic, overcast sky at twilight. The lighting is moody and diffused, with soft, ethereal beams of light breaking through the clouds, casting faint, glowing streaks across the frame. The dark, coniferous trees stand still, their jagged outlines stark against the pale, misty atmosphere, evoking a sense of quiet mystery and natural grandeur.",
+        "win_k3": "[Shot 1] Live-action, cinematic. A wide, static shot captures a dense coniferous forest at twilight, silhouetted against a dramatic sky filled with swirling, luminous clouds. Vertical streaks of bright, ethereal light\u2014resembling lightning or auroras\u2014pulse through the clouds, casting a soft, otherworldly glow over the treetops. The scene is still, with no visible movement except for the slow, dynamic shimmer of the light phenomena above, creating a"
+      },
+      "best_k_by_cproj": "win_k3",
+      "stage1b_reranked_prompt": "[Shot 1] Live-action, cinematic. A wide, static shot captures a dense coniferous forest at twilight, silhouetted against a dramatic sky filled with swirling, luminous clouds. Vertical streaks of bright, ethereal light\u2014resembling lightning or auroras\u2014pulse through the clouds, casting a soft, otherworldly glow over the treetops. The scene is still, with no visible movement except for the slow, dynamic shimmer of the light phenomena above, creating a",
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.08023,
+        "raw_vae_Nall": 0.09409,
+        "b30_N20": 0.10443,
+        "b30_Nall": 0.0983,
+        "win_k0": 0.07752,
+        "win_k1": 0.0866,
+        "win_k2": 0.08732,
+        "win_k3": 0.09011,
+        "stage1b_cproj_reranked": 0.09011
+      },
+      "fm_mse": {
+        "blank_uncond": 0.112681,
+        "oracle_vit_pixels": 0.115547,
+        "raw_vae_Nall": 0.113166,
+        "b30_N20": 0.11278,
+        "b30_Nall": 0.112121,
+        "win_k0": 0.113588,
+        "win_k1": 0.114897,
+        "win_k2": 0.112743,
+        "win_k3": 0.113038,
+        "stage1b_cproj_reranked": 0.113038
+      }
+    },
+    {
+      "id": "rapidata_0088",
+      "split": "heldout_diverse20",
+      "domain": "gen_hd_24fps",
+      "true_prompt": "",
+      "generated": {
+        "oracle_vit_pixels": "[Shot 1] Live-action, cinematic. Close-up, shallow depth-of-field shot with slow, steady camera glide over a large, intricately carved wooden panel. Warm golden-hour sunlight streams through a workshop window, illuminating swirling wood shavings and highlighting the rich grain and layered relief of the carving. A pair of weathered, skilled hands holds a chisel and mallet, striking with precise, rhythmic taps to refine ornate floral and geometric patterns, sending fine sawdust dancing in",
+        "raw_vae_Nall": "[Shot 1] Live-action, cinematic. A wide-angle, static shot captures a vast, undulating desert landscape under a hazy, golden-orange sky at sunset. The terrain is covered in smooth, wind-sculpted sand dunes stretching endlessly into the horizon, with subtle ripples catching the warm, low-angle light. No visible subjects or movement\u2014only the still, serene expanse of the desert, bathed in a soft, amber glow that fades into deep shadows in the valleys",
+        "b30_N20": "[Shot 1] Live-action, cinematic. A low-angle, wide shot captures a weathered wooden pier stretching into a hazy, sun-drenched horizon, with gentle waves lapping at its base. The camera slowly glides forward along the pier\u2019s length, emphasizing its aged planks and rusted metal supports. Warm golden-hour light bathes the scene, casting long shadows and creating a serene, nostalgic atmosphere. No characters are present\u2014only the quiet motion of water and the subtle sway of",
+        "b30_Nall": "[Shot 1] Live-action, cinematic. A close-up, slightly low-angle shot captures a pair of hands skillfully slicing through a stack of fresh, golden-brown flatbreads on a large wooden cutting board. The camera remains steady with a shallow depth of field, emphasizing the rhythmic motion of the knife and the fine flour dust rising in warm, golden light. The setting is a rustic kitchen bathed in soft, late afternoon sunlight, with blurred wooden shelves and cooking tools in the background",
+        "win_k0": "[Shot 1] Live-action, cinematic. A close-up, slightly low-angle shot captures a pair of hands wielding a sharp tool, meticulously carving intricate patterns into a large, smooth wooden surface. The camera remains steady with a shallow depth of field, emphasizing the fine wood shavings spiraling away as the tool glides through the grain. Warm, golden-hour sunlight filters through the background, illuminating the workshop setting with soft, natural light and casting long shadows across the rich, honey-toned wood",
+        "win_k1": "[Shot 1] Live-action, cinematic. A close-up, slightly low-angle shot captures a pair of hands gripping a wooden tool, actively carving or shaping a large, curved wooden surface. The camera remains steady with a shallow depth of field, emphasizing the intricate, repeating grooves and textures of the wood being worked. Warm, golden-hour lighting bathes the scene, casting soft highlights and long shadows, suggesting late afternoon in a rustic workshop filled with sawdust and natural wood tones. The hands",
+        "win_k2": "[Shot 1] Live-action, cinematic. Close-up, slightly low-angle shot with slow, steady camera movement gliding across a wooden surface. The setting is a sunlit workshop, bathed in warm golden light suggesting late afternoon. A pair of hands, weathered and strong, guides a sharp hand plane across a plank of rich, textured wood, sending fine shavings curling into the air in a delicate, sun-dappled spray.",
+        "win_k3": "[Shot 1] Live-action, cinematic. Medium close-up, slightly low angle, static camera with subtle dust particles floating in warm, golden-hour backlighting. A skilled artisan\u2019s hands, weathered and precise, guide a sharp chisel through a thick slab of light-colored wood, carving intricate, flowing grooves with deliberate, rhythmic motion. Fine wood shavings curl and scatter in slow motion, catching the soft, directional light of late afternoon in a rustic woodworking workshop filled with tools and half"
+      },
+      "best_k_by_cproj": "win_k3",
+      "stage1b_reranked_prompt": "[Shot 1] Live-action, cinematic. Medium close-up, slightly low angle, static camera with subtle dust particles floating in warm, golden-hour backlighting. A skilled artisan\u2019s hands, weathered and precise, guide a sharp chisel through a thick slab of light-colored wood, carving intricate, flowing grooves with deliberate, rhythmic motion. Fine wood shavings curl and scatter in slow motion, catching the soft, directional light of late afternoon in a rustic woodworking workshop filled with tools and half",
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.08908,
+        "raw_vae_Nall": 0.13754,
+        "b30_N20": 0.13419,
+        "b30_Nall": 0.09034,
+        "win_k0": 0.09821,
+        "win_k1": 0.08276,
+        "win_k2": 0.09771,
+        "win_k3": 0.10661,
+        "stage1b_cproj_reranked": 0.10661
+      },
+      "fm_mse": {
+        "blank_uncond": 0.141456,
+        "oracle_vit_pixels": 0.14643,
+        "raw_vae_Nall": 0.141182,
+        "b30_N20": 0.140996,
+        "b30_Nall": 0.143742,
+        "win_k0": 0.144655,
+        "win_k1": 0.145558,
+        "win_k2": 0.144503,
+        "win_k3": 0.144427,
+        "stage1b_cproj_reranked": 0.144427
+      }
+    },
+    {
+      "id": "rapidata_0090",
+      "split": "heldout_diverse20",
+      "domain": "gen_hd_24fps",
+      "true_prompt": "",
+      "generated": {
+        "oracle_vit_pixels": "[Shot 1] Live-action, cinematic. A wide, sweeping orbital shot captures a sleek, futuristic spacecraft gliding silently above Earth\u2019s curved horizon, its metallic hull reflecting the soft glow of sunrise. The camera slowly orbits the vessel, maintaining a low-angle perspective that emphasizes the planet\u2019s vast, cloud-dappled surface below, with the sun\u2019s golden reflection shimmering on the ocean. The spacecraft, featuring twin vertical stabilizers and a streamlined saucer-shaped body, moves with smooth, deliberate precision",
+        "raw_vae_Nall": "[Shot 1] Live-action, cinematic. Wide-angle static shot capturing a vast, undulating ocean under a soft, hazy sky at dawn. The horizon glows with warm peach and gold hues, transitioning into cool blues and grays over the dark, textured waves. The water moves gently with rhythmic swells, reflecting the subtle light of early morning, creating a serene and expansive atmosphere.",
+        "b30_N20": "[Shot 1]   Cinematic, live-action style with a wide-angle, low-angle camera framing that slowly pushes forward across a vast, cracked, metallic landscape. The setting is a desolate, post-apocalyptic wasteland under a hazy, golden-orange sky at either dawn or dusk, with soft ambient light casting long shadows. A lone, humanoid figure in dark, tattered combat gear stands motionless atop a jagged ridge, silhouetted against the horizon, while a faint",
+        "b30_Nall": "[Shot 1] Live-action, cinematic. A wide, sweeping aerial shot glides slowly over a vast, icy tundra under a soft, golden-hued twilight sky. The horizon curves gently, revealing a distant, glowing sun just below the horizon, casting long shadows across the cracked, snow-covered terrain. A lone, futuristic hovercraft glides silently across the frozen expanse, its sleek metallic body reflecting the ambient light, leaving faint trails in the snow as it moves steadily toward the horizon.",
+        "win_k0": "[Shot 1] Live-action, cinematic. A wide, sweeping aerial shot glides slowly forward over a vast, desolate alien landscape of cracked, dark terrain under a hazy, twilight sky. A sleek, futuristic spacecraft hovers mid-air, its underbelly glowing with soft blue lights, casting a faint lens flare on the ground below. The horizon curves gently, revealing a thin, luminous atmospheric band where the sky transitions from deep indigo to pale orange, suggesting either dawn or dusk",
+        "win_k1": "[Shot 1] Live-action, cinematic. A wide, sweeping aerial shot glides smoothly over a vast, desolate alien landscape under a hazy, twilight sky. The terrain is cracked and barren, stretching to a distant horizon where a soft, glowing blue atmosphere meets the dimming light of dusk. A sleek, futuristic spacecraft hovers mid-air, its underbelly illuminated by a bright, pulsing thruster light, casting a sharp glow on the fractured ground below. The camera slowly circles",
+        "win_k2": "[Shot 1] Live-action, cinematic. A wide, sweeping aerial shot glides slowly over a vast, desolate alien landscape of cracked, dark terrain under a hazy, twilight sky. A sleek, futuristic spacecraft with glowing underlights hovers low above the surface, casting a soft beam of light onto the ground below. The horizon glows with a soft blue-white arc, suggesting an atmosphere or planetary ring, while the sky transitions from deep indigo to warm amber near the top. The",
+        "win_k3": "[Shot 1] Live-action, cinematic. A wide, high-angle aerial shot glides slowly forward over a vast, dark, icy expanse under a soft twilight sky, with the horizon glowing in pale blue and golden hues. A sleek, futuristic hovercraft with glowing under-lights moves steadily across the cracked ice, leaving faint trails behind. The scene is bathed in cool, diffused light, suggesting early dawn or dusk, with a single bright lens flare pulsing in the lower right,"
+      },
+      "best_k_by_cproj": "win_k3",
+      "stage1b_reranked_prompt": "[Shot 1] Live-action, cinematic. A wide, high-angle aerial shot glides slowly forward over a vast, dark, icy expanse under a soft twilight sky, with the horizon glowing in pale blue and golden hues. A sleek, futuristic hovercraft with glowing under-lights moves steadily across the cracked ice, leaving faint trails behind. The scene is bathed in cool, diffused light, suggesting early dawn or dusk, with a single bright lens flare pulsing in the lower right,",
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.02486,
+        "raw_vae_Nall": 0.07178,
+        "b30_N20": 0.05096,
+        "b30_Nall": 0.03939,
+        "win_k0": 0.03909,
+        "win_k1": 0.03825,
+        "win_k2": 0.03334,
+        "win_k3": 0.04989,
+        "stage1b_cproj_reranked": 0.04989
+      },
+      "fm_mse": {
+        "blank_uncond": 0.090855,
+        "oracle_vit_pixels": 0.095545,
+        "raw_vae_Nall": 0.09138,
+        "b30_N20": 0.092096,
+        "b30_Nall": 0.092914,
+        "win_k0": 0.093052,
+        "win_k1": 0.092595,
+        "win_k2": 0.094068,
+        "win_k3": 0.09243,
+        "stage1b_cproj_reranked": 0.09243
+      }
+    },
+    {
+      "id": "rapidata_0091",
+      "split": "heldout_diverse20",
+      "domain": "gen_hd_24fps",
+      "true_prompt": "",
+      "generated": {
+        "oracle_vit_pixels": "[Shot 1] Live-action, cinematic aerial drone shot, slowly descending and circling above a serene lake at golden hour. The sun casts a radiant, shimmering path across the water\u2019s surface, illuminating ripples that spread outward in perfect concentric circles from a central point. A lone figure in a white tank top and dark shorts stands at the center of the expanding waves, arms raised, as if creating the disturbance\u2014while a small group of people in matching swimwear paddle in a narrow",
+        "raw_vae_Nall": "[Shot 1] Live-action, cinematic. A wide, sweeping aerial shot glides smoothly over a vast, undulating desert landscape at golden hour, with the sun casting long, warm shadows across the rippled sand dunes. The terrain stretches endlessly under a soft, hazy sky, its surface textured with fine, wind-sculpted patterns that shimmer in the fading light. No visible subjects or movement disrupt the serene stillness\u2014only the gentle, rhythmic motion of the camera as it",
+        "b30_N20": "[Shot 1] 2D anime, cinematic wide shot with slow, sweeping camera movement gliding across a vast, desolate frozen wasteland. The setting is a bleak, snow-covered tundra under a pale, overcast sky at twilight, with faint golden light breaking through the clouds. Two small, silhouetted figures in dark, tattered winter gear trudge through deep snow, their movements labored and deliberate, kicking up plumes of fine powder with each step. The atmosphere",
+        "b30_Nall": "[Shot 1] Live-action, cinematic. Aerial wide shot slowly tracking forward over a vast, rippling ocean at golden hour, with the sun low on the horizon casting a warm, shimmering glow across the water\u2019s surface. A lone surfer in a dark wetsuit rides a small, curling wave, carving a smooth arc through the water, leaving a glowing wake that reflects the sunlight. The camera glides smoothly above, maintaining a high-angle perspective as the surfer moves toward",
+        "win_k0": "[Shot 1] Live-action, cinematic. Aerial wide shot slowly tracking forward over a vast, rippling ocean at golden hour, with the sun low on the horizon casting a shimmering path of light across the water. A small, dark silhouette of a person in a simple wetsuit rides a surfboard, gliding smoothly across the surface, leaving a gentle wake. The water reflects warm amber and turquoise hues, and the subject maintains a steady, balanced motion, carving a clean arc through",
+        "win_k1": "[Shot 1] Live-action, cinematic. Aerial wide shot, slowly tracking forward over a vast, calm ocean at golden hour, with the sun low on the horizon casting a radiant, shimmering path across the water. A small motorboat speeds across the surface, leaving a bright, foamy wake that glows in the sunlight, while a lone figure in a dark wetsuit stands at the stern, arms outstretched, riding the wave. The water ripples gently around the vessel",
+        "win_k2": "[Shot 1] Live-action, cinematic. Aerial wide shot, camera slowly tracking forward and slightly descending, capturing a vast, rippling ocean at golden hour. Sunlight glints across the water\u2019s surface, creating shimmering reflections and long, soft shadows. A small, dark-hulled speedboat cuts through the water, leaving a frothy white wake that curls and dissipates behind it, while a lone figure in dark clothing stands at the stern, steering. The scene exudes calm motion",
+        "win_k3": "[Shot 1] Live-action, cinematic \u2014 Aerial wide-angle tracking shot gliding smoothly over a vast, tranquil ocean at golden hour. The sun hangs low on the horizon, casting a luminous, shimmering path across the water\u2019s surface, with gentle ripples reflecting warm amber and turquoise hues. A small, sleek speedboat cuts through the calm sea, leaving a dynamic, foamy V-shaped wake that glistens in the sunlight, while a lone figure stands at the helm, sil"
+      },
+      "best_k_by_cproj": "win_k3",
+      "stage1b_reranked_prompt": "[Shot 1] Live-action, cinematic \u2014 Aerial wide-angle tracking shot gliding smoothly over a vast, tranquil ocean at golden hour. The sun hangs low on the horizon, casting a luminous, shimmering path across the water\u2019s surface, with gentle ripples reflecting warm amber and turquoise hues. A small, sleek speedboat cuts through the calm sea, leaving a dynamic, foamy V-shaped wake that glistens in the sunlight, while a lone figure stands at the helm, sil",
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.10351,
+        "raw_vae_Nall": 0.09986,
+        "b30_N20": 0.08981,
+        "b30_Nall": 0.09853,
+        "win_k0": 0.09778,
+        "win_k1": 0.10297,
+        "win_k2": 0.10003,
+        "win_k3": 0.1135,
+        "stage1b_cproj_reranked": 0.1135
+      },
+      "fm_mse": {
+        "blank_uncond": 0.176339,
+        "oracle_vit_pixels": 0.178428,
+        "raw_vae_Nall": 0.17959,
+        "b30_N20": 0.180826,
+        "b30_Nall": 0.179009,
+        "win_k0": 0.178327,
+        "win_k1": 0.176555,
+        "win_k2": 0.177483,
+        "win_k3": 0.174819,
+        "stage1b_cproj_reranked": 0.174819
+      }
+    },
+    {
+      "id": "vftest_p109726",
+      "split": "heldout_diverse20",
+      "domain": "realworld_camera",
+      "true_prompt": "",
+      "generated": {
+        "oracle_vit_pixels": "[Shot 1] Live-action, cinematic. First-person view through a tank\u2019s main gun sight, with a detailed reticle overlay and HUD elements including speed, RPM, gear, and a mini-map. The setting is a dense, misty forest at dawn or dusk, with low ambient light filtering through the trees, casting soft shadows on the damp ground covered in grass and moss. The camera remains steady, focused on a distant, blurred red target marker ahead, suggesting an enemy vehicle or position,",
+        "raw_vae_Nall": "[Shot 1] Live-action, cinematic. A wide, static shot captures a dense, misty forest at twilight, with tall, slender trees stretching into a dim, overcast sky. The lighting is soft and diffused, casting long, faint shadows through the canopy, creating an eerie, still atmosphere. No visible subjects are present; the scene is dominated by the quiet, rhythmic sway of tree branches in a gentle breeze, with subtle motion in the underbrush suggesting unseen movement beneath the shadow",
+        "b30_N20": "[Shot 1]   2D anime, cel-shaded style. A wide, static shot frames a dimly lit, industrial warehouse interior with towering metal scaffolding and rusted beams stretching into the hazy distance. The setting is bathed in a moody, diffused twilight glow, with faint orange and green light filtering through broken skylights, casting long shadows across the floor. No characters are present; the focus is on the decaying, atmospheric environment, where dust motes drift",
+        "b30_Nall": "[Shot 1] Live-action, cinematic. A wide, static shot framed through a dark, rain-streaked vehicle windshield, with subtle camera shake mimicking handheld tension. The setting is a dense, misty forest at twilight, with towering trees and thick underbrush glowing faintly under dim, diffused light. In the foreground, tall grass sways gently in the wind, while a faint red laser sight cuts diagonally across the frame, suggesting a hidden observer or threat. The scene is",
+        "win_k0": "[Shot 1] Live-action, cinematic. A wide, static shot framed through a dark, rain-streaked vehicle windshield, with a faint red crosshair overlay and digital HUD elements (including a mini-map and status bars) visible in the corners. The setting is a dense, misty jungle at twilight, with towering trees and thick undergrowth illuminated by dim, diffused ambient light. In the foreground, tall grass sways gently in the wind, while the background fades into shadowy foliage",
+        "win_k1": "[Shot 1] Live-action, cinematic. A wide, slightly low-angle shot captures a dense, misty jungle environment with towering trees and thick undergrowth, bathed in dim, diffused light suggesting early dawn or overcast conditions. The camera remains mostly static with a subtle handheld tremor, enhancing the tense atmosphere. In the foreground, tall grass sways gently, while faint red laser beams crisscross the air, indicating a surveillance or targeting system. A small, camouflaged figure",
+        "win_k2": "[Shot 1] Live-action, cinematic. A wide, static shot framed through a dark, rain-streaked vehicle windshield, with faint crosshair overlays and digital HUD elements (including a mini-map and status bars) visible in the corners. The setting is a dense, misty forest at twilight, with tall grass swaying gently in the foreground and shadowy trees looming in the background under dim, overcast lighting. A faint red laser or targeting line pulses across the center of the frame,",
+        "win_k3": "[Shot 1]   Cinematic live-action, wide-angle shot with a handheld, slightly shaky camera simulating a first-person perspective through a damaged, rain-streaked visor. The setting is a dense, misty jungle at dusk, with towering trees and thick undergrowth bathed in dim, greenish ambient light. A red targeting reticle and digital HUD overlays (including a mini-map, health bar, and ammo count) dominate the foreground, indicating a soldier's viewpoint during combat"
+      },
+      "best_k_by_cproj": "win_k0",
+      "stage1b_reranked_prompt": "[Shot 1] Live-action, cinematic. A wide, static shot framed through a dark, rain-streaked vehicle windshield, with a faint red crosshair overlay and digital HUD elements (including a mini-map and status bars) visible in the corners. The setting is a dense, misty jungle at twilight, with towering trees and thick undergrowth illuminated by dim, diffused ambient light. In the foreground, tall grass sways gently in the wind, while the background fades into shadowy foliage",
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.09202,
+        "raw_vae_Nall": 0.11768,
+        "b30_N20": 0.10004,
+        "b30_Nall": 0.10125,
+        "win_k0": 0.10133,
+        "win_k1": 0.09048,
+        "win_k2": 0.08726,
+        "win_k3": 0.08843,
+        "stage1b_cproj_reranked": 0.10133
+      },
+      "fm_mse": {
+        "blank_uncond": 0.145188,
+        "oracle_vit_pixels": 0.14655,
+        "raw_vae_Nall": 0.144591,
+        "b30_N20": 0.148474,
+        "b30_Nall": 0.145875,
+        "win_k0": 0.145414,
+        "win_k1": 0.147124,
+        "win_k2": 0.147174,
+        "win_k3": 0.146864,
+        "stage1b_cproj_reranked": 0.145414
+      }
+    },
+    {
+      "id": "vftest_p001041",
+      "split": "heldout_diverse20",
+      "domain": "realworld_camera",
+      "true_prompt": "",
+      "generated": {
+        "oracle_vit_pixels": "[Shot 1] Live-action, cinematic. Medium close-up with slight handheld shake and slow panning motion, capturing a dimly lit, warm-toned restaurant interior at night. Three women sit at a wooden table; the woman on the right wears a vibrant pink top and smiles faintly toward the camera, while the woman in the center, in a dark jacket, gestures mid-conversation, and the woman on the left, in a green top, laughs softly. The background features yellow walls adorned",
+        "raw_vae_Nall": "[Shot 1] Live-action, cinematic. A wide, static shot captures a vast, desolate desert landscape under a hazy, golden-orange sky at sunset. The terrain is cracked and barren, with jagged rock formations stretching into the distance. A lone figure in tattered, dark clothing stands motionless in the foreground, head bowed, as a faint, rhythmic wind stirs the dust around them.",
+        "b30_N20": "[Shot 1]   Cinematic live-action, wide-angle static shot with subtle depth-of-field focus. The setting is a vast, decaying industrial complex at sunset, with towering rusted metal structures and broken beams silhouetted against a fiery orange and deep crimson sky. Warm, golden backlighting filters through the haze, casting long shadows and creating a dramatic, apocalyptic atmosphere. No visible subjects \u2014 the scene emphasizes the stillness and desolation of the environment, with faint dust mot",
+        "b30_Nall": "[Shot 1] Live-action, cinematic. A close-up, slightly shaky handheld shot captures a dimly lit indoor setting, likely a bar or lounge, with warm amber and red lighting suggesting evening or nighttime. The foreground features a blurred figure in dark clothing, possibly a man, partially turned away, while the background shows indistinct shapes of furniture and patrons, creating a sense of depth and motion. The camera drifts subtly, following the figure\u2019s slight head turn and shoulder movement, conveying a",
+        "win_k0": "[Shot 1] Live-action, cinematic. A close-up, handheld camera shot with rapid, shaky movement, capturing a dimly lit, cluttered indoor space\u2014possibly a basement or storage room\u2014bathed in warm, orange-yellow ambient light suggesting late evening or artificial illumination. The foreground is dominated by a blurred, out-of-focus figure wearing a dark jacket, partially obscured by motion blur and depth-of-field distortion, moving erratically as if searching or recoiling. In the background, indist",
+        "win_k1": "[Shot 1] Live-action, cinematic. A close-up, handheld camera shot with rapid, shaky movement, capturing a blurred, chaotic indoor scene. Warm, dim lighting suggests late evening or nighttime in a crowded, possibly social setting like a bar or party. Indistinct figures in casual attire move erratically in the foreground and background, their faces and features obscured by motion blur and low resolution, conveying a sense of frantic energy or disorientation.",
+        "win_k2": "[Shot 1] Live-action, cinematic. A close-up, slightly shaky handheld shot captures a dimly lit interior, likely a cozy living room or lounge at night, with warm amber and red lighting casting soft glows on wooden furniture and patterned upholstery. A person with short, dark hair, wearing a dark jacket over a red shirt, is seen in profile, their face partially obscured by motion blur as they turn their head quickly to the right, suggesting sudden alertness or reaction to an off",
+        "win_k3": "[Shot 1] Live-action, cinematic. A dynamic, handheld close-up tracking shot follows a figure moving rapidly through a dimly lit, cluttered urban alleyway at night. Warm, flickering orange and red artificial lighting casts deep shadows, creating a gritty, high-contrast atmosphere. The subject, wearing a dark hooded jacket and obscured face, sprints forward with urgency, dodging stacked crates and debris, their breath visible in the cool air. The camera shakes intensely, emphasizing the chaotic"
+      },
+      "best_k_by_cproj": "win_k3",
+      "stage1b_reranked_prompt": "[Shot 1] Live-action, cinematic. A dynamic, handheld close-up tracking shot follows a figure moving rapidly through a dimly lit, cluttered urban alleyway at night. Warm, flickering orange and red artificial lighting casts deep shadows, creating a gritty, high-contrast atmosphere. The subject, wearing a dark hooded jacket and obscured face, sprints forward with urgency, dodging stacked crates and debris, their breath visible in the cool air. The camera shakes intensely, emphasizing the chaotic",
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.11929,
+        "raw_vae_Nall": 0.1665,
+        "b30_N20": 0.17102,
+        "b30_Nall": 0.12102,
+        "win_k0": 0.11068,
+        "win_k1": 0.10037,
+        "win_k2": 0.10645,
+        "win_k3": 0.15559,
+        "stage1b_cproj_reranked": 0.15559
+      },
+      "fm_mse": {
+        "blank_uncond": 0.157485,
+        "oracle_vit_pixels": 0.167782,
+        "raw_vae_Nall": 0.159157,
+        "b30_N20": 0.160654,
+        "b30_Nall": 0.163152,
+        "win_k0": 0.162801,
+        "win_k1": 0.164444,
+        "win_k2": 0.162,
+        "win_k3": 0.161301,
+        "stage1b_cproj_reranked": 0.161301
+      }
+    },
+    {
+      "id": "vftest_p003309",
+      "split": "heldout_diverse20",
+      "domain": "realworld_camera",
+      "true_prompt": "",
+      "generated": {
+        "oracle_vit_pixels": "[Shot 1] Live-action, cinematic. Wide-angle static shot with slight handheld shake, capturing a yellow Komatsu excavator mid-demolition in a residential area. The setting is a partially demolished brick housing estate under an overcast sky, with green-tiled roofs and exposed chimneys. The excavator\u2019s hydraulic shears grip and crush a brick wall, sending debris scattering as its tracks remain anchored in muddy ground. Diffuse, natural daylight casts soft shadows, emphasizing the gritty realism of the",
+        "raw_vae_Nall": "[Shot 1]   2D anime, cel-shaded style. Wide-angle static shot capturing a vast, repeating pattern of dark, angular, mechanical structures rising from a desolate, rocky terrain under a hazy, pale sky. The scene is bathed in soft, diffused light suggesting early morning or late afternoon, with subtle gradients of orange and lavender near the horizon. The structures, resembling towering, interconnected towers or monoliths, remain motionless, creating a sense of eerie stillness",
+        "b30_N20": "[Shot 1]   2D anime, cel-shaded style. Wide-angle static shot with subtle depth-of-field blur, capturing a desolate, post-apocalyptic urban alleyway lined with weathered, rusted shipping containers under a hazy, overcast sky. Soft, diffused morning light filters through the clouds, casting a cold, muted glow over the scene. A lone, armored humanoid figure in tattered, dark-gray combat gear crouches low behind a stack of containers, moving",
+        "b30_Nall": "[Shot 1] Live-action, cinematic. Wide-angle static shot capturing a desolate, post-apocalyptic urban landscape under a hazy, overcast sky during late afternoon. A massive, rusted mechanical walker with exposed hydraulics and tattered armor dominates the foreground, its articulated legs slowly trudging forward over cracked pavement. In the background, dilapidated brick buildings with broken windows and collapsed roofs stand as silent ruins, while the walker\u2019s heavy, deliberate motion kicks up dust, emphasizing the",
+        "win_k0": "[Shot 1] Live-action, cinematic. A wide-angle, slightly low-angle static shot captures a massive, rusted mechanical walker with articulated legs and a towering yellow crane-like arm, standing amidst a desolate, post-apocalyptic urban landscape. The setting features crumbling brick buildings with broken windows and collapsed rooftops under a hazy, overcast sky, suggesting late afternoon or early evening with diffused, muted lighting. The walker, constructed from weathered metal and exposed gears, slowly lifts its right",
+        "win_k1": "[Shot 1] Live-action, cinematic. A wide-angle, slightly low-angle static shot captures a massive, rusted mechanical walker with articulated limbs and exposed hydraulics, standing amidst a dilapidated urban ruin. The setting is a post-apocalyptic cityscape with crumbling brick buildings, broken rooftops, and scattered debris under a hazy, overcast sky\u2014suggesting late afternoon or early evening. The walker, constructed of weathered metal and reinforced plating, slowly lifts its right leg",
+        "win_k2": "[Shot 1] Live-action, cinematic. A wide-angle, slightly low-angle shot captures a massive, rusted mechanical walker with articulated legs and a towering, skeletal yellow framework, slowly trudging through a desolate, post-apocalyptic urban landscape. The setting features crumbling brick buildings with broken windows and collapsed rooftops, under a hazy, overcast sky suggesting late afternoon or early evening. The walker, covered in grime and weathered metal, moves with heavy, deliberate steps, its joints",
+        "win_k3": "[Shot 1] Live-action, cinematic \u2014 A wide-angle, slightly low-angle static shot captures a towering, mechanical walker-like construct with exposed yellow and black hydraulic joints, standing amidst a war-torn urban landscape of crumbling brick buildings with slanted, moss-covered roofs. The scene is bathed in soft, diffused daylight under an overcast sky, suggesting late morning or early afternoon. The walker, resembling a hybrid of industrial crane and bipedal mech, slowly pivots its upper torso while"
+      },
+      "best_k_by_cproj": "win_k2",
+      "stage1b_reranked_prompt": "[Shot 1] Live-action, cinematic. A wide-angle, slightly low-angle shot captures a massive, rusted mechanical walker with articulated legs and a towering, skeletal yellow framework, slowly trudging through a desolate, post-apocalyptic urban landscape. The setting features crumbling brick buildings with broken windows and collapsed rooftops, under a hazy, overcast sky suggesting late afternoon or early evening. The walker, covered in grime and weathered metal, moves with heavy, deliberate steps, its joints",
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.12572,
+        "raw_vae_Nall": 0.18923,
+        "b30_N20": 0.18988,
+        "b30_Nall": 0.17578,
+        "win_k0": 0.14595,
+        "win_k1": 0.18212,
+        "win_k2": 0.1826,
+        "win_k3": 0.13463,
+        "stage1b_cproj_reranked": 0.1826
+      },
+      "fm_mse": {
+        "blank_uncond": 0.148455,
+        "oracle_vit_pixels": 0.16321,
+        "raw_vae_Nall": 0.145915,
+        "b30_N20": 0.144678,
+        "b30_Nall": 0.147439,
+        "win_k0": 0.152462,
+        "win_k1": 0.146102,
+        "win_k2": 0.146661,
+        "win_k3": 0.151989,
+        "stage1b_cproj_reranked": 0.146661
+      }
+    },
+    {
+      "id": "vftest_p002614",
+      "split": "heldout_diverse20",
+      "domain": "realworld_camera",
+      "true_prompt": "",
+      "generated": {
+        "oracle_vit_pixels": "[Shot 1] Live-action, cinematic. A wide-angle, slightly low-angle static shot captures a festive outdoor gathering on a wet, overcast day in a quaint stone-walled village square. Under a green-and-white pop-up tent, a group of people wearing Santa hats and winter coats are gathered, some holding instruments like brass horns, suggesting a holiday band or carolers performing. In the foreground, a person in a beige coat and hat walks briskly across the cobblestone pavement,",
+        "raw_vae_Nall": "[Shot 1] Live-action, cinematic. Wide-angle static shot capturing a vast, sun-drenched desert landscape under a hazy, golden sky at late afternoon. The terrain is cracked and arid, with scattered, weathered rock formations and sparse, dry shrubbery. In the foreground, a lone figure in tattered, dusty brown clothing and a wide-brimmed hat stands motionless, gazing toward the horizon, their silhouette slightly blurred by heat waves rising from the ground.",
+        "b30_N20": "[Shot 1] 2D anime, cinematic wide-angle shot with slow, steady camera tracking left, following a line of identical figures marching in unison down a cracked, rain-slicked urban street. The setting is a desolate, post-apocalyptic cityscape with dilapidated buildings and overgrown greenery creeping through the ruins, under a hazy, golden-hour sky. Each figure wears a long, dark coat with a white, high-collared underlayer and a red s",
+        "b30_Nall": "[Shot 1] Live-action, cinematic. Medium-wide static shot capturing a group of people gathered under a green-and-white canopy in an urban plaza, with a stone building and trees in the background. The scene is lit by soft, diffused daylight, suggesting late afternoon. Individuals wear casual streetwear\u2014hoodies, jackets, jeans\u2014with one person in the foreground wearing a light jacket and carrying a backpack, walking slowly toward the canopy. The group appears engaged in a quiet, organized activity, possibly",
+        "win_k0": "[Shot 1] Live-action, cinematic. Medium-wide static shot capturing a group of people gathered under a green-and-white canopy in an urban courtyard, flanked by stone walls and paved ground. The scene is set during overcast daylight, with diffused natural lighting creating soft shadows. Subjects are dressed in casual, layered clothing\u2014jackets, hoodies, and jeans\u2014some wearing red or dark-colored tops; one central figure in a light gray jacket walks slowly forward, carrying a bag, while",
+        "win_k1": "[Shot 1] Live-action, cinematic. Medium-wide static shot capturing a group of people gathered under a green and white canopy in an outdoor urban plaza, with a stone building and trees in the background. The scene is lit by soft, diffused daylight, suggesting late morning or early afternoon. The subjects, mostly men, wear casual clothing\u2014jackets, hoodies, and jeans\u2014with some carrying bags or instruments; they stand in a loose semi-circle, facing inward as if engaged in a discussion",
+        "win_k2": "[Shot 1] Live-action, cinematic. A wide-angle static shot captures a group of people gathered in an outdoor urban plaza, standing beneath a green and white canopy tent. The setting features a stone wall backdrop, paved ground, and a white car parked to the left. Natural daylight with overcast lighting suggests late afternoon. The individuals, dressed in casual attire including jackets, hoodies, and jeans, are mostly facing the tent, some holding cameras or phones, appearing to observe or document an event",
+        "win_k3": "[Shot 1] Live-action, cinematic. A medium-wide, slightly low-angle static shot captures a group of people gathered outdoors under a green and white canopy tent, set against a stone building backdrop with visible windows and greenery. The scene is lit with soft, diffused daylight, suggesting an overcast afternoon. The subjects, dressed in casual streetwear\u2014jackets, hoodies, and jeans\u2014stand in loose formation, some facing the tent while others look toward the camera; one person in"
+      },
+      "best_k_by_cproj": "win_k1",
+      "stage1b_reranked_prompt": "[Shot 1] Live-action, cinematic. Medium-wide static shot capturing a group of people gathered under a green and white canopy in an outdoor urban plaza, with a stone building and trees in the background. The scene is lit by soft, diffused daylight, suggesting late morning or early afternoon. The subjects, mostly men, wear casual clothing\u2014jackets, hoodies, and jeans\u2014with some carrying bags or instruments; they stand in a loose semi-circle, facing inward as if engaged in a discussion",
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.09954,
+        "raw_vae_Nall": 0.09084,
+        "b30_N20": 0.08695,
+        "b30_Nall": 0.06726,
+        "win_k0": 0.06429,
+        "win_k1": 0.06707,
+        "win_k2": 0.0628,
+        "win_k3": 0.06553,
+        "stage1b_cproj_reranked": 0.06707
+      },
+      "fm_mse": {
+        "blank_uncond": 0.168433,
+        "oracle_vit_pixels": 0.171983,
+        "raw_vae_Nall": 0.173109,
+        "b30_N20": 0.173988,
+        "b30_Nall": 0.172799,
+        "win_k0": 0.171707,
+        "win_k1": 0.172883,
+        "win_k2": 0.172825,
+        "win_k3": 0.171767,
+        "stage1b_cproj_reranked": 0.172883
+      }
+    }
+  ],
+  "showcase": [
+    {
+      "id": "p5b_windowcrash",
+      "split": "heldout_pilot5",
+      "domain": "h3_pilot_live_action",
+      "best_k": "win_k1",
+      "prompts": {
+        "true_orig": "[Shot 1] Live-action, cinematic, a wide shot frames a rain-wet rooftop at night from chest height: a rusted steel service wall stands at the left edge of the frame, the open roof deck runs right to a low parapet, and beyond it, across a narrow street gap, rises the glass face of a taller office tower with rows of windows lit warm yellow, the rain-blurred city behind under a cold blue haze. A lean female parkour athlete, black hair in a short tail, in a fitted black tactical jacket over a grey shirt, dark cargo trousers and black boots, sprints in from the right across the deck toward the wall in three hard strides, water kicking up from her boots. She plants her right boot flat against the steel and drives into it: the panel buckles inward with a spreading web of cracks, rust flakes and rainwater burst outward, and she explodes off the wall in a low, flat, superhuman leap screen-right, arms swept back, torso upright and square to the camera the whole way, clearing the parapet and crossing the street gap a metre above the drop. As she launches, the camera trucks right with large amplitude at fast speed to stay level with her, keeping her centred, so the parapet, the streetlamps below and the near rooftops streak leftward past the frame while the tower's lit windows swell toward her. She hits the third-floor window feet first: the pane bursts inward in a sheet of glittering fragments, she tumbles through in a tight ball across a grey carpeted office floor, scattering paper from a desk, and slides to a stop against the far desk in a low crouch, in full view, as the camera arrives at the broken window and holds there for the last of the shot. Every frame is crisp and sharp as if shot at a very high shutter speed, every limb, fragment and droplet held in clean detail through the whole burst, deep depth of field front to back.\n\noverall_soundscape: Steady rain on concrete and a low city hum; three fast wet footfalls; a hard, loud metallic bang as the steel panel buckles and grit ticking onto the deck; a sharp exhaled grunt at the push-off and a rush of wind past the camera during the flight; a loud, bright crash of a large pane shattering, fragments raining onto carpet, papers fluttering, a heavy tumbling thud and a skid ending against wood; her hard breathing after.\n\nnon_diegetic_music: N/A",
+        "oracle_vit": "[Shot 1] Live-action, cinematic. A dynamic low-angle tracking shot follows a figure in dark tactical gear leaping across a rain-slicked alley between towering buildings at night. The setting is an urban environment with wet pavement reflecting neon and streetlights, one side featuring a rusted metal wall, the other a modern glass facade with illuminated windows. The subject, mid-air with arms outstretched, executes a precise parkour-style jump, their silhouette blurred by motion against the glowing city backdrop",
+        "pilot_20vid": "[Shot 1] 2D anime, cinematic framing with slow dolly-in camera movement. A lone figure in dark, flowing traditional attire with white accents stands poised on a weathered wooden bridge at dusk, silhouetted against glowing lanterns lining the structure. The setting is a serene, misty Japanese-style corridor with aged pillars and paper lanterns casting warm, diffused light. The character slowly turns, revealing a calm, focused expression, as subtle ripples spread across the wet pl",
+        "stage1b_420vid_reranked": "[Shot 1] Live-action, cinematic. A low-angle tracking shot follows a figure in dark tactical gear sprinting along a rain-slicked rooftop corridor at night, flanked by towering glass-and-steel buildings glowing with warm interior lights. The camera glides smoothly behind the subject, emphasizing speed and urgency as rain streaks diagonally across the frame under a deep blue, storm-lit sky. The figure\u2019s movements are agile and precise, leaping over obstacles and gripping railings, their"
+      },
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.14028,
+        "raw_vae_Nall": 0.13773,
+        "b30_N20": 0.12309,
+        "b30_Nall": 0.14187,
+        "win_k0": 0.14796,
+        "win_k1": 0.15371,
+        "win_k2": 0.12983,
+        "win_k3": 0.13805,
+        "true_orig_prompt": 0.1884,
+        "stage1b_cproj_reranked": 0.15371
+      },
+      "strip": "strip__p5b_windowcrash.jpg",
+      "mp4s": {
+        "orig": "p5b_windowcrash__01_orig.mp4",
+        "pilot_20vid": "p5b_windowcrash__02_pilot_20vid.mp4",
+        "stage1b_420vid_reranked": "p5b_windowcrash__03_stage1b_420vid_reranked.mp4"
+      }
+    },
+    {
+      "id": "anime_rooftop",
+      "split": "heldout_pilot5",
+      "domain": "h3_pilot_anime",
+      "best_k": "win_k2",
+      "prompts": {
+        "true_orig": "[Shot 1] 2D anime, cel-shaded, dynamic action, two girls duel with swords on a tiled rooftop at sunset. One has twin silver pigtails, cat-ear headphones and an oversized yellow hoodie, swinging a slim katana; the other has a long red braid, a black gothic dress with lace and ribbons, and fights with a rapier. They trade lightning-fast strikes, blades clashing in bursts of sparks, the hoodie girl spins and leaps over a slash, the braid whips through the air, cherry blossom petals swirl around them and loose tiles skitter away.\n\noverall_soundscape: Ringing steel clashes, fast footsteps, cloth snapping, wind, sparks crackling.\n\nnon_diegetic_music: N/A",
+        "oracle_vit": "[Shot 1] 2D anime, cinematic wide shot with dynamic camera panning to follow action. Set on a traditional tiled rooftop at golden hour, with cherry blossoms blooming in the background and a city skyline silhouetted against a warm sunset sky. Two female characters duel fiercely: one with long silver hair in a yellow hooded dress and yellow boots, wielding a katana; the other with long red braided hair in a black and white gothic dress with thigh-high stockings",
+        "pilot_20vid": "[Shot 1] 2D anime, cinematic wide shot with slow, steady camera pan across a traditional Japanese rooftop at golden hour. The setting is a serene, snow-dusted village with cherry blossom trees glowing in the warm sunset light. Two identical female characters in flowing white and dark blue kimonos with red accents stand back-to-back, their long black hair and sleeves billowing in a gentle breeze. They perform a synchronized, graceful martial arts stance, arms raised and legs poised, as if",
+        "stage1b_420vid_reranked": "[Shot 1] 2D anime, cinematic wide-angle shot with slow, sweeping camera pan across a traditional tiled rooftop. The setting is a serene, cherry-blossom-filled Japanese-style town at golden hour, with soft sunlight casting long shadows and glowing particles drifting in the air. Two female warriors face off: one with long silver hair in a flowing yellow and white outfit, the other with fiery red hair in a black and white kimono-like attire, both wielding dual katanas. They"
+      },
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.22585,
+        "raw_vae_Nall": 0.12944,
+        "b30_N20": 0.18276,
+        "b30_Nall": 0.19161,
+        "win_k0": 0.19577,
+        "win_k1": 0.19712,
+        "win_k2": 0.20322,
+        "win_k3": 0.1778,
+        "true_orig_prompt": 0.25261,
+        "stage1b_cproj_reranked": 0.20322
+      },
+      "strip": "strip__anime_rooftop.jpg",
+      "mp4s": {
+        "orig": "anime_rooftop__01_orig.mp4",
+        "pilot_20vid": "anime_rooftop__02_pilot_20vid.mp4",
+        "stage1b_420vid_reranked": "anime_rooftop__03_stage1b_420vid_reranked.mp4"
+      }
+    },
+    {
+      "id": "p5b_wolflunge",
+      "split": "heldout_pilot5",
+      "domain": "h3_pilot_anime",
+      "best_k": "win_k2",
+      "prompts": {
+        "true_orig": "[Shot 1] 2D anime, cel-shaded, cinematic, a low wide shot at ground level frames a snowy forest clearing at blue-hour dusk, dark pines behind, a fallen log across the middle of the frame, snow glowing pale blue. A huge grey wolf with amber eyes bursts from the pines at the far right and crosses the clearing at a superhuman sprint, snow exploding from its paws, and launches into a flat, straight, screen-left lunge over the log, body level and pointed forward the whole way, and slams down into a deep drift on the near side of the log with a huge burst of powder that fills the lower frame, sliding on its chest to a stop just inside the left edge of the frame, in full view, head up and snarling, snow sliding off its back. The camera holds a Static Shot at ground level for the whole clip; the pines, the log and the clearing stay fixed while only the wolf and the snow move. Every frame is crisp and sharp as if shot at a very high shutter speed, every limb, fragment and droplet held in clean detail through the whole burst, deep depth of field front to back.\n\noverall_soundscape: Deep winter silence with a faint wind in the pines; fast paws punching through crust; a low snarl building; a whoosh at the launch; a heavy, loud landing thump and a roar of powder; a long sliding hiss to a stop; a snarl and hard breathing; snow sifting down.\n\nnon_diegetic_music: N/A",
+        "oracle_vit": "[Shot 1] 2D anime, wide static shot with subtle snowfall animation. A deep winter forest at night, illuminated by a cool blue moonlight casting long shadows through snow-laden pine trees. Two wolves, one dark gray with piercing yellow eyes and the other lighter gray with a white muzzle, emerge from the snowy underbrush, moving low and stealthy through deep powder. They advance with focused intensity, snarling slightly as they break through the snow, their breath visible in the",
+        "pilot_20vid": "[Shot 1] 2D anime, cinematic wide shot with slow tracking camera movement from right to left. A snowy, desolate urban alleyway at dusk, lined with tall, dark, weathered wooden pillars and snow-covered ground, under a dim, overcast sky. A lone figure in a long, dark gray coat with a high collar and hood, partially obscured by falling snow, walks briskly from right to left, their silhouette blurred by motion and wind. Snowflakes swirl around",
+        "stage1b_420vid_reranked": "[Shot 1] 2D anime, wide-angle static shot with subtle horizontal pan. A snow-covered forest at twilight, tall dark trees silhouetted against a dusky blue sky, snowdrifts blanketing the ground. A large, gray-furred wolf with sharp eyes and a sleek, muscular build emerges from the right, bounding across the snow with powerful strides, kicking up plumes of powder with each leap. The scene is lit by soft ambient moonlight, casting long shadows"
+      },
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.14878,
+        "raw_vae_Nall": 0.07788,
+        "b30_N20": 0.09511,
+        "b30_Nall": 0.13866,
+        "win_k0": 0.14309,
+        "win_k1": 0.13825,
+        "win_k2": 0.1494,
+        "win_k3": 0.14219,
+        "true_orig_prompt": 0.14617,
+        "stage1b_cproj_reranked": 0.1494
+      },
+      "strip": "strip__p5b_wolflunge.jpg",
+      "mp4s": {
+        "orig": "p5b_wolflunge__01_orig.mp4",
+        "pilot_20vid": "p5b_wolflunge__02_pilot_20vid.mp4",
+        "stage1b_420vid_reranked": "p5b_wolflunge__03_stage1b_420vid_reranked.mp4"
+      }
+    },
+    {
+      "id": "rapidata_0087",
+      "split": "heldout_diverse20",
+      "domain": "gen_hd_24fps",
+      "best_k": "win_k3",
+      "prompts": {
+        "true_orig": "",
+        "oracle_vit": "[Shot 1] Live-action, cinematic. Wide-angle static shot capturing a dramatic thunderstorm over a dense, dark green coniferous forest at dusk. The sky is heavy with storm clouds, illuminated intermittently by multiple jagged lightning strikes that fork downward from the clouds, casting sharp, blinding white light across the treetops. The forest remains mostly in silhouette, with the lightning briefly revealing the texture of the pine trees as the bolts crackle and fade, creating a dynamic, high-",
+        "pilot_20vid": "[Shot 1] 2D anime, cinematic framing with slow, steady camera push-in. A dense, misty forest at twilight, with tall, dark pine trees lining a narrow path, their silhouettes stark against a hazy, lavender-gray sky. Two faint, vertical beams of ethereal white light pierce the fog from above, casting soft glows on the moss-covered ground. No visible characters\u2014only the quiet, mysterious stillness of the woods, as if something unseen is",
+        "stage1b_420vid_reranked": "[Shot 1] Live-action, cinematic. A wide, static shot captures a dense coniferous forest at twilight, silhouetted against a dramatic sky filled with swirling, luminous clouds. Vertical streaks of bright, ethereal light\u2014resembling lightning or auroras\u2014pulse through the clouds, casting a soft, otherworldly glow over the treetops. The scene is still, with no visible movement except for the slow, dynamic shimmer of the light phenomena above, creating a"
+      },
+      "cproj_cos": {
+        "blank_uncond": 0.0,
+        "oracle_vit_pixels": 0.08023,
+        "raw_vae_Nall": 0.09409,
+        "b30_N20": 0.10443,
+        "b30_Nall": 0.0983,
+        "win_k0": 0.07752,
+        "win_k1": 0.0866,
+        "win_k2": 0.08732,
+        "win_k3": 0.09011,
+        "stage1b_cproj_reranked": 0.09011
+      },
+      "strip": "strip__rapidata_0087.jpg",
+      "mp4s": {
+        "orig": "rapidata_0087__01_orig.mp4",
+        "pilot_20vid": "rapidata_0087__02_pilot_20vid.mp4",
+        "stage1b_420vid_reranked": "rapidata_0087__03_stage1b_420vid_reranked.mp4"
+      }
+    }
+  ]
+}
