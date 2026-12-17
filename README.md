@@ -6,12 +6,11 @@
 [![Companion Basin Space](https://img.shields.io/badge/🤗%20Companion%20Lab-MATLOWAI%2Fturbo--shrink-purple)](https://huggingface.co/spaces/MATLOWAI/turbo-shrink)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
 
-> **Interactive Visual Showcase (synced side-by-side videos, contact strips, scaling charts, and verbatim prompts):**  
+> **Interactive Visual Showcase (side-by-side Input vs. Output videos + 2s pauseable prompt cards, synced 3-way players, contact strips, scaling charts, and verbatim untruncated prompts):**  
 > 👉 **[`https://huggingface.co/spaces/MATLOWAI/PlatoRead`](https://huggingface.co/spaces/MATLOWAI/PlatoRead)**
 
-> **⚠️ Audit Notice (`2026-12-17`) — Archived Dec 14 Stage 1B Decodes Were Prematurely Truncated at `96` Tokens:**  
-> The archived Dec 14 closed-loop Stage 1B prompts and renders in `results/stage1b_closeloop_results.json` accidentally inherited a hardcoded `max_new_tokens = 96` cap from the early Phase-2 pilot script, cutting off **every** decoded prompt (both Stage 1B and the real-pixel ViT Oracle) mid-sentence (~66–78 words) right before the action/ending clauses. That invalidates the Dec 14 closed-loop renders for full-action fidelity evaluation (the Stage 1B `N = 20 → 420` linear scaling curve in `results/stage1b_scaling_metrics.json` is unaffected).  
-> The bug is fixed in `scripts/stage1b/s1b_03_decode_rerank_and_closeloop.py` (`--max-new-tokens 1024`, EOS-terminated, refusing `< 256`, logging `MeanGen`/`MaxGen`/`Cutoffs`), with a one-command zero-retraining rerun script (`scripts/stage1b/run_stage1b_untruncated_rerun.sh`) ready to run once a GPU frees up.
+> **Untruncated v2 Verified (`2026-12-17`, BF16 `Qwen3-VL-32B`, `max_new_tokens = 1024`):**  
+> All **`128 / 128`** decodes across the `16` held-out clips terminated naturally on `<|im_end|>` EOS (**`MeanGen = 278.49`**, **`MaxGen = 418`**, **`Cutoffs = 0`**, **`Loops = 0`**). Zero pixels, zero ViT, zero LLM rewriting.
 
 ---
 
@@ -63,13 +62,15 @@ Given **only a MiniMax-H3 video latent** (`[24, T, H, W]`) — with **no pixel d
 
 *Self-identity transport check passed (`max_abs_err = 0.000000`, `R² = 1.00000`); 2% simulated activation quantization noise caused only `-0.00025` `R²` drift (`+0.17570 → +0.17545`).*
 
-### 3. Stage 1B Closed-Loop Regeneration (`16` Held-Out Clips, `σ ∈ {0.55, 0.70, 0.85}`)
+### 3. Stage 1B Untruncated v2 Closed-Loop Evaluation (`16` Held-Out Clips, `σ ∈ {0.55, 0.70, 0.85, 0.93, 0.97}`, `128/128` Natural EOS)
 
 | Split (`N`) | `raw_vae` `cProjCos` | `Pilot 20-vid` `cProjCos` | **`Stage 1B 420-vid + cProjCos`** | `ViT Pixel Oracle` | `Original Prompt` |
 |---|---:|---:|---:|---:|---:|
-| **`heldout_pilot5` (`N = 5`, native H3)** | `+0.11405` | `+0.12259` | **`+0.14976`** *(5/5 vs N=20, 4/5 vs VAE)* | `+0.15228` | `+0.17261` |
-| `ood_gopro3` (`N = 3`, GoPro OOD) | `+0.11452` | `+0.11723` | `+0.09122` *(semantically far sharper; see OOD caveat)* | `+0.09442` | `+0.09240` |
-| `heldout_diverse20` (`N = 8`, unseen web/real) | `+0.12094` | `+0.11591` | `+0.10834` *(beats pixel oracle `+0.09178`)* | `+0.09178` | — |
+| **`heldout_pilot5` (`N = 5`, native H3)** | `+0.17740` | `+0.16611` | **`+0.20305`** *(93.5% of pixel oracle; 4/5 vs N=20)* | `+0.21725` | `+0.26680` |
+| `ood_gopro3` (`N = 3`, GoPro OOD) | `+0.13730` | `+0.13417` | `+0.10277` *(94.4% of pixel oracle; see OOD caveat)* | `+0.10883` | `+0.12853` |
+| `heldout_diverse20` (`N = 8`, unseen web/real) | `+0.17574` | `+0.18358` | `+0.16781` *(beats pixel oracle `+0.13391`)* | `+0.13391` | — |
+
+*Generation Telemetry (`BF16 Qwen3-VL-32B`, `max_new_tokens = 1024`): **`Total = 128`**, **`MeanGen = 278.49`**, **`MaxGen = 418`**, **`Cutoffs = 0`**, **`RepeatLoops = 0`**, **`EOS = 100.0%`**.*
 
 > **Full visual side-by-side videos & clean 3-row contact strips** (`1. Original Input` | `2. Earlier Pilot 20-vid` | `3. Stage 1B 420-vid + cProjCos`) for `p5b_windowcrash`, `anime_rooftop`, `p5b_wolflunge`, and `rapidata_0087` are hosted live at **[`MATLOWAI/PlatoRead`](https://huggingface.co/spaces/MATLOWAI/PlatoRead)**.
 

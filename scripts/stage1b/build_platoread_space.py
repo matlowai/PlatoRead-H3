@@ -24,6 +24,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--repo-dir", type=pathlib.Path, default=pathlib.Path("/mnt/work/AI/PlatoRead-H3"))
     p.add_argument("--space-dir", type=pathlib.Path, default=pathlib.Path("/mnt/weights/ai/platoread_hf_space"))
     p.add_argument("--rerun-dir", type=pathlib.Path, default=None, help="If provided, load untruncated v2 JSON, MP4s, and 3-row strips from here")
+    p.add_argument("--sbs-dir", type=pathlib.Path, default=None, help="Optional dir with sbs__*.mp4 side-by-side + 2s prompt-card videos")
     p.add_argument("--publish", action="store_true", help="Upload built Space folder to MATLOWAI/PlatoRead on Hugging Face")
     p.add_argument("--commit-message", type=str, default=None)
     return p.parse_args()
@@ -95,6 +96,13 @@ def main() -> None:
                 shutil.copy2(src, media_dir / fname)
     else:
         s1b = json.loads((repo / "results/stage1b_closeloop_results.json").read_text())
+
+    sbs_dir = args.sbs_dir or ((args.rerun_dir / "sbs_reels") if args.rerun_dir is not None else None)
+    sbs_files: list[str] = []
+    if sbs_dir is not None and sbs_dir.exists():
+        for p_mp4 in sorted(sbs_dir.glob("sbs__*.mp4")):
+            shutil.copy2(p_mp4, media_dir / p_mp4.name)
+            sbs_files.append(p_mp4.name)
 
     sc = json.loads((repo / "results/stage1b_scaling_metrics.json").read_text())
     pilot8 = json.loads((repo / "results/pilot_patch_generated_prompts.json").read_text())
@@ -303,6 +311,30 @@ Interactive research gallery for **[`matlowai/PlatoRead-H3`](https://github.com/
             </div>
           </details>""")
 
+    sbs_reel_block = ""
+    if "sbs__ALL_4_CLIPS_REEL.mp4" in sbs_files:
+        sbs_btns = [
+            '<button class="flt-btn active sbs-pick" data-src="media/sbs__ALL_4_CLIPS_REEL.mp4" type="button">🎬 All 4 Clips Reel (20s)</button>'
+        ]
+        for sh in s1b["showcase"]:
+            cid = sh["id"]
+            fn = f"sbs__{cid}.mp4"
+            if fn in sbs_files:
+                lbl = CLIP_TITLES[cid][0]
+                sbs_btns.append(f'<button class="flt-btn sbs-pick" data-src="media/{fn}" type="button">{html.escape(lbl)} (5s)</button>')
+        sbs_reel_block = f"""
+        <article class="clip-card" style="border-color:#6366f1;background:linear-gradient(135deg,rgba(79,70,229,.12),rgba(19,28,46,.96))">
+          <div class="clip-head">
+            <div>
+              <h3>🎬 Quick Watch — Side-by-Side Input vs. PlatoRead Output <span class="mono-tag">+ 2s Pauseable Prompt Card</span></h3>
+              <p class="clip-sub">Each clip plays Input (left) vs. Zero-Pixel PlatoRead Output (right) for 3s, then holds for <strong>2 seconds on a pauseable side-by-side prompt comparison card</strong> (press <code>Space</code> to pause &amp; read).</p>
+            </div>
+          </div>
+          <div class="filter-bar" id="sbs-bar">{''.join(sbs_btns)}</div>
+          <video id="sbs-player" controls playsinline preload="metadata" src="media/sbs__ALL_4_CLIPS_REEL.mp4" style="width:100%;max-height:540px;border-radius:10px;border:1px solid #35476e;background:#000"></video>
+        </article>
+        """
+
     html_doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -413,7 +445,7 @@ Interactive research gallery for **[`matlowai/PlatoRead-H3`](https://github.com/
     <button class="tab-btn" data-tab="code">4. 📦 Code, Reproducibility &amp; Credits</button>
   </nav>
 
-  <section id="tab-showcase" class="tab-panel active">{''.join(showcase_cards_html)}</section>
+  <section id="tab-showcase" class="tab-panel active">{sbs_reel_block}{''.join(showcase_cards_html)}</section>
 
   <section id="tab-scaling" class="tab-panel">
     <div class="panel">
@@ -588,6 +620,11 @@ python scripts/stage1b/build_platoread_space.py --rerun-dir /mnt/weights/ai/plat
     const sp = b.dataset.split;
     fltBtns.forEach(x => x.classList.toggle('active', x === b));
     auditRows.forEach(r => {{ r.style.display = (sp === 'all' || r.dataset.split === sp) ? '' : 'none'; }});
+  }}));
+  const sbsPlayer = document.getElementById('sbs-player');
+  document.querySelectorAll('.sbs-pick').forEach(b => b.addEventListener('click', () => {{
+    document.querySelectorAll('.sbs-pick').forEach(x => x.classList.toggle('active', x === b));
+    if (sbsPlayer) {{ sbsPlayer.src = b.dataset.src; sbsPlayer.currentTime = 0; sbsPlayer.play().catch(()=>{{}}); }}
   }}));
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lb-img');
