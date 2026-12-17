@@ -1,31 +1,29 @@
 #!/usr/bin/env python3
-"""Stage 1B Step 3 (Legacy Stepping Stone): Multi-candidate latent-only decoding,
-calibrated cProjCos reranking, and closed-loop video regeneration on GPU 1.
+"""Stage 1B Step 3 (Untruncated v2): Multi-candidate zero-pixel decoding (EOS-terminated,
+max_new_tokens=1024), calibrated cProjCos reranking across both legacy and shift=12 high-noise
+sigmas, and closed-loop MiniMax-H3 video regeneration on a single 96 GiB GPU.
+
+WHY THIS V2 FIX EXISTS (2026-12-17):
+  The original Dec 14 Stage 1B run accidentally inherited `max_new_tokens = 96` from the quick
+  20-video Phase-2 pilot script, cutting off EVERY decoded prompt (both Stage 1B and the real-pixel
+  ViT Oracle) mid-sentence (~66-78 words) right before the action/ending clauses.
+  This script fixes that completely:
+    1. Defaults to `--max-new-tokens 1024` so Qwen3-VL-32B finishes naturally on `<|im_end|>`.
+    2. Removes `"concise ... in 2 to 4 sentences"` compression from `USER_INSTRUCTION`.
+    3. Records per-decode and aggregate `MeanGen`, `MaxGen`, and `Cutoffs` telemetry in JSON.
+    4. Reuses all already-cached 420-video mapped predictions (`stage1b_mapped_preds.safetensors`)
+       and eval latents on `--cache-dir` — ZERO retraining or feature re-extraction needed!
+    5. Scores both legacy sigmas `{0.55, 0.70, 0.85}` and shift=12 high-noise `{0.85, 0.93, 0.97}`.
+    6. Supports `--preflight-only` (CPU-only disk & key check) and `--showcase-only` (~8 min fast mode).
 
 NOTE (2026-12-15 Operator Ruling):
-  All automated LLM prompt-tweaking (`apply_one_clause_tweak_llm` / Row 4) has been REMOVED
-  as a cheat/planning hallucination. Stage 1B's linear geometry is superseded for native prompt
-  inversion by Stage 1C (`scripts/stage1c_backprop_to_te/`), which performs pure-MI backprop
-  directly through MiniMax-H3 DiT (BF16) into H3's Text Encoder (Qwen3-VL Layers 49 -> 0)
-  with zero ViT targets, zero chat prompting, and zero LLM rewriting.
-
-Pipeline (sequential VRAM loading, peak ~45 GiB on 96 GiB Blackwell GPU 1, < 8 GiB host RAM):
-  Phase A: Load stitched 64-layer Qwen3-VL-32B ONCE ->
-           - Decode multi-sentence [Shot 1] prompts across 16 test clips (5 pilot heldout +
-             3 GoPro OOD + 8 unseen realworld/HD clips) for oracle, raw_vae_Nall, b30_N20,
-             b30_Nall, and K=4 diverse candidates from the winning Stage 1B projector.
-           - Encode all decoded prompts + orig prompts + blank with H3's exact Layer-50 text
-             encoder -> release Qwen3-VL-32B VRAM cleanly.
-  Phase B: Load H3 DiT ConvRot INT8 + Video VAE + Audio VAE ONCE ->
-           - Score EVERY arm on every clip's true video latent using calibrated cProjCos
-             (and paired-noise FM MSE) across sigma in {0.55, 0.70, 0.85}.
-           - Select `stage1b_cproj_reranked` = argmax_{k=0..3} cProjCos(k).
-  Phase C: Closed-loop 20-step H3 AV regeneration (864x480 x 73f, seed=42) on 4 showcase
-           clips across 3 arms (Orig GT / Pilot 20-vid / Stage 1B 420-vid+cProjCos),
-           saving MP4s, labeled 3-row contact strips, compact JSON results, and an HTML viewer.
+  All automated LLM prompt-tweaking (`apply_one_clause_tweak_llm` / Row 4) remains REMOVED.
+  For pure-MI inversion with zero ViT training targets and zero chat prompting, see Stage 1C
+  (`scripts/stage1c_backprop_to_te/` / `scripts/stage1c/`).
 """
 from __future__ import annotations
 
+import argparse
 import gc
 import html
 import json
@@ -34,14 +32,14 @@ import time
 from pathlib import Path
 from statistics import fmean
 
-os.environ["HF_HOME"] = "/mnt/weights/ai/huggingface"
-os.environ["HF_HUB_OFFLINE"] = "1"
-os.environ["TRANSFORMERS_OFFLINE"] = "1"
-os.environ["TRITON_CACHE_DIR"] = "/tmp/triton_cache"
-os.environ["TORCHINDUCTOR_CACHE_DIR"] = "/tmp/inductor_cache"
-os.environ["OMP_NUM_THREADS"] = "8"
-os.environ["OPENBLAS_NUM_THREADS"] = "8"
-os.environ["MKL_NUM_THREADS"] = "8"
+os.environ.setdefault("HF_HOME", "/mnt/weights/ai/huggingface")
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+os.environ.setdefault("TRITON_CACHE_DIR", "/tmp/triton_cache")
+os.environ.setdefault("TORCHINDUCTOR_CACHE_DIR", "/tmp/inductor_cache")
+os.environ.setdefault("OMP_NUM_THREADS", "8")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "8")
+os.environ.setdefault("MKL_NUM_THREADS", "8")
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -72,9 +70,8 @@ from musubi_tuner.minimax_h3.text_encoder import (
 )
 from musubi_tuner.minimax_h3.video_vae import load_video_vae
 
-OUT_DIR = Path("/mnt/weights/ai/platos_key_h3_stage1b")
-GALLERY_DIR = OUT_DIR / "gallery"
-REPO_RESULTS = Path("/mnt/work/AI/h3-platos-key/results/stage1b_2026-12-14")
+DEFAULT_CACHE_DIR = Path("/mnt/weights/ai/platos_key_h3_stage1b")
+DEFAULT_OUT_DIR = DEFAULT_CACHE_DIR / "rerun_untruncated"
 
 H3_SNAP = Path("/mnt/weights/ai/huggingface/hub/models--MiniMaxAI--MiniMax-H3/snapshots/42ed227ee7df40d41602854ae760620d6eb651fe")
 TE_PATH = Path("/mnt/weights/ai/comfyui/models/text_encoders/minimax_h3/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors").resolve()
@@ -83,17 +80,19 @@ DIT_PATH = Path("/mnt/weights/ai/comfyui/models/diffusion_models/minimax_h3/mini
 VVAE_PATH = Path("/mnt/weights/ai/comfyui/models/vae/minimax_h3/minimax_h3_video_vae_fp16.safetensors").resolve()
 AVAE_PATH = Path("/mnt/weights/ai/comfyui/models/vae/minimax_h3/minimax_h3_audio_vae_fp32.safetensors").resolve()
 
-DEVICE = torch.device("cuda:0")
 VIDEO_TOKEN_ID = 151656
 NUM_VIDEO_TOKENS = 1215
 VIDEO_GRID_THW = torch.tensor([[3, 30, 54]], dtype=torch.long)
-JUDGE_SIGMAS = (0.55, 0.70, 0.85)
-TARGETS = ("vit_emb", "vit_ds0", "vit_ds1", "vit_ds2")
+DEFAULT_JUDGE_SIGMAS = (0.55, 0.70, 0.85, 0.93, 0.97)
+LEGACY_SIGMAS = (0.55, 0.70, 0.85)
+SHIFT12_HIGH_SIGMAS = (0.85, 0.93, 0.97)
+DEFAULT_MAX_NEW_TOKENS = 1024
 
 USER_INSTRUCTION = (
-    "Write a concise official MiniMax-H3 video generation prompt for this clip. "
-    "Start directly with '[Shot 1]' and state the visual medium (2D anime, cel-shaded or Live-action, cinematic), "
-    "camera framing and movement, setting, lighting/time of day, subjects, clothing/appearance, and exact motion/action in 2 to 4 vivid sentences."
+    "Write a complete, detailed official MiniMax-H3 video generation prompt that fully describes this entire clip from start to finish. "
+    "Start directly with '[Shot 1]' and cover the visual medium (2D anime, cel-shaded or Live-action, cinematic), "
+    "camera framing and movement, environment and setting, lighting and time of day, subjects and clothing/appearance, "
+    "and the complete sequence of motion, physical actions, and transitions across the whole clip without omitting the ending."
 )
 
 
@@ -105,6 +104,21 @@ def free_gpu() -> None:
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    p = argparse.ArgumentParser(description="Stage 1B Step 3 (Untruncated EOS-terminated decode, rerank & closed-loop H3 render)")
+    p.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR, help="Directory with precomputed stage1b_mapped_preds.safetensors & eval latents")
+    p.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="Output directory for untruncated JSON, MP4s, 3-row strips, and gallery")
+    p.add_argument("--repo-results-dir", type=Path, default=None, help="Optional repository results/ directory to mirror compact JSON")
+    p.add_argument("--device", type=str, default="cuda:0", help="PyTorch CUDA device (select physical card via CUDA_VISIBLE_DEVICES)")
+    p.add_argument("--max-new-tokens", type=int, default=DEFAULT_MAX_NEW_TOKENS, help="Max decode tokens (default 1024 so Qwen3-VL hits natural EOS; never 96)")
+    p.add_argument("--judge-sigmas", type=str, default=",".join(f"{s:.2f}" for s in DEFAULT_JUDGE_SIGMAS), help="Comma-separated sigmas for cProjCos scoring")
+    p.add_argument("--rerank-mode", choices=("all", "legacy3", "shift12_high"), default="all", help="Which sigma subset selects argmax cProjCos candidate")
+    p.add_argument("--showcase-only", action="store_true", help="Fast mode: decode, score, and render only the 4 showcase clips (~8-10 min)")
+    p.add_argument("--skip-render", action="store_true", help="Run Phase A (decode) + Phase B (cProjCos judge) only; skip 20-step video rendering")
+    p.add_argument("--preflight-only", action="store_true", help="CPU-only preflight check: verify all cached safetensors, keys, and checkpoint paths exist")
+    return p.parse_args(argv)
 
 
 def load_qwen3vl_tail(device: str = "cuda:0", dtype: torch.dtype = torch.bfloat16):
@@ -176,11 +190,14 @@ def generate_from_vision_slots(
     video_embeds: torch.Tensor,
     deepstack_embeds: list[torch.Tensor],
     *,
-    max_new_tokens: int = 96,
+    max_new_tokens: int = DEFAULT_MAX_NEW_TOKENS,
     temperature: float = 0.0,
     top_p: float = 0.90,
     seed: int = 0,
-) -> str:
+    return_meta: bool = False,
+) -> str | tuple[str, dict]:
+    if max_new_tokens < 256:
+        raise ValueError(f"max_new_tokens={max_new_tokens} is too small and risks mid-sentence truncation; use >= 256 (default {DEFAULT_MAX_NEW_TOKENS}).")
     device = input_ids.device
     head_lm = head_full.language_model
     L = input_ids.shape[1]
@@ -221,12 +238,13 @@ def generate_from_vision_slots(
     gen = torch.Generator(device=device).manual_seed(seed) if temperature > 0.0 else None
     eos_ids = {tokenizer.eos_token_id, 151645, 151643}
     nxt = _sample_next_token(lm_head(out_tail[:, -1, :])[0], temperature, top_p, gen)
-    gen_ids = []
-    if nxt not in eos_ids:
+    gen_ids: list[int] = []
+    hit_eos = nxt in eos_ids
+    if not hit_eos:
         gen_ids.append(nxt)
 
     for step in range(1, max_new_tokens):
-        if nxt in eos_ids:
+        if hit_eos:
             break
         cur_idx = L + step - 1
         cp = torch.tensor([cur_idx], device=device)
@@ -236,10 +254,36 @@ def generate_from_vision_slots(
         out_s = tail_lm(inputs_embeds=h50_s, position_ids=delta_pos, past_key_values=tc, use_cache=True, cache_position=cp).last_hidden_state
         nxt = _sample_next_token(lm_head(out_s[:, -1, :])[0], temperature, top_p, gen)
         if nxt in eos_ids:
+            hit_eos = True
             break
         gen_ids.append(nxt)
 
-    return ("[Shot 1]" + tokenizer.decode(gen_ids, skip_special_tokens=True)).replace("\n", " ").strip()
+    text = ("[Shot 1]" + tokenizer.decode(gen_ids, skip_special_tokens=True)).replace("\n", " ").strip()
+    if return_meta:
+        meta = {
+            "gen_tokens": len(gen_ids),
+            "hit_eos": bool(hit_eos),
+            "cutoff": bool(not hit_eos),
+            "max_new_tokens_cap": int(max_new_tokens),
+        }
+        return text, meta
+    return text
+
+
+def summarize_generation_telemetry(meta_list: list[dict], max_new_tokens_cap: int) -> dict:
+    if not meta_list:
+        return {"total_decodes": 0, "mean_gen_tokens": 0.0, "max_gen_tokens": 0, "cutoffs": 0, "max_new_tokens_cap": int(max_new_tokens_cap)}
+    lens = [int(m["gen_tokens"]) for m in meta_list]
+    cutoffs = sum(1 for m in meta_list if m["cutoff"])
+    return {
+        "total_decodes": len(meta_list),
+        "mean_gen_tokens": round(fmean(lens), 2),
+        "max_gen_tokens": max(lens),
+        "min_gen_tokens": min(lens),
+        "cutoffs": int(cutoffs),
+        "eos_rate": round(1.0 - (cutoffs / len(meta_list)), 4),
+        "max_new_tokens_cap": int(max_new_tokens_cap),
+    }
 
 
 def save_contact_strip(labeled_videos: list[tuple[str, np.ndarray]], out_jpg: Path, n_cols: int = 6) -> None:
@@ -259,11 +303,11 @@ def save_contact_strip(labeled_videos: list[tuple[str, np.ndarray]], out_jpg: Pa
 
 
 @torch.no_grad()
-def render_h3_t2va(model, vvae, avae, text_h: torch.Tensor, text_tags: torch.Tensor, seed: int = 42, steps: int = 20):
+def render_h3_t2va(model, vvae, avae, text_h: torch.Tensor, text_tags: torch.Tensor, device: torch.device, seed: int = 42, steps: int = 20):
     T, H, W = 22, 30, 54
     audio_frames = _expected_audio_frames(T)
-    ch_g = text_h.to(DEVICE, torch.bfloat16).unsqueeze(0)
-    ct_g = text_tags.to(DEVICE).unsqueeze(0)
+    ch_g = text_h.to(device, torch.bfloat16).unsqueeze(0)
+    ct_g = text_tags.to(device).unsqueeze(0)
     layout = build_h3_layout(task="t2va", text_length=ch_g.shape[1], target_video=(T, H, W), target_audio_frames=audio_frames)
 
     gen = create_sampling_generator(seed)
@@ -271,11 +315,11 @@ def render_h3_t2va(model, vvae, avae, text_h: torch.Tensor, text_tags: torch.Ten
         video_shape=(1, 24, T, H, W),
         audio_shape=(1, 32, 2, audio_frames),
         generator=gen,
-        device=DEVICE,
+        device=device,
         video_dtype=torch.float32,
         audio_dtype=torch.float32,
     )
-    sched = build_shifted_schedule(steps, video_shift=12.0, audio_shift=3.0, device=DEVICE)
+    sched = build_shifted_schedule(steps, video_shift=12.0, audio_shift=3.0, device=device)
     for i in range(steps):
         sig_v = sched.video[i].to(dtype=torch.float32)
         sig_a = sched.audio[i].to(dtype=torch.float32)
@@ -293,33 +337,112 @@ def render_h3_t2va(model, vvae, avae, text_h: torch.Tensor, text_tags: torch.Ten
         vid_lat = vid_lat + dv * pred.video.float()
         aud_lat = aud_lat + da * pred.audio.float()
 
-    dec_v = vvae.decode(vid_lat.to(DEVICE, torch.float16))
-    dec_a = avae.decode(aud_lat.to(DEVICE, torch.float32))
+    dec_v = vvae.decode(vid_lat.to(device, torch.float16))
+    dec_a = avae.decode(aud_lat.to(device, torch.float32))
     synced = synchronize_decoded_av(dec_v, dec_a, frame_count=73, fps=24, sample_rate=32000)
     del vid_lat, aud_lat, dec_v, dec_a
     free_gpu()
     return synced.video.numpy(), synced.audio
 
 
-@torch.no_grad()
-def main():
-    t0 = time.time()
-    GALLERY_DIR.mkdir(parents=True, exist_ok=True)
-    REPO_RESULTS.mkdir(parents=True, exist_ok=True)
-    te_mod.H3_REPO_ID = str(H3_SNAP)
-
-    manifest = json.loads((OUT_DIR / "manifest_stage1b.json").read_text())
-    scaling = json.loads((OUT_DIR / "stage1b_scaling_metrics.json").read_text())
-    winner_feat = scaling["winner_feature_by_diverse20"]
-    log(f"Stage 1B Step 3 starting | winning projector feature={winner_feat}")
-
-    # Select 16 diverse evaluation clips: all 5 pilot heldouts + all 3 GoPro OOD + 4 Rapidata HD + 4 VideoFeedback real
+def select_eval_clips(manifest: list[dict], showcase_only: bool) -> tuple[list[dict], list[str]]:
     pilot5 = [x for x in manifest if x["split"] == "heldout_pilot5"]
     ood3 = [x for x in manifest if x["split"] == "ood_gopro3"]
     div_rp = [x for x in manifest if x["split"] == "heldout_diverse20" and x["domain"] == "gen_hd_24fps"][:4]
     div_vf = [x for x in manifest if x["split"] == "heldout_diverse20" and x["domain"] == "realworld_camera"][:4]
+    showcase_ids = ["p5b_windowcrash", "anime_rooftop", "p5b_wolflunge", div_rp[0]["id"]]
     eval_clips = pilot5 + ood3 + div_rp + div_vf
-    log(f"Selected {len(eval_clips)} clips for full prompt decoding + cProjCos reranking")
+    if showcase_only:
+        eval_clips = [x for x in eval_clips if x["id"] in showcase_ids]
+    return eval_clips, showcase_ids
+
+
+def run_preflight(cache_dir: Path, showcase_only: bool) -> dict:
+    """CPU-only verification that every cached Stage 1B file, tensor key, and model weight exists."""
+    req_paths = [
+        cache_dir / "manifest_stage1b.json",
+        cache_dir / "stage1b_scaling_metrics.json",
+        cache_dir / "eval_oracle_vit.safetensors",
+        cache_dir / "stage1b_mapped_preds.safetensors",
+        cache_dir / "eval_latents.safetensors",
+        H3_SNAP,
+        TE_PATH,
+        TAIL_DIR,
+        DIT_PATH,
+        VVAE_PATH,
+        AVAE_PATH,
+    ]
+    missing = [str(p) for p in req_paths if not p.exists()]
+    if missing:
+        raise FileNotFoundError(f"Preflight failed — missing required files:\n  " + "\n  ".join(missing))
+
+    manifest = json.loads((cache_dir / "manifest_stage1b.json").read_text())
+    scaling = json.loads((cache_dir / "stage1b_scaling_metrics.json").read_text())
+    winner_feat = scaling["winner_feature_by_diverse20"]
+    win_tag = f"{winner_feat}_Nall"
+    eval_clips, showcase_ids = select_eval_clips(manifest, showcase_only=showcase_only)
+
+    with safe_open(str(cache_dir / "eval_oracle_vit.safetensors"), framework="pt") as f_or:
+        or_keys = set(f_or.keys())
+    with safe_open(str(cache_dir / "stage1b_mapped_preds.safetensors"), framework="pt") as f_mp:
+        mp_keys = set(f_mp.keys())
+    with safe_open(str(cache_dir / "eval_latents.safetensors"), framework="pt") as f_lat:
+        lat_keys = set(f_lat.keys())
+
+    missing_keys = []
+    for item in eval_clips:
+        cid = item["id"]
+        if f"{cid}__latent" not in lat_keys:
+            missing_keys.append(f"eval_latents:{cid}__latent")
+        for t in ("vit_emb", "vit_ds0", "vit_ds1", "vit_ds2"):
+            if f"{cid}__oracle__{t}" not in or_keys:
+                missing_keys.append(f"eval_oracle:{cid}__oracle__{t}")
+            for tag in ("raw_vae_Nall", "b30_N20", "dit_b30_Nall", win_tag):
+                if f"{cid}__{tag}__{t}" not in mp_keys:
+                    missing_keys.append(f"mapped_preds:{cid}__{tag}__{t}")
+    if missing_keys:
+        raise KeyError(f"Preflight failed — missing {len(missing_keys)} tensor keys (sample: {missing_keys[:8]})")
+
+    return {
+        "winner_feature": winner_feat,
+        "n_eval_clips": len(eval_clips),
+        "showcase_ids": showcase_ids,
+        "all_paths_and_keys_verified": True,
+    }
+
+
+@torch.no_grad()
+def main(argv: list[str] | None = None):
+    args = parse_args(argv)
+    if args.max_new_tokens < 256:
+        raise ValueError(f"--max-new-tokens={args.max_new_tokens} refused (must be >= 256 to prevent mid-sentence truncation)")
+
+    pf = run_preflight(args.cache_dir, showcase_only=args.showcase_only)
+    log(
+        f"Preflight OK | winner_feature={pf['winner_feature']} | eval_clips={pf['n_eval_clips']} "
+        f"| showcase={pf['showcase_ids']} | max_new_tokens={args.max_new_tokens}"
+    )
+    if args.preflight_only:
+        print(json.dumps(pf, indent=2))
+        return
+
+    t0 = time.time()
+    device = torch.device(args.device)
+    judge_sigmas = tuple(float(x.strip()) for x in args.judge_sigmas.split(",") if x.strip())
+    gallery_dir = args.out_dir / "gallery"
+    gallery_dir.mkdir(parents=True, exist_ok=True)
+    if args.repo_results_dir is not None:
+        args.repo_results_dir.mkdir(parents=True, exist_ok=True)
+    te_mod.H3_REPO_ID = str(H3_SNAP)
+
+    manifest = json.loads((args.cache_dir / "manifest_stage1b.json").read_text())
+    scaling = json.loads((args.cache_dir / "stage1b_scaling_metrics.json").read_text())
+    winner_feat = scaling["winner_feature_by_diverse20"]
+    eval_clips, showcase_ids = select_eval_clips(manifest, showcase_only=args.showcase_only)
+    log(
+        f"Stage 1B Step 3 (Untruncated v2) starting | winner={winner_feat} | clips={len(eval_clips)} "
+        f"| max_new_tokens={args.max_new_tokens} | judge_sigmas={judge_sigmas}"
+    )
 
     # ==========================================================================
     #  PHASE A: LOAD STITCHED 64-LAYER QWEN3-VL-32B ONCE -> DECODE & ENCODE
@@ -331,18 +454,18 @@ def main():
         f"<|im_start|>user\n<|vision_start|>{video_pads}<|vision_end|>\n"
         f"{USER_INSTRUCTION}<|im_end|>\n<|im_start|>assistant\n[Shot 1]"
     )
-    input_ids = tok(prompt_str, return_tensors="pt", add_special_tokens=False).input_ids.to(DEVICE)
+    input_ids = tok(prompt_str, return_tensors="pt", add_special_tokens=False).input_ids.to(device)
     assert int((input_ids == VIDEO_TOKEN_ID).sum().item()) == NUM_VIDEO_TOKENS
 
     log("Phase A: Loading stitched 64-layer Qwen3-VL-32B onto GPU ...")
-    head_full = load_h3_text_encoder(TE_PATH, device=str(DEVICE), dtype=torch.bfloat16)
+    head_full = load_h3_text_encoder(TE_PATH, device=str(device), dtype=torch.bfloat16)
     head_full.language_model.config.use_cache = True
-    tail_lm, lm_head = load_qwen3vl_tail(device=str(DEVICE), dtype=torch.bfloat16)
+    tail_lm, lm_head = load_qwen3vl_tail(device=str(device), dtype=torch.bfloat16)
     tail_lm.rotary_emb = head_full.language_model.rotary_emb
     log(f"Qwen3-VL-32B ready in {time.time() - t0:.1f}s | VRAM={torch.cuda.memory_allocated()/1e9:.2f} GiB")
 
-    f_or = safe_open(str(OUT_DIR / "eval_oracle_vit.safetensors"), framework="pt")
-    f_mp = safe_open(str(OUT_DIR / "stage1b_mapped_preds.safetensors"), framework="pt")
+    f_or = safe_open(str(args.cache_dir / "eval_oracle_vit.safetensors"), framework="pt")
+    f_mp = safe_open(str(args.cache_dir / "stage1b_mapped_preds.safetensors"), framework="pt")
 
     def get_slots(cid: str, tag: str):
         if tag == "oracle":
@@ -353,12 +476,13 @@ def main():
     cand_temps = [(0.0, 0), (0.35, 101), (0.55, 102), (0.75, 103)]
 
     decoded_rows = []
+    all_gen_meta: list[dict] = []
     for idx, item in enumerate(eval_clips):
         cid = item["id"]
         t_c = time.time()
-        gen_map = {}
+        gen_map: dict[str, str] = {}
+        meta_map: dict[str, dict] = {}
 
-        # Single greedy decodes for baselines + b30_Nall
         for arm, tag in (
             ("oracle_vit_pixels", "oracle"),
             ("raw_vae_Nall", "raw_vae_Nall"),
@@ -366,18 +490,28 @@ def main():
             ("b30_Nall", "dit_b30_Nall"),
         ):
             emb, ds = get_slots(cid, tag)
-            gen_map[arm] = generate_from_vision_slots(head_full, tail_lm, lm_head, tok, input_ids, emb, ds, temperature=0.0)
+            txt, gm = generate_from_vision_slots(
+                head_full, tail_lm, lm_head, tok, input_ids, emb, ds,
+                max_new_tokens=args.max_new_tokens, temperature=0.0, return_meta=True,
+            )
+            gen_map[arm] = txt
+            meta_map[arm] = gm
+            all_gen_meta.append(gm)
 
-        # K=4 diverse candidates from the winning Stage 1B projector for calibrated cProjCos reranking!
         emb_w, ds_w = get_slots(cid, win_tag)
         for ki, (temp, sd) in enumerate(cand_temps):
             if ki == 0 and win_tag == "dit_b30_Nall":
                 gen_map["win_k0"] = gen_map["b30_Nall"]
+                meta_map["win_k0"] = dict(meta_map["b30_Nall"])
             else:
-                gen_map[f"win_k{ki}"] = generate_from_vision_slots(
+                txt, gm = generate_from_vision_slots(
                     head_full, tail_lm, lm_head, tok, input_ids, emb_w, ds_w,
-                    temperature=temp, top_p=0.90, seed=sd + idx * 17,
+                    max_new_tokens=args.max_new_tokens, temperature=temp, top_p=0.90,
+                    seed=sd + idx * 17, return_meta=True,
                 )
+                gen_map[f"win_k{ki}"] = txt
+                meta_map[f"win_k{ki}"] = gm
+                all_gen_meta.append(gm)
 
         decoded_rows.append({
             "id": cid,
@@ -385,15 +519,23 @@ def main():
             "domain": item["domain"],
             "true_prompt": item.get("caption", ""),
             "generated": gen_map,
+            "gen_meta": meta_map,
         })
+        k0_m = meta_map["win_k0"]
         log(
             f"  [Decode {idx+1:2d}/{len(eval_clips)}] {cid:20s} ({time.time()-t_c:4.1f}s) | "
-            f"N420: {gen_map['win_k0'][:110]}..."
+            f"toks={k0_m['gen_tokens']:3d} eos={k0_m['hit_eos']} | {gen_map['win_k0'][-85:]}"
         )
 
-    # Encode ALL prompts with H3's Layer-50 text encoder while head_full is already in VRAM!
+    gen_telemetry = summarize_generation_telemetry(all_gen_meta, args.max_new_tokens)
+    log(
+        f"Decode Telemetry | Total={gen_telemetry['total_decodes']} | MeanGen={gen_telemetry['mean_gen_tokens']} "
+        f"| MaxGen={gen_telemetry['max_gen_tokens']} | Cutoffs={gen_telemetry['cutoffs']} (cap={args.max_new_tokens})"
+    )
+    if gen_telemetry["cutoffs"] > 0:
+        log(f"WARNING: {gen_telemetry['cutoffs']} decodes hit max_new_tokens={args.max_new_tokens} without EOS!")
+
     log("Encoding all decoded candidates + orig prompts + blank with H3 Layer-50 text encoder ...")
-    # Turn off use_cache during clean single-shot H3 presentation encoding
     head_full.language_model.config.use_cache = False
     enc_map: dict[str, tuple[torch.Tensor, torch.Tensor]] = {}
 
@@ -409,10 +551,7 @@ def main():
         for arm, txt in row["generated"].items():
             enc_txt(f"{cid}__{arm}", txt)
 
-    showcase_ids = ["p5b_windowcrash", "anime_rooftop", "p5b_wolflunge", div_rp[0]["id"]]
     log(f"Encoded {len(enc_map)} H3 text embeddings cleanly ({time.time() - t0:.1f}s)")
-
-    # Free Qwen3-VL-32B completely before loading H3 DiT!
     del head_full, tail_lm, lm_head
     free_gpu()
     log(f"Qwen3-VL freed | VRAM={torch.cuda.memory_allocated()/1e9:.2f} GiB")
@@ -420,44 +559,46 @@ def main():
     # ==========================================================================
     #  PHASE B: CALIBRATED cProjCos + FM MSE SCORING & MULTI-CANDIDATE RERANKING
     # ==========================================================================
-    log("Phase B: Loading H3 DiT ConvRot INT8 + Video VAE + Audio VAE for cProjCos scoring & closed-loop regen ...")
-    dit = load_h3_transformer(DIT_PATH, device=str(DEVICE), dtype=torch.bfloat16, attn_mode="sdpa", convrot_int8=True)
+    log("Phase B: Loading H3 DiT ConvRot INT8 + Video VAE + Audio VAE ...")
+    dit = load_h3_transformer(DIT_PATH, device=str(device), dtype=torch.bfloat16, attn_mode="sdpa", convrot_int8=True)
     dit.eval()
-    vvae = load_video_vae(VVAE_PATH, device=str(DEVICE), dtype=torch.float16)
-    avae = load_audio_vae(AVAE_PATH, device=str(DEVICE), dtype=torch.float32)
+    vvae = load_video_vae(VVAE_PATH, device=str(device), dtype=torch.float16)
+    avae = load_audio_vae(AVAE_PATH, device=str(device), dtype=torch.float32)
 
-    f_lat = safe_open(str(OUT_DIR / "eval_latents.safetensors"), framework="pt")
-    frames6_npz = np.load(str(OUT_DIR / "eval_frames6.npz"))
+    f_lat = safe_open(str(args.cache_dir / "eval_latents.safetensors"), framework="pt")
 
     scoring_rows = []
     for idx, row in enumerate(decoded_rows):
         cid = row["id"]
-        z_clean = f_lat.get_tensor(f"{cid}__latent").float().unsqueeze(0)  # [1, 24, 22, 30, 54]
+        z_clean = f_lat.get_tensor(f"{cid}__latent").float().unsqueeze(0)
         _, _, T, H, W = z_clean.shape
         audio_frames = _expected_audio_frames(T)
         gen = torch.Generator(device="cpu").manual_seed(1234)
-        noise_list = [torch.randn((1, 24, T, H, W), generator=gen, dtype=torch.float32) for _ in JUDGE_SIGMAS]
-        a_noise = torch.randn((1, 32, 2, audio_frames), generator=gen, dtype=torch.float32).to(DEVICE, torch.bfloat16)
+        noise_list = [torch.randn((1, 24, T, H, W), generator=gen, dtype=torch.float32) for _ in judge_sigmas]
+        a_noise = torch.randn((1, 32, 2, audio_frames), generator=gen, dtype=torch.float32).to(device, torch.bfloat16)
 
         arms = ["blank_uncond", "oracle_vit_pixels", "raw_vae_Nall", "b30_N20", "b30_Nall", "win_k0", "win_k1", "win_k2", "win_k3"]
         if f"{cid}__true_orig_prompt" in enc_map:
             arms.append("true_orig_prompt")
 
-        v_uncond_by_sig = {}
-        mse_by_arm = {}
-        cproj_by_arm = {}
+        v_uncond_by_sig: dict[str, torch.Tensor] = {}
+        mse_by_arm: dict[str, float] = {}
+        cproj_by_arm: dict[str, float] = {}
+        cproj_legacy3: dict[str, float] = {}
+        cproj_high3: dict[str, float] = {}
 
         for arm in arms:
             key = "SPECIAL_BLANK" if arm == "blank_uncond" else f"{cid}__{arm}"
             ch, ct = enc_map[key]
-            ch_g = ch.to(DEVICE, torch.bfloat16).unsqueeze(0)
-            ct_g = ct.to(DEVICE).unsqueeze(0)
+            ch_g = ch.to(device, torch.bfloat16).unsqueeze(0)
+            ct_g = ct.to(device).unsqueeze(0)
             layout = build_h3_layout(task="t2va", text_length=ch_g.shape[1], target_video=(T, H, W), target_audio_frames=audio_frames)
 
             mses, cprojs = [], []
-            for sigma, eps in zip(JUDGE_SIGMAS, noise_list):
+            per_sig_cproj: dict[float, float] = {}
+            for sigma, eps in zip(judge_sigmas, noise_list):
                 sk = f"{sigma:.2f}"
-                z_t = ((1.0 - sigma) * z_clean + sigma * eps).to(DEVICE, torch.bfloat16)
+                z_t = ((1.0 - sigma) * z_clean + sigma * eps).to(device, torch.bfloat16)
                 out = dit(
                     video_latents=z_t,
                     audio_latents=a_noise,
@@ -472,25 +613,40 @@ def main():
                 mses.append(float(F.mse_loss(v_pred, v_tgt).item()))
                 if arm == "blank_uncond":
                     v_uncond_by_sig[sk] = v_pred
-                    cprojs.append(0.0)
+                    cp_v = 0.0
                 else:
                     dv_pred = (v_pred - v_uncond_by_sig[sk]).reshape(-1)
                     dv_true = (v_tgt - v_uncond_by_sig[sk]).reshape(-1)
                     denom = (dv_pred.norm() * dv_true.norm()).clamp_min(1e-12)
-                    cprojs.append(float((torch.dot(dv_pred, dv_true) / denom).item()))
+                    cp_v = float((torch.dot(dv_pred, dv_true) / denom).item())
+                cprojs.append(cp_v)
+                per_sig_cproj[round(sigma, 2)] = cp_v
 
             mse_by_arm[arm] = round(fmean(mses), 6)
             cproj_by_arm[arm] = round(fmean(cprojs), 5)
+            leg_vals = [per_sig_cproj[s] for s in LEGACY_SIGMAS if s in per_sig_cproj]
+            hi_vals = [per_sig_cproj[s] for s in SHIFT12_HIGH_SIGMAS if s in per_sig_cproj]
+            if leg_vals:
+                cproj_legacy3[arm] = round(fmean(leg_vals), 5)
+            if hi_vals:
+                cproj_high3[arm] = round(fmean(hi_vals), 5)
 
-        best_k = max(("win_k0", "win_k1", "win_k2", "win_k3"), key=lambda k: cproj_by_arm[k])
+        rerank_dict = {"all": cproj_by_arm, "legacy3": cproj_legacy3 or cproj_by_arm, "shift12_high": cproj_high3 or cproj_by_arm}[args.rerank_mode]
+        best_k = max(("win_k0", "win_k1", "win_k2", "win_k3"), key=lambda k: rerank_dict[k])
         mse_by_arm["stage1b_cproj_reranked"] = mse_by_arm[best_k]
         cproj_by_arm["stage1b_cproj_reranked"] = cproj_by_arm[best_k]
+        if best_k in cproj_legacy3:
+            cproj_legacy3["stage1b_cproj_reranked"] = cproj_legacy3[best_k]
+        if best_k in cproj_high3:
+            cproj_high3["stage1b_cproj_reranked"] = cproj_high3[best_k]
 
         row_out = {
             **row,
             "best_k_by_cproj": best_k,
             "stage1b_reranked_prompt": row["generated"][best_k],
             "cproj_cos": cproj_by_arm,
+            "cproj_cos_legacy3": cproj_legacy3,
+            "cproj_cos_shift12_high": cproj_high3,
             "fm_mse": mse_by_arm,
         }
         scoring_rows.append(row_out)
@@ -501,7 +657,6 @@ def main():
             f"oracle={cproj_by_arm['oracle_vit_pixels']:+.4f}"
         )
 
-    # Aggregate summary by split
     summary_by_split = {}
     for sp in ("all", "heldout_pilot5", "ood_gopro3", "heldout_diverse20"):
         sub = scoring_rows if sp == "all" else [r for r in scoring_rows if r["split"] == sp]
@@ -520,110 +675,93 @@ def main():
         }
 
     # ==========================================================================
-    #  PHASE C: CLOSED-LOOP VIDEO REGENERATION (NO LLM TWEAK — REMOVED 2026-12-15)
+    #  PHASE C: CLOSED-LOOP VIDEO REGENERATION (3 CLEAN ROWS, UNTRUNCATED)
     # ==========================================================================
-    log("Phase C: Rendering 4 closed-loop showcase clips x 2 generated arms + orig GT (20 steps, 864x480x73f) ...")
     showcase_results = []
-    for sc_id in showcase_ids:
-        row = next(r for r in scoring_rows if r["id"] == sc_id)
-        best_k = row["best_k_by_cproj"]
-        t_sc = time.time()
+    if not args.skip_render:
+        log("Phase C: Rendering 4 closed-loop showcase clips x 2 untruncated arms + orig GT (20 steps, 864x480x73f) ...")
+        for sc_id in showcase_ids:
+            row = next(r for r in scoring_rows if r["id"] == sc_id)
+            best_k = row["best_k_by_cproj"]
+            t_sc = time.time()
 
-        # Also decode exact orig video 73f from latent for smooth MP4 playback in gallery
-        z_orig = f_lat.get_tensor(f"{sc_id}__latent").float().unsqueeze(0).to(DEVICE, torch.float16)
-        dec_orig = vvae.decode(z_orig)[0].float().clamp(-1.0, 1.0)
-        orig_u8 = ((dec_orig + 1.0) * 127.5).round().clamp(0, 255).to(torch.uint8).permute(1, 2, 3, 0).cpu().numpy()
-        del z_orig, dec_orig
+            z_orig = f_lat.get_tensor(f"{sc_id}__latent").float().unsqueeze(0).to(device, torch.float16)
+            dec_orig = vvae.decode(z_orig)[0].float().clamp(-1.0, 1.0)
+            orig_u8 = ((dec_orig + 1.0) * 127.5).round().clamp(0, 255).to(torch.uint8).permute(1, 2, 3, 0).cpu().numpy()
+            del z_orig, dec_orig
 
-        arms_to_render = [
-            ("pilot_20vid", f"{sc_id}__b30_N20", row["generated"]["b30_N20"]),
-            ("stage1b_420vid_reranked", f"{sc_id}__{best_k}", row["stage1b_reranked_prompt"]),
-        ]
-        rendered_vids = [("1. Original Video\n(Ground Truth)", orig_u8)]
-        arm_files = {}
+            arms_to_render = [
+                ("pilot_20vid", f"{sc_id}__b30_N20", row["generated"]["b30_N20"]),
+                ("stage1b_420vid_reranked", f"{sc_id}__{best_k}", row["stage1b_reranked_prompt"]),
+            ]
+            rendered_vids = [("1. Original Video\n(Ground Truth)", orig_u8)]
+            arm_files = {}
 
-        # Save orig silent MP4 for gallery
-        orig_mp4 = GALLERY_DIR / f"{sc_id}__01_orig.mp4"
-        write_joint_av(
-            type("AV", (), {"video": torch.from_numpy(orig_u8), "audio": torch.zeros((2, 97333), dtype=torch.float32), "fps": 24, "sample_rate": 32000})(),
-            orig_mp4,
-        )
-        arm_files["orig"] = orig_mp4.name
-
-        for idx_a, (arm_name, enc_key, p_txt) in enumerate(arms_to_render, start=2):
-            ch, ct = enc_map[enc_key]
-            vid_u8, aud_f32 = render_h3_t2va(dit, vvae, avae, ch, ct, seed=42, steps=20)
-            mp4_path = GALLERY_DIR / f"{sc_id}__{idx_a:02d}_{arm_name}.mp4"
+            orig_mp4 = gallery_dir / f"{sc_id}__01_orig.mp4"
             write_joint_av(
-                type("AV", (), {"video": torch.from_numpy(vid_u8), "audio": aud_f32, "fps": 24, "sample_rate": 32000})(),
-                mp4_path,
+                type("AV", (), {"video": torch.from_numpy(orig_u8), "audio": torch.zeros((2, 97333), dtype=torch.float32), "fps": 24, "sample_rate": 32000})(),
+                orig_mp4,
             )
-            arm_files[arm_name] = mp4_path.name
-            nice_lbl = {
-                "pilot_20vid": "2. Pilot 20-vid\n(Plato's Key)",
-                "stage1b_420vid_reranked": f"3. Stage 1B 420-vid\n+ cProjCos ({best_k})",
-            }[arm_name]
-            rendered_vids.append((nice_lbl, vid_u8))
+            arm_files["orig"] = orig_mp4.name
 
-        strip_path = GALLERY_DIR / f"strip__{sc_id}.jpg"
-        save_contact_strip(rendered_vids, strip_path, n_cols=6)
-        showcase_results.append({
-            "id": sc_id,
-            "split": row["split"],
-            "domain": row["domain"],
-            "best_k": best_k,
-            "prompts": {
-                "true_orig": row["true_prompt"],
-                "oracle_vit": row["generated"]["oracle_vit_pixels"],
-                "pilot_20vid": row["generated"]["b30_N20"],
-                "stage1b_420vid_reranked": row["stage1b_reranked_prompt"],
-            },
-            "cproj_cos": row["cproj_cos"],
-            "strip": strip_path.name,
-            "mp4s": arm_files,
-        })
-        log(f"  [Showcase {sc_id}] rendered 2x 20-step clips + 3-row strip in {time.time() - t_sc:.1f}s")
+            for idx_a, (arm_name, enc_key, p_txt) in enumerate(arms_to_render, start=2):
+                ch, ct = enc_map[enc_key]
+                vid_u8, aud_f32 = render_h3_t2va(dit, vvae, avae, ch, ct, device=device, seed=42, steps=20)
+                mp4_path = gallery_dir / f"{sc_id}__{idx_a:02d}_{arm_name}.mp4"
+                write_joint_av(
+                    type("AV", (), {"video": torch.from_numpy(vid_u8), "audio": aud_f32, "fps": 24, "sample_rate": 32000})(),
+                    mp4_path,
+                )
+                arm_files[arm_name] = mp4_path.name
+                nice_lbl = {
+                    "pilot_20vid": "2. Pilot 20-vid\n(Untruncated)",
+                    "stage1b_420vid_reranked": f"3. Stage 1B 420-vid\n+ cProjCos ({best_k})",
+                }[arm_name]
+                rendered_vids.append((nice_lbl, vid_u8))
 
-    # Save compact results JSONs to both /mnt/weights and repo results/
+            strip_path = gallery_dir / f"strip_3row__{sc_id}.jpg"
+            save_contact_strip(rendered_vids, strip_path, n_cols=6)
+            showcase_results.append({
+                "id": sc_id,
+                "split": row["split"],
+                "domain": row["domain"],
+                "best_k": best_k,
+                "prompts": {
+                    "true_orig": row["true_prompt"],
+                    "oracle_vit": row["generated"]["oracle_vit_pixels"],
+                    "pilot_20vid": row["generated"]["b30_N20"],
+                    "stage1b_420vid_reranked": row["stage1b_reranked_prompt"],
+                },
+                "gen_meta": {
+                    "oracle_vit": row["gen_meta"]["oracle_vit_pixels"],
+                    "pilot_20vid": row["gen_meta"]["b30_N20"],
+                    "stage1b_420vid_reranked": row["gen_meta"][best_k],
+                },
+                "cproj_cos": row["cproj_cos"],
+                "strip": strip_path.name,
+                "mp4s": arm_files,
+            })
+            log(f"  [Showcase {sc_id}] rendered 2x 20-step untruncated clips + 3-row strip in {time.time() - t_sc:.1f}s")
+
     full_doc = {
+        "schema_version": "stage1b_untruncated_v2",
         "winner_feature": winner_feat,
+        "judge_sigmas": list(judge_sigmas),
+        "rerank_mode": args.rerank_mode,
+        "generation_telemetry": gen_telemetry,
         "runtime_s": round(time.time() - t0, 1),
         "summary_by_split": summary_by_split,
         "clips": scoring_rows,
         "showcase": showcase_results,
     }
-    (OUT_DIR / "stage1b_closeloop_results.json").write_text(json.dumps(full_doc, indent=2))
-    (REPO_RESULTS / "stage1b_closeloop_results.json").write_text(json.dumps(full_doc, indent=2))
-    (REPO_RESULTS / "stage1b_scaling_metrics.json").write_text((OUT_DIR / "stage1b_scaling_metrics.json").read_text())
-
-    # Build lightweight HTML visual gallery for Stage 1B closed-loop showcase (3-column, LLM tweak removed)
-    cards = []
-    for sc in showcase_results:
-        cards.append(f"""
-        <div class="card">
-          <h2>{html.escape(sc['id'])} <span class="tag">{html.escape(sc['split'])} / {html.escape(sc['domain'])}</span></h2>
-          <p><strong>cProjCos:</strong> raw_vae={sc['cproj_cos']['raw_vae_Nall']:+.4f} | N20={sc['cproj_cos']['b30_N20']:+.4f} | <strong>Stage 1B 420-vid+cProjCos={sc['cproj_cos']['stage1b_cproj_reranked']:+.4f}</strong> | oracle={sc['cproj_cos']['oracle_vit_pixels']:+.4f}</p>
-          <img class="strip" src="{html.escape(sc['strip'])}" />
-          <div class="grid">
-            <div><h4>1. Original Video</h4><video controls loop muted playsinline src="{html.escape(sc['mp4s']['orig'])}"></video><p class="cap">{html.escape(sc['prompts']['true_orig'][:320] or '[No ground-truth caption; see oracle]')}</p></div>
-            <div><h4>2. Pilot 20-vid Plato's Key</h4><video controls loop playsinline src="{html.escape(sc['mp4s']['pilot_20vid'])}"></video><p class="cap">{html.escape(sc['prompts']['pilot_20vid'])}</p></div>
-            <div><h4>3. Stage 1B 420-vid + cProjCos</h4><video controls loop playsinline src="{html.escape(sc['mp4s']['stage1b_420vid_reranked'])}"></video><p class="cap">{html.escape(sc['prompts']['stage1b_420vid_reranked'])}</p></div>
-          </div>
-        </div>""")
-    index_html = f"""<!doctype html><html><head><meta charset="utf-8"><title>Stage 1B Plato's Key Closed-Loop Showcase</title>
-    <style>body{{background:#0f1318;color:#e6edf3;font-family:system-ui,sans-serif;margin:24px}}
-    .card{{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:18px;margin-bottom:24px}}
-    .tag{{font-size:13px;background:#21262d;padding:3px 8px;border-radius:6px;color:#79c0ff}}
-    .strip{{width:100%;border-radius:8px;margin:10px 0 14px 0}}
-    .grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}}
-    video{{width:100%;border-radius:6px;background:#000}} .cap{{font-size:12px;color:#9da7b3;line-height:1.4}}</style></head>
-    <body><h1>MiniMax-H3 Plato's Key Stage 1B — 420-Video Closed-Loop Regeneration (Legacy Warm-Start; LLM Tweak Removed 2026-12-15)</h1>
-    {''.join(cards)}</body></html>"""
-    (GALLERY_DIR / "index.html").write_text(index_html)
+    out_json = args.out_dir / "stage1b_closeloop_results.json"
+    out_json.write_text(json.dumps(full_doc, indent=2) + "\n")
+    if args.repo_results_dir is not None:
+        (args.repo_results_dir / "stage1b_closeloop_results.json").write_text(json.dumps(full_doc, indent=2) + "\n")
 
     del dit, vvae, avae
     free_gpu()
-    log(f"STAGE 1B STEP 3 COMPLETE in {time.time() - t0:.1f}s! Gallery: {GALLERY_DIR / 'index.html'}")
+    log(f"STAGE 1B UNTRUNCATED V2 COMPLETE in {time.time() - t0:.1f}s! JSON: {out_json}")
 
 
 if __name__ == "__main__":

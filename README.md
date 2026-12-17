@@ -9,6 +9,10 @@
 > **Interactive Visual Showcase (synced side-by-side videos, contact strips, scaling charts, and verbatim prompts):**  
 > 👉 **[`https://huggingface.co/spaces/MATLOWAI/PlatoRead`](https://huggingface.co/spaces/MATLOWAI/PlatoRead)**
 
+> **⚠️ Audit Notice (`2026-12-17`) — Archived Dec 14 Stage 1B Decodes Were Prematurely Truncated at `96` Tokens:**  
+> The archived Dec 14 closed-loop Stage 1B prompts and renders in `results/stage1b_closeloop_results.json` accidentally inherited a hardcoded `max_new_tokens = 96` cap from the early Phase-2 pilot script, cutting off **every** decoded prompt (both Stage 1B and the real-pixel ViT Oracle) mid-sentence (~66–78 words) right before the action/ending clauses. That invalidates the Dec 14 closed-loop renders for full-action fidelity evaluation (the Stage 1B `N = 20 → 420` linear scaling curve in `results/stage1b_scaling_metrics.json` is unaffected).  
+> The bug is fixed in `scripts/stage1b/s1b_03_decode_rerank_and_closeloop.py` (`--max-new-tokens 1024`, EOS-terminated, refusing `< 256`, logging `MeanGen`/`MaxGen`/`Cutoffs`), with a one-command zero-retraining rerun script (`scripts/stage1b/run_stage1b_untruncated_rerun.sh`) ready to run once a GPU frees up.
+
 ---
 
 ## What Is PlatoRead?

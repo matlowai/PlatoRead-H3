@@ -93,7 +93,7 @@ def generate_from_vision_slots(
     input_ids: torch.Tensor,
     video_embeds: torch.Tensor,
     deepstack_embeds: list[torch.Tensor],
-    max_new_tokens: int = 115,
+    max_new_tokens: int = 1024,
 ) -> str:
     """
     Full 64-layer Qwen3-VL-32B generation injecting [1215, 5120] video_embeds at Layer 0
@@ -228,7 +228,7 @@ def main():
         for mname, loader in METHODS:
             emb, ds = loader(cid)
             t_gen = time.time()
-            gen_txt = generate_from_vision_slots(head_full, tail_lm, lm_head, tok, input_ids, emb, ds, max_new_tokens=96)
+            gen_txt = generate_from_vision_slots(head_full, tail_lm, lm_head, tok, input_ids, emb, ds, max_new_tokens=1024)
             gen_clean = gen_txt.replace("\n", " ").strip()
             rec["generated"][mname] = gen_clean
             print(f"  {mname:20s}: {gen_clean}  ({time.time()-t_gen:.1f}s)")
