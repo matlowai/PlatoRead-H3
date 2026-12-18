@@ -2,9 +2,14 @@
 
 **Zero-Pixel Video-Latent-to-Prompt Recovery & Mechanistic Interpretability for MiniMax-H3**
 
+[![ComfyUI Nodes](https://img.shields.io/badge/ComfyUI-matlowai%2FComfyUI--PlatoRead-orange)](https://github.com/matlowai/ComfyUI-PlatoRead)
+[![HF Weights](https://img.shields.io/badge/🤗%20Bridge%20Weights-MATLOWAI%2FPlatoRead--H3-yellow)](https://huggingface.co/MATLOWAI/PlatoRead-H3)
 [![Interactive HF Space](https://img.shields.io/badge/🤗%20Interactive%20Demo-MATLOWAI%2FPlatoRead-blue)](https://huggingface.co/spaces/MATLOWAI/PlatoRead)
 [![Companion Basin Space](https://img.shields.io/badge/🤗%20Companion%20Lab-MATLOWAI%2Fturbo--shrink-purple)](https://huggingface.co/spaces/MATLOWAI/turbo-shrink)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
+
+> **Want to run PlatoRead directly inside ComfyUI (`Video / LATENT -> Native [Shot 1] Prompt`, zero extra pip deps)?**  
+> 👉 Custom Nodes: **[`matlowai/ComfyUI-PlatoRead`](https://github.com/matlowai/ComfyUI-PlatoRead)** · Pretrained FP16 Bridge Weights: **[`MATLOWAI/PlatoRead-H3`](https://huggingface.co/MATLOWAI/PlatoRead-H3)** · Build Chronicle & Compute-Tiered Scaling Playbook: **[`docs/ROADMAP_AND_SCALING_PLAYBOOK.md`](docs/ROADMAP_AND_SCALING_PLAYBOOK.md)**
 
 > **Interactive Visual Showcase (side-by-side Input vs. Output videos + 2s pauseable prompt cards, synced 3-way players, contact strips, scaling charts, and verbatim untruncated prompts):**  
 > 👉 **[`https://huggingface.co/spaces/MATLOWAI/PlatoRead`](https://huggingface.co/spaces/MATLOWAI/PlatoRead)**
